@@ -39,7 +39,7 @@ create or replace function public.current_role() returns text language sql stabl
  select role from public.profiles where id=auth.uid()
 $$;
 create or replace function public.is_staff() returns boolean language sql stable security definer set search_path=public as $$
- select coalesce(public.current_role() in ('admin','owner'),false)
+ select coalesce(public.current_role() = 'owner',false)
 $$;
 alter table public.profiles enable row level security;
 alter table public.products enable row level security;
