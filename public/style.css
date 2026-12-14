@@ -16,3 +16,51 @@
 .sg-ai-form input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
 .sg-ai-form button{padding:10px 13px}
 .sg-ai-note{padding:0 12px 11px;color:var(--muted);font-size:10px}
+
+
+/* 3D premium storefront refresh */
+:root{--brand:#087f70;--brand2:#19c7a6}
+body{background:radial-gradient(ellipse at 12% 0%,#e3f7f1 0,transparent 32%),#f4f7fb}
+.top{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid #dcebe7}
+.brand{background:linear-gradient(110deg,#075e56,#16aa91);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{position:sticky;top:66px;z-index:4;background:rgba(255,255,255,.82);backdrop-filter:blur(14px)}
+.hero{position:relative;isolation:isolate;min-height:370px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;background:linear-gradient(125deg,#052f3b 0%,#075d59 48%,#0c9c83 100%);box-shadow:0 28px 70px #064d4633;perspective:1000px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background-image:linear-gradient(#ffffff18 1px,transparent 1px),linear-gradient(90deg,#ffffff18 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-190px;border-radius:50%;background:#54f4ce22;filter:blur(5px);z-index:-1}
+.hero-copy{position:relative;z-index:2}.hero h1{text-shadow:0 8px 30px #001d2850;letter-spacing:-1.5px}.hero .btn{box-shadow:0 9px 22px #001f1b35;transition:transform .25s,box-shadow .25s}.hero .btn:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 15px 30px #001f1b55}
+.hero-visual{height:285px;position:relative;display:grid;place-items:center;transform-style:preserve-3d;perspective:900px}
+.device-card{position:relative;width:145px;height:230px;border-radius:29px;padding:8px;background:linear-gradient(135deg,#e9fff9,#79bfb1 35%,#174f50 70%,#d4fff2);box-shadow:18px 24px 35px #001b2470,inset 2px 2px 5px #fff;transform:rotateY(-24deg) rotateX(9deg) rotateZ(8deg);animation:deviceFloat 5s ease-in-out infinite;transform-style:preserve-3d}
+.device-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 30% 25%,#70ffe1 0 3%,transparent 4%),radial-gradient(circle at 70% 70%,#15bba2 0 2%,transparent 3%),linear-gradient(145deg,#082c43,#087c78 55%,#20d4ad)}
+.device-screen:before,.device-screen:after{content:"";position:absolute;border:1px solid #ffffff65;border-radius:50%;width:190px;height:190px;left:-30px;top:40px;transform:rotateX(65deg)}
+.device-screen:after{width:130px;height:130px;left:0;top:70px;border-color:#b8fff2a0}
+.device-speaker{position:absolute;z-index:2;top:9px;left:50%;transform:translateX(-50%);width:35px;height:5px;border-radius:9px;background:#031e2b}
+.device-camera{position:absolute;z-index:2;top:7px;left:calc(50% + 24px);width:7px;height:7px;border-radius:50%;background:#031e2b}
+.device-glow{position:absolute;inset:35% -30% auto;height:60px;background:#aaffef65;filter:blur(24px);transform:rotate(-35deg)}
+.device-side{position:absolute;right:-7px;top:38px;width:7px;height:55px;border-radius:0 5px 5px 0;background:linear-gradient(#d6fff5,#397f76);transform:translateZ(-2px)}
+.hero-orbit{position:absolute;width:255px;height:100px;border:1px solid #baffed75;border-radius:50%;transform:rotate(-24deg) rotateX(62deg);box-shadow:0 0 22px #9dffe922}
+.orbit-two{width:300px;height:130px;transform:rotate(35deg) rotateX(65deg);border-color:#ffffff35}
+.float-chip{position:absolute;padding:9px 15px;border:1px solid #ffffff55;border-radius:12px;background:linear-gradient(135deg,#ffffff35,#ffffff10);backdrop-filter:blur(12px);color:#eafff9;font-size:12px;font-weight:900;letter-spacing:2px;box-shadow:0 12px 25px #002b2c40;transform:translateZ(65px)}
+.chip-a{top:38px;left:4% ;animation:chipFloat 4s ease-in-out infinite}
+.chip-b{bottom:32px;right:1%;animation:chipFloat 4.5s ease-in-out infinite reverse}
+.hero-spark{position:absolute;color:#baffec;text-shadow:0 0 18px #baffec;font-size:26px}
+.spark-a{top:22px;right:18%;animation:sparkPulse 2.4s ease-in-out infinite}
+.spark-b{bottom:20px;left:12%;font-size:18px;animation:sparkPulse 3s ease-in-out infinite reverse}
+@keyframes deviceFloat{0%,100%{transform:translateY(0) rotateY(-24deg) rotateX(9deg) rotateZ(8deg)}50%{transform:translateY(-13px) rotateY(-17deg) rotateX(13deg) rotateZ(4deg)}}
+@keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes sparkPulse{0%,100%{opacity:.45;scale:.8}50%{opacity:1;scale:1.25}}
+#categories,#offers,#products{scroll-margin-top:130px}
+section h2{letter-spacing:-.4px}
+.chips button{border:1px solid #cde9e1;box-shadow:0 5px 14px #0a78600c;transition:transform .2s,box-shadow .2s}
+.chips button:hover{transform:translateY(-3px);box-shadow:0 9px 18px #0a786022}
+.product{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .28s,box-shadow .28s,border-color .28s}
+.product:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#087f70,#5ce3c3);opacity:0;transition:opacity .2s}
+.product:hover{transform:translateY(-7px) rotateX(2deg);border-color:#b8e4d8;box-shadow:0 22px 40px #123b351b}
+.product:hover:before{opacity:1}
+.product img{transition:transform .35s}
+.product:hover img{transform:scale(1.045)}
+.contact{background:linear-gradient(135deg,#fff,#f0fbf7);box-shadow:0 18px 45px #123b350c}
+.sg-ai-fab{background:linear-gradient(135deg,#087f70,#12b99a);box-shadow:0 10px 28px #087f7070;transition:transform .25s,box-shadow .25s}
+.sg-ai-fab:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 16px 34px #087f707a}
+@media(max-width:700px){nav{top:104px}.hero{grid-template-columns:1fr;min-height:unset;gap:4px;padding:28px 23px}.hero-copy{max-width:560px}.hero-visual{height:235px;margin-top:2px}.device-card{scale:.88}.hero-orbit{scale:.85}.chip-a{left:4%;top:22px}.chip-b{right:2%;bottom:20px}.spark-a{right:14%}}
+@media(max-width:380px){.hero-visual{height:205px}.device-card{scale:.78}.float-chip{font-size:10px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
