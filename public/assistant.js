@@ -76,25 +76,65 @@
  function speakAnswer(text){
   const synth=window.speechSynthesis;
   synth.cancel();
+
+  // Remove markdown, links, emoji, currency and control symbols before speaking.
   const clean=String(text)
-   .replace(/[₹$€£¥৳]/g,' ')
-   .replace(/[^\p{L}\p{N}\s,.'’-]/gu,' ')
-   .replace(/\s+/g,' ')
+   .replace(/```[\\s\\S]*?```/g,' কোড বাদ দেওয়া হয়েছে ')
+   .replace(/https?:\\/\\/[^\\s]+/g,' লিংক ')
+   .replace(/[*_#>`~|{}\\[\\]<>₹$€£¥৳]/g,' ')
+   .replace(/[^\\p{L}\\p{N}\\s,.;:?!'’()\\-।]/gu,' ')
+   .replace(/\\s+/g,' ')
    .trim();
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');return}
-  const voices=synth.getVoices();
-  const isBangla=(clean.match(/[\u0980-\u09FF]/g)||[]).length >= (clean.match(/[A-Za-z]/g)||[]).length;
-  const langPrefix=isBangla?'bn':'en';
-  const malePattern=/\b(male|david|mark|guy|daniel|alex|james|tom|aaron|fred|jorge|thomas)\b/i;
-  const maleVoices=voices.filter(v=>malePattern.test(v.name));
-  const matchingMale=maleVoices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
-  const voice=matchingMale||maleVoices[0]||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
-  const utterance=new SpeechSynthesisUtterance(clean);
-  utterance.lang=isBangla?'bn-BD':'en-US';
-  if(voice)utterance.voice=voice;
-  utterance.rate=0.88;
-  utterance.pitch=0.85;
-  synth.speak(utterance);
+
+  // Keep one voice for the whole answer so the speaker does not switch mid-response.
+  let voices=synth.getVoices();
+  if(!voices.length){
+   synth.onvoiceschanged=()=>{synth.onvoiceschanged=null;startSpeaking()};
+   setTimeout(()=>{if(!synth.getVoices().length)add('এই ডিভাইসে এখনো কোনো ভয়েস পাওয়া যায়নি।','bot');else startSpeaking()},1200);
+   return;
+  }
+  startSpeaking();
+
+  function startSpeaking(){
+   const available=synth.getVoices();
+   if(!available.length)return;
+   const malePattern=/\\b(male|david|mark|guy|daniel|alex|james|tom|aaron|fred|jorge|thomas)\\b/i;
+   const banglaText=/[\\u0980-\\u09FF]/.test(clean);
+   const langPrefix=banglaText?'bn':'en';
+   const voice=available.find(v=>malePattern.test(v.name)&&v.lang&&v.lang.toLowerCase().startsWith(langPrefix))
+    ||available.find(v=>malePattern.test(v.name))
+    ||available.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix))
+    ||available[0];
+
+   // Split long answers into short sentence/word chunks to prevent Android TTS clipping.
+   const sentences=clean.match(/[^.!?।]+[.!?।]?/g)||[clean];
+   const chunks=[];
+   let current='';
+   for(const sentence of sentences){
+    const words=sentence.trim().split(/\\s+/);
+    for(const word of words){
+     if(!word)continue;
+     const next=current?current+' '+word:word;
+     if(next.length>180&&current){chunks.push(current);current=word;}
+     else current=next;
+    }
+    if(current){chunks.push(current);current='';}
+   }
+   let index=0;
+   function speakNext(){
+    if(index>=chunks.length)return;
+    const utterance=new SpeechSynthesisUtterance(chunks[index++]);
+    utterance.voice=voice;
+    utterance.lang=voice.lang|| (banglaText?'bn-BD':'en-US');
+    utterance.rate=0.88;
+    utterance.pitch=0.9;
+    utterance.onend=speakNext;
+    utterance.onerror=()=>add('ভয়েস পড়তে সমস্যা হয়েছে। আবার চেষ্টা করুন।','bot');
+    synth.speak(utterance);
+   }
+   speakNext();
+  }
  }
  document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window){speakAnswer(lastAnswer)}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
  document.getElementById('sgAiVoice').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('আপনার ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়।','bot');return}const rec=new SR();rec.lang='bn-BD';rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};rec.onerror=()=>add('ভয়েস শোনা যায়নি। আবার চেষ্টা করুন।','bot');rec.start()});
