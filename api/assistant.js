@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
   ].join('\n');
 
   try {
-    const gatewayToken = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+    const gatewayToken = req.headers['x-vercel-oidc-token'] || process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
     if (!gatewayToken) {
       return res.status(503).json({
         error: 'AI Gateway সংযোগ পাওয়া যায়নি। Vercel Project-এর OIDC চালু আছে কি না পরীক্ষা করুন।'
