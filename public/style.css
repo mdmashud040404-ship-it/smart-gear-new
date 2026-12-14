@@ -64,3 +64,40 @@ section h2{letter-spacing:-.4px}
 @media(max-width:700px){nav{top:104px}.hero{grid-template-columns:1fr;min-height:unset;gap:4px;padding:28px 23px}.hero-copy{max-width:560px}.hero-visual{height:235px;margin-top:2px}.device-card{scale:.88}.hero-orbit{scale:.85}.chip-a{left:4%;top:22px}.chip-b{right:2%;bottom:20px}.spark-a{right:14%}}
 @media(max-width:380px){.hero-visual{height:205px}.device-card{scale:.78}.float-chip{font-size:10px;padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Daraz-inspired SMART GEAR storefront layout */
+.deal-ribbon{display:flex;justify-content:center;gap:clamp(12px,4vw,48px);padding:7px 14px;background:#063f3d;color:#d9fff4;font-size:12px;font-weight:700;letter-spacing:.2px}
+.deal-ribbon span:first-child{color:#7ff5d8;font-weight:950;letter-spacing:1px}
+.top{gap:20px;padding-top:15px;padding-bottom:15px}
+.brand{display:flex;align-items:center;gap:8px;font-size:21px}
+.brand-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#0a9a81,#064d4a);color:white;-webkit-text-fill-color:white;box-shadow:0 5px 12px #087f7040}
+.top input{max-width:none;border:1px solid #cfe6df;background:#f5fbf9;border-radius:999px;padding:13px 20px}
+.head-action{display:flex;align-items:center;gap:5px;padding:8px 11px;border-radius:12px;background:#eef8f5}
+nav{justify-content:center;gap:clamp(18px,4vw,42px);border-bottom:1px solid #e4efeb}
+.hero{border-radius:25px}
+.hero-label{display:inline-block;padding:7px 12px;margin-bottom:15px;border:1px solid #ffffff55;border-radius:99px;background:#ffffff16;color:#baffeb;font-size:11px;font-weight:850;letter-spacing:1.7px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:16px}
+.section-heading h2{margin:3px 0 0}
+.section-kicker{color:#0a947c;font-size:10px;font-weight:900;letter-spacing:2px}
+.heading-note{color:#748277;font-size:12px;font-weight:650}
+.category-section{padding:22px;border-radius:22px;background:#fff;border:1px solid #e5efeb;box-shadow:0 12px 35px #123b3508}
+.category-section .chips button{border-radius:999px;padding:10px 17px}
+.offer-section{padding:23px;border-radius:23px;background:linear-gradient(120deg,#fff5ec,#fff 65%);border:1px solid #ffead9}
+.offer-section .product{border-color:#f7e7d9}
+#products .product{border-radius:17px}
+#products .product button{background:linear-gradient(100deg,#087f70,#10a78b);box-shadow:0 5px 13px #087f7020}
+#products .product button:hover{box-shadow:0 9px 18px #087f7040}
+@media(max-width:650px){
+ .deal-ribbon{justify-content:space-between;gap:7px;font-size:9px;padding:7px 9px}
+ .deal-ribbon span:first-child{display:none}
+ .top{gap:8px}
+ .brand{font-size:17px}
+ .brand-mark{width:30px;height:30px}
+ .head-action{padding:7px 8px;font-size:13px}
+ .head-action span{font-size:11px}
+ nav{justify-content:flex-start}
+ .section-heading{align-items:start}
+ .heading-note{font-size:10px;text-align:right;max-width:110px}
+ .category-section,.offer-section{padding:15px;border-radius:17px}
+}
+@media(prefers-reduced-motion:reduce){.device-card,.float-chip,.hero-spark{animation:none!important}}
