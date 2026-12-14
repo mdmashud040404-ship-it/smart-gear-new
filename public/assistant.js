@@ -2,27 +2,90 @@
  const panel=document.getElementById('sgAiPanel'),open=document.getElementById('sgAiOpen'),close=document.getElementById('sgAiClose');
  const form=document.getElementById('sgAiForm'),input=document.getElementById('sgAiInput'),messages=document.getElementById('sgAiMessages');
  let lastAnswer='';
- function add(text,who){const el=document.createElement('div');el.className='sg-ai-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+ function add(text,who){const el=document.createElement('div');el.className='sg-ai-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
  open.addEventListener('click',()=>{panel.hidden=false;input.focus()});close.addEventListener('click',()=>panel.hidden=true);
- form.addEventListener('submit',async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;add(message,'user');input.value='';const wait=document.createElement('div');wait.className='sg-ai-msg bot';wait.textContent='উত্তর তৈরি হচ্ছে…';messages.appendChild(wait);messages.scrollTop=messages.scrollHeight;
- try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});const data=await r.json();wait.remove();if(!r.ok)throw new Error(data.error||'এই মুহূর্তে উত্তর পাওয়া যাচ্ছে না।');lastAnswer=data.answer;add(lastAnswer,'bot');
- const productWords=/\b(review|রিভিউ|পর্যালোচনা|ভিডিও|video|youtube|ইউটিউব)\b/i.test(message);
- if(productWords){const a=document.createElement('a');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(message+' review');a.target='_blank';a.rel='noopener noreferrer';a.textContent='▶ YouTube-এ রিভিউ খুঁজুন';a.className='sg-ai-msg bot';a.style.display='block';messages.appendChild(a);messages.scrollTop=messages.scrollHeight}
- }catch(err){wait.remove();add(err.message,'bot')}
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const message=input.value.trim();
+  if(!message)return;
+  add(message,'user');
+  input.value='';
+  const bot=add('','bot');
+  bot.textContent='উত্তর আসছে…';
+  let answer='';
+  try{
+   const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});
+   if(!r.ok){
+    const data=await r.json().catch(()=>({}));
+    throw new Error(data.error||'এই মুহূর্তে উত্তর পাওয়া যাচ্ছে না।');
+   }
+   if(!r.body)throw new Error('এই ব্রাউজারে স্ট্রিমিং সমর্থিত নয়।');
+   bot.textContent='';
+   const reader=r.body.getReader();
+   const decoder=new TextDecoder();
+   let buffer='';
+   while(true){
+    const part=await reader.read();
+    if(part.done)break;
+    buffer+=decoder.decode(part.value,{stream:true});
+    buffer=buffer.replace(/\r\n/g,'\n');
+    const events=buffer.split('\n\n');
+    buffer=events.pop()||'';
+    for(const event of events){
+     const line=event.split('\n').find(x=>x.startsWith('data:'));
+     if(!line)continue;
+     const payload=line.slice(5).trim();
+     if(!payload||payload==='[DONE]')continue;
+     let chunk;
+     try{chunk=JSON.parse(payload)}catch(_){continue}
+     const piece=chunk.choices?.[0]?.delta?.content;
+     if(typeof piece==='string'&&piece){
+      answer+=piece;
+      bot.textContent=answer;
+      messages.scrollTop=messages.scrollHeight;
+     }
+    }
+   }
+   if(buffer.trim()){
+    const line=buffer.split('\n').find(x=>x.startsWith('data:'));
+    if(line){
+     const payload=line.slice(5).trim();
+     if(payload&&payload!=='[DONE]'){
+      try{
+       const chunk=JSON.parse(payload);
+       const piece=chunk.choices?.[0]?.delta?.content;
+       if(typeof piece==='string'&&piece){answer+=piece;bot.textContent=answer}
+      }catch(_){}
+     }
+    }
+   }
+   if(!answer)throw new Error('AI থেকে উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।');
+   lastAnswer=answer.trim();
+   bot.textContent=lastAnswer;
+   const productWords=/\b(review|রিভিউ|পর্যালোচনা|ভিডিও|video|youtube|ইউটিউব)\b/i.test(message);
+   if(productWords){
+    const a=document.createElement('a');
+    a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(message+' review');
+    a.target='_blank';a.rel='noopener noreferrer';a.textContent='▶ YouTube-এ রিভিউ খুঁজুন';
+    a.className='sg-ai-msg bot';a.style.display='block';messages.appendChild(a);messages.scrollTop=messages.scrollHeight;
+   }
+  }catch(err){
+   bot.textContent=err.message||'সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+  }
  });
  function speakAnswer(text){
   const synth=window.speechSynthesis;
   synth.cancel();
   const clean=String(text)
    .replace(/[₹$€£¥৳]/g,' ')
-   .replace(/[^\\p{L}\\p{N}\\s,.'’-]/gu,' ')
-   .replace(/\\s+/g,' ')
+   .replace(/[^\p{L}\p{N}\s,.'’-]/gu,' ')
+   .replace(/\s+/g,' ')
    .trim();
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');return}
   const voices=synth.getVoices();
-  const isBangla=(clean.match(/[\\u0980-\\u09FF]/g)||[]).length >= (clean.match(/[A-Za-z]/g)||[]).length;
+  const isBangla=(clean.match(/[\u0980-\u09FF]/g)||[]).length >= (clean.match(/[A-Za-z]/g)||[]).length;
   const langPrefix=isBangla?'bn':'en';
-  const malePattern=/\\b(male|david|mark|guy|daniel|alex|james|tom|aaron|fred|jorge|thomas)\\b/i;
+  const malePattern=/\b(male|david|mark|guy|daniel|alex|james|tom|aaron|fred|jorge|thomas)\b/i;
   const maleVoices=voices.filter(v=>malePattern.test(v.name));
   const matchingMale=maleVoices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
   const voice=matchingMale||maleVoices[0]||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
