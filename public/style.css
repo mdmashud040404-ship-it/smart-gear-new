@@ -115,3 +115,15 @@ nav{justify-content:center;gap:clamp(18px,4vw,42px);border-bottom:1px solid #e4e
 @keyframes heroDepth{from{transform:translateY(0) rotateX(0)}to{transform:translateY(-5px) rotateX(3deg)}}
 @media(max-width:650px){.social-btn{font-size:10px;padding:6px 3px}.social-actions{gap:1px}}
 @media(prefers-reduced-motion:reduce){.hero-visual{animation:none!important}}
+
+.auth-providers{display:grid;gap:10px;margin:16px 0}
+.auth-providers button,.email-login button,#sendOtp,#verifyOtp{width:100%;padding:12px;border-radius:11px;font-weight:750}
+.auth-google{background:#fff!important;color:#263238!important;border:1px solid #d7e0e3!important}
+.auth-facebook{background:#1877f2!important;color:#fff!important}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#8a969b;font-size:12px;margin:18px 0}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#e4ebea;flex:1}
+#sendOtp,#verifyOtp{background:#078b73;color:#fff;margin:8px 0}
+#otpBox{margin-top:12px;padding:12px;border-radius:12px;background:#f0faf7}
+.email-login{margin-top:18px;padding-top:14px;border-top:1px solid #e6eeee}
+.email-login summary{cursor:pointer;color:#087f70;font-weight:700;margin-bottom:12px}
+.email-login input{margin:8px 0}
