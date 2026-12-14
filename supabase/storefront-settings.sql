@@ -19,3 +19,6 @@ drop policy if exists "staff upload offer posters" on storage.objects;
 create policy "staff upload offer posters" on storage.objects for insert to authenticated with check (bucket_id='offer-posters' and public.is_staff());
 drop policy if exists "staff delete offer posters" on storage.objects;
 create policy "staff delete offer posters" on storage.objects for delete to authenticated using (bucket_id='offer-posters' and public.is_staff());
+-- Permit bank transfer as an order payment method when enabled by the owner.
+alter table public.orders drop constraint if exists orders_payment_method_check;
+alter table public.orders add constraint orders_payment_method_check check(payment_method in ('bkash_manual','nagad_manual','bank_manual','cod'));
