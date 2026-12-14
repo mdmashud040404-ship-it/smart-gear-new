@@ -21,11 +21,23 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.5, maxOutputTokens: 700 } })
     });
     const data = await response.json();
-    if (!response.ok) {\n      console.error('Gemini API error:', response.status, data?.error?.message || 'Unknown provider error');\n      const status = response.status;\n      const message = status === 401 || status === 403\n        ? 'AI API Key যাচাই করা যাচ্ছে না। Vercel-এর GEMINI_API_KEY সেটিং পরীক্ষা করুন।'\n        : status === 429\n          ? 'AI ব্যবহারের সীমা আপাতত শেষ হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।'\n          : status === 404\n            ? 'AI মডেলটি পাওয়া যায়নি। সার্ভার সেটিং পরীক্ষা প্রয়োজন।'\n            : 'AI সেবা সাময়িকভাবে ব্যস্ত। কিছুক্ষণ পর আবার চেষ্টা করুন।';\n      return res.status(502).json({ error: message });\n    }
+    if (!response.ok) {
+      console.error('Gemini API error:', response.status, data?.error?.message || 'Unknown provider error');
+      const status = response.status;
+      const errorMessage = status === 401 || status === 403
+        ? 'AI API Key যাচাই করা যাচ্ছে না। Vercel-এর GEMINI_API_KEY সেটিং পরীক্ষা করুন।'
+        : status === 429
+          ? 'AI ব্যবহারের সীমা আপাতত শেষ হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।'
+          : status === 404
+            ? 'AI মডেলটি পাওয়া যায়নি। সার্ভার সেটিং পরীক্ষা প্রয়োজন।'
+            : 'AI সেবা সাময়িকভাবে ব্যস্ত। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+      return res.status(502).json({ error: errorMessage });
+    }
     const answer = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
     if (!answer) return res.status(502).json({ error: 'AI থেকে উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।' });
     return res.status(200).json({ answer });
-  } catch (_) {
+  } catch (err) {
+    console.error('SMART GEAR assistant request failed:', err?.message || 'Unknown error');
     return res.status(502).json({ error: 'সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।' });
   }
 };
