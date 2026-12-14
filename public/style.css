@@ -127,3 +127,39 @@ nav{justify-content:center;gap:clamp(18px,4vw,42px);border-bottom:1px solid #e4e
 .email-login{margin-top:18px;padding-top:14px;border-top:1px solid #e6eeee}
 .email-login summary{cursor:pointer;color:#087f70;font-weight:700;margin-bottom:12px}
 .email-login input{margin:8px 0}
+
+/* Clean mobile-first SMART GEAR login */
+.login-page{min-height:100vh;background:radial-gradient(circle at 15% 5%,#dff7ef 0,transparent 34%),linear-gradient(145deg,#f5faf8,#edf3f7);padding:28px 14px}
+.login-wrap{width:min(100%,460px);margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.login-brand{display:flex;align-items:center;gap:10px;margin:8px 0 22px;color:#075f55;text-decoration:none;font-size:22px;font-weight:950;letter-spacing:.4px}
+.login-brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#10a98c,#07564f);color:#fff;box-shadow:0 8px 18px #087f7040;font-size:17px}
+.login-card{width:100%;padding:clamp(22px,6vw,34px);border:1px solid #e1ece8;border-radius:24px;background:rgba(255,255,255,.96);box-shadow:0 22px 65px #17483b12}
+.login-welcome{text-align:center;margin-bottom:22px}
+.login-kicker{font-size:10px;font-weight:900;letter-spacing:2.5px;color:#0b9a7d}
+.login-welcome h1{font-size:clamp(22px,5vw,27px);line-height:1.35;margin:8px 0;color:#172d35}
+.login-welcome p{margin:0;color:#718087;font-size:13px}
+.login-card label{display:block;margin:10px 0 6px;color:#344b50;font-size:13px;font-weight:750}
+.login-card input{width:100%;min-width:0;padding:13px 14px;border:1px solid #dce8e5;border-radius:11px;background:#fbfdfc;color:#172d35;font:inherit;outline:none}
+.login-card input:focus{border-color:#0b9b80;box-shadow:0 0 0 3px #0b9b8018}
+.auth-providers{display:grid;gap:11px;margin:0}
+.auth-providers button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:11px;border-radius:12px;font-size:14px}
+.auth-google{background:#fff!important;color:#263238!important;border:1px solid #dce5e7!important}
+.auth-google:hover{background:#f7faf9!important}
+.auth-facebook{background:#1877f2!important;color:#fff!important}
+.provider-symbol{display:grid;place-items:center;width:23px;height:23px;font-size:17px;font-weight:950}
+.auth-divider{display:flex;align-items:center;gap:11px;margin:21px 0;color:#87959a;font-size:11px;white-space:nowrap}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#e7eeec;flex:1}
+.phone-login button,#verifyOtp,.email-login #login{width:100%;min-height:47px;margin-top:11px;border-radius:11px;background:linear-gradient(100deg,#087f70,#10a88b);font-size:14px}
+.otp-box{margin-top:14px;padding:15px;border:1px solid #d9eee7;border-radius:13px;background:#f3fbf8}
+.otp-box[hidden]{display:none}
+.email-login{margin-top:22px;padding-top:17px;border-top:1px solid #e9efed}
+.email-login summary{cursor:pointer;color:#087f70;font-size:13px;font-weight:800;list-style:none}
+.email-login summary:after{content:"＋";float:right;font-size:17px;line-height:1}
+.email-login[open] summary:after{content:"−"}
+.email-login input{margin-bottom:5px}
+.email-login .email-secondary{width:100%;margin-top:9px;background:#eaf6f2;color:#087565}
+.email-login .email-link{display:block;margin:8px auto 0;padding:6px;background:transparent;color:#087f70;font-size:12px}
+.login-message{min-height:22px;margin:14px 0 0;text-align:center;font-size:12px;overflow-wrap:anywhere}
+.login-footnote{margin:8px 0 0;text-align:center;color:#98a3a5;font-size:10px}
+.login-home{margin:20px 0 5px;color:#087f70;text-decoration:none;font-size:13px;font-weight:750}
+@media(max-width:380px){.login-page{padding:18px 11px}.login-card{padding:20px 17px;border-radius:19px}.login-brand{margin-bottom:16px}}
