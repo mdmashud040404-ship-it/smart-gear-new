@@ -10,6 +10,30 @@
  if(productWords){const a=document.createElement('a');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(message+' review');a.target='_blank';a.rel='noopener noreferrer';a.textContent='▶ YouTube-এ রিভিউ খুঁজুন';a.className='sg-ai-msg bot';a.style.display='block';messages.appendChild(a);messages.scrollTop=messages.scrollHeight}
  }catch(err){wait.remove();add(err.message,'bot')}
  });
- document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastAnswer))}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
+ function speakAnswer(text){
+  const synth=window.speechSynthesis;
+  synth.cancel();
+  const voices=synth.getVoices();
+  const parts=text.match(/[\\u0980-\\u09FF]+(?:[’'\\-][\\u0980-\\u09FF]+)*|[^\\u0980-\\u09FF]+/g)||[text];
+  const chunks=parts.filter(x=>x.trim());
+  function speakNext(i){
+   if(i>=chunks.length)return;
+   const part=chunks[i],isBangla=/[\\u0980-\\u09FF]/.test(part);
+   const lang=isBangla?'bn-BD':'en-US';
+   const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(isBangla?'bn':'en'));
+   const male=matching.find(v=>/male|david|mark|guy|daniel|alex|james/i.test(v.name));
+   const preferred=male||matching.find(v=>/google|microsoft|natural/i.test(v.name))||matching[0];
+   const utterance=new SpeechSynthesisUtterance(part);
+   utterance.lang=lang;
+   if(preferred)utterance.voice=preferred;
+   utterance.rate=0.9;
+   utterance.pitch=0.95;
+   utterance.onend=()=>speakNext(i+1);
+   utterance.onerror=()=>speakNext(i+1);
+   synth.speak(utterance);
+  }
+  speakNext(0);
+ }
+ document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window){speakAnswer(lastAnswer)}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
  document.getElementById('sgAiVoice').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('আপনার ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়।','bot');return}const rec=new SR();rec.lang='bn-BD';rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};rec.onerror=()=>add('ভয়েস শোনা যায়নি। আবার চেষ্টা করুন।','bot');rec.start()});
 })();
