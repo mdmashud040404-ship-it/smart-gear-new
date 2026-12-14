@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="bn">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMART GEAR - Cart</title><link rel="stylesheet" href="style.css">
+<style>
+.cart-wrap{max-width:760px;margin:28px auto}.cart-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-item:last-child{border:0}.summary-row{display:flex;justify-content:space-between;padding:9px 0}.total{font-size:22px;font-weight:850;color:var(--brand)}.cart-select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit}.full{width:100%;margin-top:14px;padding:14px}.small{font-size:13px;color:var(--muted)}
+</style></head>
+<body><header class="top"><a class="brand" href="/">SMART GEAR</a><a href="/">হোম</a><a href="payment.html">পেমেন্ট</a></header>
+<main class="cart-wrap"><h1>আপনার কার্ট</h1><div class="cart-card"><div id="items">কার্ট লোড হচ্ছে...</div></div>
+<div class="cart-card"><h2>ডেলিভারি এলাকা</h2><label for="zone">আপনার ডেলিভারি এলাকা নির্বাচন করুন</label><select class="cart-select" id="zone"><option value="inside">চট্টগ্রামের ভিতরে — ৳৮০</option><option value="outside">চট্টগ্রামের বাইরে — ৳১৫০</option></select>
+<div class="summary-row"><span>পণ্যের মোট</span><strong id="subtotal">৳০</strong></div><div class="summary-row"><span>ডেলিভারি চার্জ</span><strong id="shipping">৳৮০</strong></div><div class="summary-row total"><span>সর্বমোট</span><span id="grand">৳৮০</span></div>
+<button class="full" id="payBtn" type="button">পেমেন্টে এগিয়ে যান</button><p class="small">পেমেন্টের আগে পণ্যের দাম ও ডেলিভারি ঠিকানা যাচাই করুন।</p></div></main>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const cfg=window.SG_CONFIG||{};const ready=cfg.SUPABASE_URL&&cfg.SUPABASE_URL.startsWith('https://')&&cfg.SUPABASE_ANON_KEY;const db=ready&&window.supabase?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
+const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');let subtotal=0;let cartIds=[];
+function shipping(){return document.getElementById('zone').value==='inside'?80:150}
+function updateTotals(){const fee=shipping();document.getElementById('subtotal').textContent=money(subtotal);document.getElementById('shipping').textContent=money(fee);document.getElementById('grand').textContent=money(subtotal+fee)}
+async function init(){cartIds=JSON.parse(localStorage.getItem('sg_cart')||'[]');const box=document.getElementById('items');if(!cartIds.length){box.textContent='আপনার কার্ট খালি।';document.getElementById('payBtn').disabled=true;return}if(!db){box.textContent='পণ্য দেখাতে Supabase সংযোগ প্রয়োজন।';document.getElementById('payBtn').disabled=true;return}
+const {data,error}=await db.from('products').select('id,name,price').in('id',cartIds);if(error){box.textContent='কার্ট লোড করা যায়নি: '+error.message;document.getElementById('payBtn').disabled=true;return}
+const counts={};cartIds.forEach(id=>counts[id]=(counts[id]||0)+1);subtotal=0;box.innerHTML=(data||[]).map(p=>{const qty=counts[p.id]||0;subtotal+=Number(p.price||0)*qty;return '<div class="cart-item"><span>'+esc(p.name)+' × '+qty+'</span><strong>'+money(Number(p.price||0)*qty)+'</strong></div>'}).join('');updateTotals()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('zone').addEventListener('change',updateTotals);
+document.getElementById('payBtn').addEventListener('click',()=>{const fee=shipping();location.href='payment.html?amount='+(subtotal+fee)+'&subtotal='+subtotal+'&shipping='+fee+'&zone='+document.getElementById('zone').value});
+init();
+</script></body></html>
