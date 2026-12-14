@@ -1,6 +1,62 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>লগইন | SMART GEAR</title><link rel="stylesheet" href="style.css"></head><body><main class="panel form"><h1>SMART GEAR লগইন</h1><p class="muted">আপনার পছন্দের মাধ্যমে নিরাপদে লগইন করুন</p>
-<div class="auth-providers"><button id="googleLogin" type="button" class="auth-google">G&nbsp; Google দিয়ে চালিয়ে যান</button><button id="facebookLogin" type="button" class="auth-facebook">f&nbsp; Facebook দিয়ে চালিয়ে যান</button></div>
-<div class="auth-divider"><span>অথবা ফোন নম্বর দিয়ে</span></div>
-<label for="phone">WhatsApp নম্বর</label><input id="phone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel"><button id="sendOtp" type="button">WhatsApp-এ OTP পাঠান</button>
-<div id="otpBox" hidden><label for="otp">৬ সংখ্যার OTP</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="OTP লিখুন"><button id="verifyOtp" type="button">OTP যাচাই করে লগইন</button></div>
-<details class="email-login"><summary>ইমেইল ও পাসওয়ার্ড দিয়ে লগইন</summary><input id="email" type="email" placeholder="ইমেইল"><input id="password" type="password" placeholder="পাসওয়ার্ড"><button id="login" type="button">লগইন</button> <button id="signup" type="button">নতুন অ্যাকাউন্ট</button><button id="forgot" type="button">পাসওয়ার্ড ভুলে গেছেন?</button></details><p id="msg" class="muted" role="status" aria-live="polite"></p><a href="/">হোমে ফিরুন</a></main><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script></body></html>
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#075f55">
+  <title>লগইন | SMART GEAR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <a class="login-brand" href="/" aria-label="SMART GEAR হোম">
+      <span class="login-brand-mark">SG</span>
+      <span>SMART GEAR</span>
+    </a>
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-welcome">
+        <span class="login-kicker">WELCOME BACK</span>
+        <h1 id="loginTitle">আপনার অ্যাকাউন্টে লগইন করুন</h1>
+        <p>সহজে ও নিরাপদে কেনাকাটা চালিয়ে যেতে লগইন করুন।</p>
+      </div>
+
+      <div class="auth-providers">
+        <button id="googleLogin" type="button" class="auth-google"><span class="provider-symbol">G</span><span>Google দিয়ে চালিয়ে যান</span></button>
+        <button id="facebookLogin" type="button" class="auth-facebook"><span class="provider-symbol">f</span><span>Facebook দিয়ে চালিয়ে যান</span></button>
+      </div>
+
+      <div class="auth-divider"><span>অথবা WhatsApp নম্বর দিয়ে</span></div>
+
+      <div class="phone-login">
+        <label for="phone">WhatsApp নম্বর</label>
+        <input id="phone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
+        <button id="sendOtp" type="button">WhatsApp-এ OTP পাঠান</button>
+      </div>
+
+      <div id="otpBox" class="otp-box" hidden>
+        <label for="otp">৬ সংখ্যার OTP</label>
+        <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="৬ সংখ্যার কোড লিখুন">
+        <button id="verifyOtp" type="button">OTP যাচাই করে লগইন</button>
+      </div>
+
+      <details class="email-login">
+        <summary>ইমেইল ও পাসওয়ার্ড দিয়ে লগইন</summary>
+        <label for="email">ইমেইল</label>
+        <input id="email" type="email" placeholder="আপনার ইমেইল" autocomplete="email">
+        <label for="password">পাসওয়ার্ড</label>
+        <input id="password" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
+        <button id="login" type="button">লগইন</button>
+        <button id="signup" type="button" class="email-secondary">নতুন অ্যাকাউন্ট তৈরি</button>
+        <button id="forgot" type="button" class="email-link">পাসওয়ার্ড ভুলে গেছেন?</button>
+      </details>
+
+      <p id="msg" class="login-message muted" role="status" aria-live="polite"></p>
+      <p class="login-footnote">লগইন করতে সমস্যা হলে পরে আবার চেষ্টা করুন।</p>
+    </section>
+    <a class="login-home" href="/">← হোমপেজে ফিরে যান</a>
+  </main>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
