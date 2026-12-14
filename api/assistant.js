@@ -18,12 +18,16 @@ module.exports = async (req, res) => {
   ].join('\n');
 
   try {
-    const headers = { 'Content-Type': 'application/json' };
-    // On Vercel deployments AI Gateway can use project OIDC automatically.
-    // For non-Vercel environments, set AI_GATEWAY_API_KEY as a server secret.
-    if (process.env.AI_GATEWAY_API_KEY) {
-      headers.Authorization = 'Bearer ' + process.env.AI_GATEWAY_API_KEY;
+    const gatewayToken = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+    if (!gatewayToken) {
+      return res.status(503).json({
+        error: 'AI Gateway সংযোগ পাওয়া যায়নি। Vercel Project-এর OIDC চালু আছে কি না পরীক্ষা করুন।'
+      });
     }
+    const headers = {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + gatewayToken
+    };
 
     const upstream = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
       method: 'POST',
