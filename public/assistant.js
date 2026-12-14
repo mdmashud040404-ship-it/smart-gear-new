@@ -13,26 +13,25 @@
  function speakAnswer(text){
   const synth=window.speechSynthesis;
   synth.cancel();
+  const clean=String(text)
+   .replace(/[₹$€£¥৳]/g,' ')
+   .replace(/[^\\p{L}\\p{N}\\s,.'’-]/gu,' ')
+   .replace(/\\s+/g,' ')
+   .trim();
+  if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');return}
   const voices=synth.getVoices();
-  const parts=text.match(/[\\u0980-\\u09FF]+(?:[’'\\-][\\u0980-\\u09FF]+)*|[^\\u0980-\\u09FF]+/g)||[text];
-  const chunks=parts.filter(x=>x.trim());
-  function speakNext(i){
-   if(i>=chunks.length)return;
-   const part=chunks[i],isBangla=/[\\u0980-\\u09FF]/.test(part);
-   const lang=isBangla?'bn-BD':'en-US';
-   const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(isBangla?'bn':'en'));
-   const male=matching.find(v=>/male|david|mark|guy|daniel|alex|james/i.test(v.name));
-   const preferred=male||matching.find(v=>/google|microsoft|natural/i.test(v.name))||matching[0];
-   const utterance=new SpeechSynthesisUtterance(part);
-   utterance.lang=lang;
-   if(preferred)utterance.voice=preferred;
-   utterance.rate=0.9;
-   utterance.pitch=0.95;
-   utterance.onend=()=>speakNext(i+1);
-   utterance.onerror=()=>speakNext(i+1);
-   synth.speak(utterance);
-  }
-  speakNext(0);
+  const isBangla=(clean.match(/[\\u0980-\\u09FF]/g)||[]).length >= (clean.match(/[A-Za-z]/g)||[]).length;
+  const langPrefix=isBangla?'bn':'en';
+  const malePattern=/\\b(male|david|mark|guy|daniel|alex|james|tom|aaron|fred|jorge|thomas)\\b/i;
+  const maleVoices=voices.filter(v=>malePattern.test(v.name));
+  const matchingMale=maleVoices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
+  const voice=matchingMale||maleVoices[0]||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
+  const utterance=new SpeechSynthesisUtterance(clean);
+  utterance.lang=isBangla?'bn-BD':'en-US';
+  if(voice)utterance.voice=voice;
+  utterance.rate=0.88;
+  utterance.pitch=0.85;
+  synth.speak(utterance);
  }
  document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window){speakAnswer(lastAnswer)}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
  document.getElementById('sgAiVoice').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('আপনার ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়।','bot');return}const rec=new SR();rec.lang='bn-BD';rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};rec.onerror=()=>add('ভয়েস শোনা যায়নি। আবার চেষ্টা করুন।','bot');rec.start()});
