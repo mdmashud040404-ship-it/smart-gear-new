@@ -163,3 +163,24 @@ nav{justify-content:center;gap:clamp(18px,4vw,42px);border-bottom:1px solid #e4e
 .login-footnote{margin:8px 0 0;text-align:center;color:#98a3a5;font-size:10px}
 .login-home{margin:20px 0 5px;color:#087f70;text-decoration:none;font-size:13px;font-weight:750}
 @media(max-width:380px){.login-page{padding:18px 11px}.login-card{padding:20px 17px;border-radius:19px}.login-brand{margin-bottom:16px}}
+
+
+/* Dedicated product comment dialog */
+.sg-comment-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(9,22,29,.62);backdrop-filter:blur(5px)}
+.sg-comment-modal[hidden]{display:none}
+.sg-comment-dialog{width:min(560px,100%);max-height:min(82dvh,720px);display:flex;flex-direction:column;background:#fff;border:1px solid #dce9e5;border-radius:20px;box-shadow:0 24px 80px #061d1b55;overflow:hidden}
+.sg-comment-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:linear-gradient(110deg,#075f55,#0b947d);color:#fff}
+.sg-comment-header strong,.sg-comment-header small{display:block}
+.sg-comment-header small{font-size:12px;opacity:.82;margin-top:3px}
+.sg-comment-header button{background:#ffffff24;color:#fff;font-size:25px;padding:2px 12px}
+.sg-comment-list{flex:1;min-height:100px;overflow-y:auto;padding:15px;background:#f6faf8}
+.sg-comment-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px;margin:0 0 9px;background:#fff;border:1px solid #e3eee9;border-radius:12px}
+.sg-comment-item p{margin:0;min-width:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;color:#1b3033;font-size:14px}
+.sg-comment-delete{flex:0 0 auto;background:#fff0f0;color:#c33343;border:1px solid #f3d5d8;padding:6px 10px;font-size:12px}
+.sg-comment-delete:hover{background:#c33343;color:#fff}
+.sg-comment-empty{padding:28px 10px;text-align:center;color:#788783}
+.sg-comment-form{padding:13px;border-top:1px solid #e4eeea;background:#fff;display:grid;gap:9px}
+.sg-comment-form textarea{width:100%;min-height:90px;resize:vertical;border:1px solid #cbded7;border-radius:12px;padding:12px;font:inherit;font-size:15px;line-height:1.5;color:#172d35;background:#fff;outline:none}
+.sg-comment-form textarea:focus{border-color:#0b9b80;box-shadow:0 0 0 3px #0b9b8018}
+.sg-comment-form button{width:100%;padding:12px}
+@media(max-width:500px){.sg-comment-modal{padding:8px}.sg-comment-dialog{max-height:88dvh;border-radius:16px}.sg-comment-item p{font-size:13px}}
