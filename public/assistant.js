@@ -14,51 +14,13 @@
   bot.textContent='উত্তর আসছে…';
   let answer='';
   try{
-   const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});
-   if(!r.ok){
-    const data=await r.json().catch(()=>({}));
-    throw new Error(data.error||'এই মুহূর্তে উত্তর পাওয়া যাচ্ছে না।');
-   }
-   if(!r.body)throw new Error('এই ব্রাউজারে স্ট্রিমিং সমর্থিত নয়।');
-   bot.textContent='';
-   const reader=r.body.getReader();
-   const decoder=new TextDecoder();
-   let buffer='';
-   while(true){
-    const part=await reader.read();
-    if(part.done)break;
-    buffer+=decoder.decode(part.value,{stream:true});
-    buffer=buffer.replace(/\r\n/g,'\n');
-    const events=buffer.split('\n\n');
-    buffer=events.pop()||'';
-    for(const event of events){
-     const line=event.split('\n').find(x=>x.startsWith('data:'));
-     if(!line)continue;
-     const payload=line.slice(5).trim();
-     if(!payload||payload==='[DONE]')continue;
-     let chunk;
-     try{chunk=JSON.parse(payload)}catch(_){continue}
-     const piece=chunk.choices?.[0]?.delta?.content;
-     if(typeof piece==='string'&&piece){
-      answer+=piece;
-      bot.textContent=answer;
-      messages.scrollTop=messages.scrollHeight;
-     }
-    }
-   }
-   if(buffer.trim()){
-    const line=buffer.split('\n').find(x=>x.startsWith('data:'));
-    if(line){
-     const payload=line.slice(5).trim();
-     if(payload&&payload!=='[DONE]'){
-      try{
-       const chunk=JSON.parse(payload);
-       const piece=chunk.choices?.[0]?.delta?.content;
-       if(typeof piece==='string'&&piece){answer+=piece;bot.textContent=answer}
-      }catch(_){}
-     }
-    }
-   }
+   const cfg=window.SG_CONFIG||{};
+   if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw new Error('Supabase public configuration পাওয়া যায়নি।');
+   const endpoint=cfg.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/assistant';
+   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY,'Authorization':'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({message})});
+   const data=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(data.error||'এই মুহূর্তে উত্তর পাওয়া যাচ্ছে না।');
+   answer=String(data.answer||'').trim();
    if(!answer)throw new Error('AI থেকে উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।');
    lastAnswer=answer.trim();
    bot.textContent=lastAnswer;
