@@ -6,9 +6,11 @@ function show(t){if(msg)msg.textContent=t}
 function normalizePhone(v){let n=v.replace(/[\s()-]/g,'');if(n.startsWith('01'))n='+88'+n;else if(n.startsWith('8801'))n='+'+n;return n}
 if(client){
   client.auth.onAuthStateChange((event,session)=>{
-    if(session&&(event==='SIGNED_IN'||event==='INITIAL_SESSION')&&location.pathname.endsWith('/login.html')){
+    // Only redirect after an OAuth provider returns to this page.
+    // Do not redirect merely because an existing session is restored.
+    if(session&&location.pathname.endsWith('/login.html')){
       const hasOAuthCode=new URLSearchParams(location.search).has('code')||location.hash.includes('access_token');
-      if(hasOAuthCode||event==='SIGNED_IN')location.replace(nextUrl());
+      if(hasOAuthCode)location.replace(nextUrl());
     }
   });
 }
