@@ -334,3 +334,12 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 @keyframes sgOrbSpark{0%,100%{opacity:.4;scale:.75}50%{opacity:1;scale:1.2}}
 @media(max-width:480px){.sg-ai-fab{width:68px;height:68px;right:14px;bottom:14px}.sg-ai-orb-core{font-size:32px}.sg-ai-orb-spark{top:13px;right:16px}}
 @media(prefers-reduced-motion:reduce){.sg-ai-fab,.sg-ai-fab::before,.sg-ai-fab::after,.sg-ai-orb-halo,.sg-ai-orb-core,.sg-ai-orb-spark{animation:none!important}}
+
+/* Clear contact brand icons and visible sale pricing */
+.contact-icon{width:30px;height:30px;flex:0 0 30px}
+.contact-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.imo-mark{font-size:12px;font-weight:950;font-style:italic;letter-spacing:-1px}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.price-old{font-size:13px;color:#89939e;font-weight:600}
+.price-current{font-size:20px;color:#087f70;font-weight:950}
+.discount-save{margin:0 0 9px;color:#0b8a58;font-size:12px;font-weight:800}
