@@ -16,7 +16,17 @@
   await navigator.serviceWorker.register('/voice-sw.js');
   await navigator.serviceWorker.ready;
  }
- try{if(localStorage.getItem(KEY)==='1'){complete();}}catch(_){}
+ async function restoreDownloadState(){
+  try{
+   if(localStorage.getItem(KEY)!=='1')return;
+   const cache=await caches.open(CACHE);
+   const keys=await cache.keys();
+   const cachedPaths=new Set(keys.map(request=>new URL(request.url).pathname));
+   if(assets.every(path=>cachedPaths.has('/mithi/'+path)))complete();
+   else localStorage.removeItem(KEY);
+  }catch(_){}
+ }
+ restoreDownloadState();
  window.addEventListener('load',function(){
   if(!button.hidden&&'serviceWorker' in navigator)registerWorker().catch(function(){});
  });
