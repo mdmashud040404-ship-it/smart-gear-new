@@ -2,6 +2,8 @@
  const panel=document.getElementById('sgAiPanel'),open=document.getElementById('sgAiOpen'),close=document.getElementById('sgAiClose');
  const form=document.getElementById('sgAiForm'),input=document.getElementById('sgAiInput'),messages=document.getElementById('sgAiMessages');
  let lastAnswer='';
+ let activeSpeechButton=null;
+ function resetSpeechButton(){if(activeSpeechButton){activeSpeechButton.textContent='🔊';activeSpeechButton.title='শুনতে চাপ দিন';activeSpeechButton.dataset.playing='false';activeSpeechButton=null;}}
  function add(text,who){const el=document.createElement('div');el.className='sg-ai-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
  open.addEventListener('click',()=>{panel.hidden=false;input.focus()});close.addEventListener('click',()=>panel.hidden=true);
  form.addEventListener('submit',async e=>{
@@ -42,17 +44,29 @@
   btn.type='button';
   btn.className='sg-ai-read-btn';
   btn.textContent='🔊';
-  btn.title='এই উত্তরটি শুনুন';
+  btn.title='শুনতে চাপ দিন';
+  btn.dataset.playing='false';
   btn.setAttribute('aria-label','এই উত্তরটি শুনুন');
   btn.addEventListener('click',()=>{
    if(!('speechSynthesis'in window)){add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot');return;}
-   speakAnswer(text);
+   if(btn.dataset.playing==='true'){
+    window.speechSynthesis.cancel();
+    resetSpeechButton();
+    return;
+   }
+   if(activeSpeechButton&&activeSpeechButton!==btn)window.speechSynthesis.cancel();
+   resetSpeechButton();
+   activeSpeechButton=btn;
+   btn.dataset.playing='true';
+   btn.textContent='⏹';
+   btn.title='বন্ধ করতে আবার চাপ দিন';
+   speakAnswer(text,btn);
   });
   messageEl.appendChild(btn);
  }
- function speakAnswer(text){
+ function speakAnswer(text,button=null){
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
-   add('এই ব্রাউজারে Text-to-Speech সুবিধা চালু নেই।','bot');return;
+   add('এই ব্রাউজারে Text-to-Speech সুবিধা চালু নেই।','bot');resetSpeechButton();return;
   }
   const synth=window.speechSynthesis;
   synth.cancel();
@@ -62,7 +76,7 @@
    .replace(/[*_#>\x60~|{}\[\]<>₹$€£¥৳]/g,' ')
    .replace(/[^\p{L}\p{N}\s,.;:?!'’()\-।]/gu,' ')
    .replace(/\s+/g,' ').trim();
-  if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');return;}
+  if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');resetSpeechButton();return;}
   const banglaText=/[\u0980-\u09FF]/.test(clean);
   let finished=false;
   let timer=null;
@@ -80,6 +94,7 @@
    // Never use an English voice to read Bengali text.
    if(banglaText&&!matching.length){
     add('বাংলা ভয়েস পাওয়া যায়নি। ফোনের Settings → System → Languages & input → Text-to-speech output-এ গিয়ে Google Speech Services নির্বাচন করে Bengali voice ইনস্টল করুন। তারপর আবার চেষ্টা করুন।','bot');
+    resetSpeechButton();
     return;
    }
    const preferred=matching.find(v=>banglaText&&normalizeLang(v.lang)==='bn-bd')
@@ -99,7 +114,7 @@
    }
    let index=0;
    function speakNext(){
-    if(index>=chunks.length)return;
+    if(index>=chunks.length){resetSpeechButton();return;}
     const utterance=new SpeechSynthesisUtterance(chunks[index++]);
     if(preferred)utterance.voice=preferred;
     utterance.lang=preferred?.lang||(banglaText?'bn-BD':'en-US');
@@ -109,6 +124,7 @@
     utterance.onerror=event=>{
      if(event&&event.error==='interrupted')return;
      add('ভয়েস চালাতে সমস্যা হয়েছে। ফোনের Text-to-Speech voice ও ভাষা সেটিংস পরীক্ষা করুন।','bot');
+     resetSpeechButton();
     };
     synth.resume?.();
     synth.speak(utterance);
