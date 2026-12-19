@@ -12,7 +12,7 @@ A fresh starter project. It does not modify your old website.
 1. Create a new Supabase project (keep the old project untouched).
 2. In Supabase SQL Editor, run supabase/schema.sql.
 3. In public/config.js, replace placeholders with the new Supabase project URL and anon key.
-4. Deploy to Cloudflare Pages (build command empty; output directory public).
+4. Deploy to Cloudflare Pages (build command: `node scripts/fetch-mithi.mjs`; output directory: `public`). The build downloads the official Mithi Tiny browser runtime and model assets. The chat download button then saves those assets for offline use on each device.
 5. Enable email/password sign-in in Supabase Auth and create your own account.
 6. Promote your own account once using SQL: update public.profiles set role='owner' where email='YOUR_EMAIL';
 7. Sign in at /admin.html. The owner can invite up to 20 admin accounts.
