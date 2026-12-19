@@ -3,6 +3,7 @@
  const form=document.getElementById('sgAiForm'),input=document.getElementById('sgAiInput'),messages=document.getElementById('sgAiMessages');
  let lastAnswer='';
  let activeSpeechButton=null;
+ function stopSpeechPlayback(){try{window.speechSynthesis?.cancel();}catch(_){}try{window.SGMithi?.stop();}catch(_){}}
  function resetSpeechButton(){if(activeSpeechButton){activeSpeechButton.textContent='🔊';activeSpeechButton.title='শুনতে চাপ দিন';activeSpeechButton.dataset.playing='false';activeSpeechButton=null;}}
  function add(text,who){const el=document.createElement('div');el.className='sg-ai-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
  open.addEventListener('click',()=>{panel.hidden=false;input.focus()});close.addEventListener('click',()=>panel.hidden=true);
@@ -50,11 +51,11 @@
   btn.addEventListener('click',()=>{
    if(!('speechSynthesis'in window)){add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot');return;}
    if(btn.dataset.playing==='true'){
-    window.speechSynthesis.cancel();
+    stopSpeechPlayback();
     resetSpeechButton();
     return;
    }
-   if(activeSpeechButton&&activeSpeechButton!==btn)window.speechSynthesis.cancel();
+   if(activeSpeechButton&&activeSpeechButton!==btn)stopSpeechPlayback();
    resetSpeechButton();
    activeSpeechButton=btn;
    btn.dataset.playing='true';
@@ -78,6 +79,16 @@
    .replace(/\s+/g,' ').trim();
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');resetSpeechButton();return;}
   const banglaText=/[\u0980-\u09FF]/.test(clean);
+  if(banglaText&&!arguments[2]&&window.SGMithi&&window.SGMithi.isSupported()){
+   const targetButton=button;
+   window.SGMithi.speak(clean).then(()=>{if(!targetButton||activeSpeechButton===targetButton)resetSpeechButton();}).catch(error=>{
+    if(targetButton&&(activeSpeechButton!==targetButton||targetButton.dataset.playing!=='true'))return;
+    if(error&&error.message==='Voice playback stopped.')return;
+    add('ডিভাইসের বাংলা ভয়েস দিয়ে বিকল্পভাবে পড়ার চেষ্টা করছি।','bot');
+    speakAnswer(clean,targetButton,true);
+   });
+   return;
+  }
   let finished=false;
   let timer=null;
   const normalizeLang=value=>String(value||'').toLowerCase().replace(/_/g,'-');
