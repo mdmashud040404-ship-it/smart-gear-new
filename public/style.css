@@ -192,3 +192,32 @@ nav{justify-content:center;gap:clamp(18px,4vw,42px);border-bottom:1px solid #e4e
 @keyframes ownerBannerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes ownerBannerDepth{0%,100%{transform:rotateX(0) rotateY(0) scale(1)}50%{transform:rotateX(1deg) rotateY(-.6deg) scale(1.006)}}
 @media(prefers-reduced-motion:reduce){.owner-poster-3d,.owner-poster-image{animation:none;transform:none}}
+
+
+/* SMART GEAR GLOBAL PREMIUM 3D THEME */
+:root{--ink:#101d35;--muted:#64748b;--brand:#0756a5;--brand2:#16a6ed;--bg:#f2f6fc;--line:#dce6f2;--shadow:0 14px 36px rgba(7,35,76,.10);--sg-navy:#061a35;--sg-blue:#0877ce;--sg-cyan:#42d7ff;--sg-yellow:#ffd400}
+body{color:var(--ink);background:radial-gradient(ellipse at 8% 0%,rgba(37,170,255,.10),transparent 32%),radial-gradient(ellipse at 94% 18%,rgba(255,212,0,.09),transparent 26%),linear-gradient(145deg,#f7faff,#edf3fb 65%,#f8fbff);background-attachment:fixed}
+.top{background:rgba(255,255,255,.88);border-bottom:1px solid rgba(8,65,125,.12);box-shadow:0 8px 26px rgba(4,29,66,.08);backdrop-filter:blur(18px)}
+.brand{filter:drop-shadow(0 5px 10px rgba(4,76,145,.12))}
+.brand-mark,.login-brand-mark{background:linear-gradient(145deg,#159ce8,#063b78)!important;box-shadow:0 9px 20px rgba(3,79,151,.28),inset 1px 1px 2px rgba(255,255,255,.5)!important}
+nav{background:rgba(255,255,255,.86);border-color:rgba(8,65,125,.10);backdrop-filter:blur(16px)}
+nav a{transition:color .2s,transform .2s}nav a:hover{transform:translateY(-2px);color:#0877ce}
+.hero{background:linear-gradient(125deg,#041a35 0%,#06477e 52%,#0785b9 100%);box-shadow:0 24px 60px rgba(3,47,91,.24),inset 0 1px 0 rgba(255,255,255,.18)}
+.hero .btn,.btn,button{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;transform-style:preserve-3d}
+.btn,button{background:linear-gradient(135deg,#087ed0,#064b99);box-shadow:0 6px 0 #043c79,0 12px 22px rgba(4,76,145,.18)}
+.btn:hover,button:hover{background:linear-gradient(135deg,#159ce8,#0757a6);transform:translateY(-3px);box-shadow:0 9px 0 #043c79,0 17px 28px rgba(4,76,145,.24)}
+.btn:active,button:active{transform:translateY(2px) scale(.985);box-shadow:0 3px 0 #043c79,0 6px 12px rgba(4,76,145,.16)}
+.product,.panel,.contact,.category-section,.offer-section,.cart-card,.order-card,.pay-card,.login-card,.admin-panel,.stat{border:1px solid rgba(11,77,139,.12);box-shadow:0 12px 28px rgba(5,39,82,.07),0 2px 6px rgba(5,39,82,.04);transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.product:hover,.panel:hover,.contact:hover,.category-section:hover,.offer-section:hover,.cart-card:hover,.order-card:hover,.pay-card:hover,.login-card:hover,.admin-panel:hover,.stat:hover{transform:translateY(-5px) perspective(900px) rotateX(.7deg);border-color:rgba(13,133,210,.30);box-shadow:0 22px 42px rgba(5,39,82,.13),0 5px 12px rgba(5,39,82,.06)}
+.product img{filter:drop-shadow(0 7px 7px rgba(8,35,65,.07))}
+.product .price,.total,.stat strong{color:#075da8}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#159ce8!important;box-shadow:0 0 0 3px rgba(21,156,232,.14)!important}
+.sg-ai-fab{background:linear-gradient(145deg,#13a9ec,#064a9a)!important;box-shadow:0 10px 0 #043b78,0 18px 32px rgba(3,81,157,.30)!important;animation:sgAiFloat 4s ease-in-out infinite}
+.sg-ai-panel{border-color:rgba(11,112,190,.24);box-shadow:0 25px 70px rgba(3,31,68,.26)}
+.sg-ai-head{background:linear-gradient(110deg,#061a35,#087fc0)}.sg-ai-msg.user{background:#e3f4ff}
+.deal-ribbon{background:linear-gradient(90deg,#041a35,#075b91,#041a35);color:#eaf8ff}.deal-ribbon span:first-child{color:#ffdf28}
+footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
+@keyframes sgAiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(hover:hover) and (pointer:fine){.product:hover{transform:translateY(-8px) perspective(900px) rotateX(2deg) rotateY(-1deg) scale(1.012)}}
+@media(max-width:650px){body{background-attachment:scroll}.product,.panel,.contact,.category-section,.offer-section,.cart-card,.order-card,.pay-card,.login-card,.admin-panel,.stat{transition:box-shadow .2s ease}.product:hover,.panel:hover,.contact:hover,.category-section:hover,.offer-section:hover,.cart-card:hover,.order-card:hover,.pay-card:hover,.login-card:hover,.admin-panel:hover,.stat:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
