@@ -184,3 +184,11 @@ nav{justify-content:center;gap:clamp(18px,4vw,42px);border-bottom:1px solid #e4e
 .sg-comment-form textarea:focus{border-color:#0b9b80;box-shadow:0 0 0 3px #0b9b8018}
 .sg-comment-form button{width:100%;padding:12px}
 @media(max-width:500px){.sg-comment-modal{padding:8px}.sg-comment-dialog{max-height:88dvh;border-radius:16px}.sg-comment-item p{font-size:13px}}
+
+
+/* Full-resolution SMART GEAR owner banner with subtle 3D motion */
+.owner-poster-3d{display:block;width:min(100%,1100px);margin:14px auto 26px;padding:0;overflow:hidden;border-radius:20px;perspective:1200px;transform-style:preserve-3d;box-shadow:0 22px 54px rgba(0,24,68,.24);animation:ownerBannerFloat 7s ease-in-out infinite}
+.owner-poster-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:20px;transform-origin:center center;backface-visibility:hidden;animation:ownerBannerDepth 8s ease-in-out infinite;will-change:transform}
+@keyframes ownerBannerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes ownerBannerDepth{0%,100%{transform:rotateX(0) rotateY(0) scale(1)}50%{transform:rotateX(1deg) rotateY(-.6deg) scale(1.006)}}
+@media(prefers-reduced-motion:reduce){.owner-poster-3d,.owner-poster-image{animation:none;transform:none}}
