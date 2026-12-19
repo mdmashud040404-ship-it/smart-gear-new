@@ -123,10 +123,10 @@
     const utterance=new SpeechSynthesisUtterance(chunks[index++]);
     if(preferred)utterance.voice=preferred;
     utterance.lang=preferred?.lang||(banglaText?'bn-BD':'en-US');
-    utterance.rate=0.86;
+    utterance.rate=0.92;
     utterance.pitch=1.0;
     utterance.volume=1.0;
-    utterance.onend=speakNext;
+    utterance.onend=()=>setTimeout(speakNext,180);
     utterance.onerror=event=>{
      if(event&&event.error==='interrupted')return;
      add('ভয়েস চালাতে সমস্যা হয়েছে। ফোনের Text-to-Speech সেটিংসে Google Speech Services-এর বাংলা ভয়েস নির্বাচন করুন।','bot');
