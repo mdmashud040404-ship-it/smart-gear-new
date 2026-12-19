@@ -27,15 +27,28 @@ for each row execute function public.sg_set_order_cancelled_at();
 
 create or replace function public.sg_delete_old_cancelled_orders()
 returns void
-language sql
+language plpgsql
 security definer
 set search_path = public
-as $$
+as $
+begin
+  -- Browser calls must come from an authenticated Owner; scheduled cron runs as the database owner.
+  if auth.uid() is not null and not exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.role = 'owner'
+  ) then
+    raise exception 'Owner permission required';
+  end if;
+
   delete from public.orders
   where status = 'cancelled'
     and cancelled_at is not null
     and cancelled_at <= now() - interval '7 days';
-$$;
+end;
+$;
+
+revoke all on function public.sg_delete_old_cancelled_orders() from public, anon;
+grant execute on function public.sg_delete_old_cancelled_orders() to authenticated;
 
 -- Allow only Owner accounts to manually delete orders from the Admin Panel.
 do $$
