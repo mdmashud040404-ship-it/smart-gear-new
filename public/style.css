@@ -855,3 +855,13 @@ nav a:hover,nav a[aria-current=page]{color:#087f70!important;-webkit-text-fill-c
 }
 .live-tv-page .live-tv-info h3{color:#172033!important;-webkit-text-fill-color:#172033!important}
 @media(prefers-reduced-motion:reduce){:where(.brand,h1,h2,.section-kicker,.deal-ribbon span,.product .price,.product .price-current,.sg-price-now,.sg-price-now strong,.price,.discount-save,.live-tv-page .section-heading h2){animation:none!important}}
+
+/* Category selection and availability clarity */
+.category-section .chips button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#f1f8f5;color:#176b5d;border:1px solid #cfe7de;box-shadow:0 3px 0 #d9ebe4,0 5px 12px #087f7010;font-weight:800}
+.category-section .chips button.is-active,.category-section .chips button.is-active:hover{background:linear-gradient(135deg,#087f70,#12a58d);color:#fff;border-color:#087f70;box-shadow:0 4px 0 #075b50,0 8px 16px #087f7030;transform:translateY(-2px)}
+.category-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#dcefe8;color:#075f52;font-size:11px;font-weight:900}
+.is-active .category-count{background:#ffffff2b;color:#fff;box-shadow:inset 0 1px 2px #ffffff55}
+.product-count-summary{display:flex;align-items:center;width:max-content;max-width:100%;margin:0 0 13px;padding:7px 12px;border-radius:10px;background:#e7f5ef;border:1px solid #cce9dc;color:#08745f;font-size:13px;font-weight:850}
+.category-empty{grid-column:1/-1;display:grid;gap:5px;padding:22px;border:1px dashed #b8d8cc;border-radius:15px;background:#f7fbf9;color:#34594f;text-align:center}
+.category-empty span{font-size:13px;color:#71847e}
+@media(prefers-reduced-motion:reduce){.category-section .chips button{transition:none}}
