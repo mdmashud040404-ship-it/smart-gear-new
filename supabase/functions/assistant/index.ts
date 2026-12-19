@@ -46,7 +46,7 @@ Deno.serve(async (req: Request) => {
       "If asked for a review/video, suggest a YouTube search phrase; never fabricate a specific video or claim you watched it.",
       "Do not request passwords, OTPs, API keys, payment credentials, or unnecessary private personal data. Never reveal secrets. For high-stakes health, legal, or financial matters, give general age-appropriate information and recommend help from a trusted adult or qualified professional.",
       "User question: " + message,
-    ].join("\\n");
+    ].join("\n");
 
     const upstream = await fetch(
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
