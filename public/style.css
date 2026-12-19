@@ -298,3 +298,39 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
  .hero::after,.owner-poster-3d::after,.btn::after,button::after{animation:none!important;display:none}
  .sg-ai-fab{animation:none!important}
 }
+
+
+/* SMART GEAR — premium 3D AI assistant orb */
+.sg-ai-fab{
+ width:76px;height:76px;padding:0!important;border:1px solid rgba(166,231,255,.85)!important;
+ border-radius:50%!important;display:grid;place-items:center;gap:0;
+ overflow:visible!important;isolation:isolate;position:fixed;
+ background:radial-gradient(circle at 32% 24%,#e9fcff 0 3%,#6ee6ff 8%,#087fc5 32%,#063c79 68%,#031b43 100%)!important;
+ box-shadow:inset 0 3px 8px #ffffffa8,inset 0 -10px 18px #001b55b8,0 0 0 5px #29bfff24,0 12px 30px #005baf70!important;
+ animation:sgOrbFloat 4.2s ease-in-out infinite,sgOrbPulse 3s ease-in-out infinite!important;
+}
+.sg-ai-fab::before{
+ content:"";position:absolute;inset:-7px;border:1px solid #4ccfff8c;border-radius:50%;
+ box-shadow:0 0 18px #23baff70,inset 0 0 14px #23baff25;
+ animation:sgOrbRing 7s linear infinite;pointer-events:none
+}
+.sg-ai-fab::after{
+ content:"";position:absolute;inset:7px;border-radius:50%;pointer-events:none;
+ background:linear-gradient(125deg,transparent 25%,#ffffffa8 48%,transparent 62%);
+ transform:rotate(25deg);animation:sgOrbShine 4.5s ease-in-out infinite
+}
+.sg-ai-orb{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.sg-ai-orb-halo{position:absolute;width:42px;height:42px;border-radius:50%;background:#7deaff9c;filter:blur(12px);animation:sgOrbHalo 2.8s ease-in-out infinite}
+.sg-ai-orb-core{position:relative;color:#fff;font-size:36px;font-weight:900;line-height:1;text-shadow:0 0 7px #fff,0 0 18px #8cecff,0 0 30px #21aaff;transform:translateY(-4px);animation:sgOrbStar 3.2s ease-in-out infinite}
+.sg-ai-orb-spark{position:absolute;top:15px;right:18px;color:#fff;font-size:17px;text-shadow:0 0 10px #fff;animation:sgOrbSpark 2s ease-in-out infinite}
+.sg-ai-fab-label{position:absolute;bottom:8px;left:0;right:0;color:#eafaff;font-size:10px;font-weight:950;letter-spacing:2px;text-align:center;text-shadow:0 1px 5px #001c48}
+.sg-ai-fab:hover{transform:translateY(-5px) scale(1.07)!important;box-shadow:inset 0 3px 8px #ffffffb0,0 0 0 7px #29bfff30,0 18px 38px #005baf90!important}
+@keyframes sgOrbFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes sgOrbPulse{0%,100%{filter:saturate(1);box-shadow:inset 0 3px 8px #ffffffa8,inset 0 -10px 18px #001b55b8,0 0 0 5px #29bfff24,0 12px 30px #005baf70}50%{filter:saturate(1.25);box-shadow:inset 0 3px 8px #ffffffb8,inset 0 -10px 18px #001b55b8,0 0 0 9px #29bfff10,0 14px 38px #005baf9c}}
+@keyframes sgOrbRing{to{transform:rotate(360deg)}}
+@keyframes sgOrbShine{0%,20%{transform:translateX(-38%) rotate(25deg);opacity:0}55%{opacity:.8}85%,100%{transform:translateX(38%) rotate(25deg);opacity:0}}
+@keyframes sgOrbHalo{0%,100%{opacity:.55;scale:.8}50%{opacity:1;scale:1.18}}
+@keyframes sgOrbStar{0%,100%{transform:translateY(-4px) rotate(-8deg) scale(1)}50%{transform:translateY(-4px) rotate(8deg) scale(1.12)}}
+@keyframes sgOrbSpark{0%,100%{opacity:.4;scale:.75}50%{opacity:1;scale:1.2}}
+@media(max-width:480px){.sg-ai-fab{width:68px;height:68px;right:14px;bottom:14px}.sg-ai-orb-core{font-size:32px}.sg-ai-orb-spark{top:13px;right:16px}}
+@media(prefers-reduced-motion:reduce){.sg-ai-fab,.sg-ai-fab::before,.sg-ai-fab::after,.sg-ai-orb-halo,.sg-ai-orb-core,.sg-ai-orb-spark{animation:none!important}}
