@@ -343,3 +343,14 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 .price-old{font-size:13px;color:#89939e;font-weight:600}
 .price-current{font-size:20px;color:#087f70;font-weight:950}
 .discount-save{margin:0 0 9px;color:#0b8a58;font-size:12px;font-weight:800}
+
+
+/* SMART GEAR: always-visible quick contact + unmistakable discount breakdown */
+.sg-contact-dock{position:fixed;left:14px;bottom:18px;z-index:20;display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #c9e8f5;border-radius:18px;background:rgba(4,24,48,.94);box-shadow:0 10px 28px #00152d55;backdrop-filter:blur(12px)}
+.sg-contact-dock a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 11px;border-radius:12px;color:#fff;text-decoration:none;font-size:12px;font-weight:900;white-space:nowrap}
+.sg-contact-dock svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sg-dock-call{background:#168653}.sg-dock-wa{background:#20a85a}.sg-dock-imo{background:#168de0}.sg-dock-imo b{font-size:13px;font-style:italic;letter-spacing:-1px;border:1.5px solid currentColor;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.sg-price-box{display:grid;gap:4px;margin:9px 0 13px;padding:10px 11px;border:1px solid #d9eee5;border-radius:12px;background:linear-gradient(135deg,#f4fff8,#fff)}
+.sg-price-old{font-size:12px;color:#788391;font-weight:650}.sg-price-now{font-size:13px;color:#087f70;font-weight:750}.sg-price-now strong{font-size:21px;font-weight:950;color:#087f70}.sg-saving{display:inline-flex;width:max-content;max-width:100%;padding:4px 9px;border-radius:7px;background:#dcfce9;color:#087443;font-size:12px;font-weight:900}
+@media(max-width:480px){.sg-contact-dock{left:8px;bottom:10px;gap:4px;padding:5px;border-radius:15px}.sg-contact-dock a{min-height:40px;padding:7px 8px;gap:4px;font-size:11px}.sg-contact-dock svg{width:18px;height:18px;flex-basis:18px}.sg-ai-fab{bottom:14px!important;right:12px!important;width:62px;height:62px}}
+@media(prefers-reduced-motion:reduce){.sg-contact-dock{backdrop-filter:none}}
