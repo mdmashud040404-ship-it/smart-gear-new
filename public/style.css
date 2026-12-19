@@ -865,3 +865,7 @@ nav a:hover,nav a[aria-current=page]{color:#087f70!important;-webkit-text-fill-c
 .category-empty{grid-column:1/-1;display:grid;gap:5px;padding:22px;border:1px dashed #b8d8cc;border-radius:15px;background:#f7fbf9;color:#34594f;text-align:center}
 .category-empty span{font-size:13px;color:#71847e}
 @media(prefers-reduced-motion:reduce){.category-section .chips button{transition:none}}
+
+
+/* Offer poster expiry countdown */
+.offer-expiry-field{display:grid;gap:7px;font-weight:800;color:#087f70}.offer-expiry-field input{min-height:44px;padding:10px;border:1px solid #cfe7de;border-radius:10px;font:inherit}.sg-offer-admin-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;margin:9px 0;border:1px solid #e2ece8;border-radius:12px;background:#fbfefd}.sg-offer-countdown{display:inline-flex;padding:6px 10px;border-radius:9px;background:#e5f5ef;color:#08745f;font-weight:900;font-variant-numeric:tabular-nums}.sg-offer-countdown.is-expired{background:#fff0ef;color:#bd3328}.sg-public-offer .sg-offer-countdown{margin-top:10px;width:max-content;max-width:100%;font-size:13px}.sg-public-offer img{width:100%;height:auto;object-fit:contain}
