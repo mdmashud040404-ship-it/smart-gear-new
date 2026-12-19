@@ -24,6 +24,7 @@
    if(!answer)throw new Error('AI থেকে উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।');
    lastAnswer=answer.trim();
    bot.textContent=lastAnswer;
+   addSpeakControl(bot,lastAnswer);
    const productWords=/\b(review|রিভিউ|পর্যালোচনা|ভিডিও|video|youtube|ইউটিউব)\b/i.test(message);
    if(productWords){
     const a=document.createElement('a');
@@ -35,6 +36,20 @@
    bot.textContent=err.message||'সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।';
   }
  });
+ function addSpeakControl(messageEl,text){
+  if(messageEl.querySelector('.sg-ai-read-btn'))return;
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='sg-ai-read-btn';
+  btn.textContent='🔊';
+  btn.title='এই উত্তরটি শুনুন';
+  btn.setAttribute('aria-label','এই উত্তরটি শুনুন');
+  btn.addEventListener('click',()=>{
+   if(!('speechSynthesis'in window)){add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot');return;}
+   speakAnswer(text);
+  });
+  messageEl.appendChild(btn);
+ }
  function speakAnswer(text){
   const synth=window.speechSynthesis;
   synth.cancel();
@@ -91,5 +106,6 @@
   }
  }
  document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window){speakAnswer(lastAnswer)}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
+ messages.querySelectorAll('.sg-ai-msg.bot').forEach(el=>addSpeakControl(el,el.textContent));
  document.getElementById('sgAiVoice').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('আপনার ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়।','bot');return}const rec=new SR();rec.lang='bn-BD';rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};rec.onerror=()=>add('ভয়েস শোনা যায়নি। আবার চেষ্টা করুন।','bot');rec.start()});
 })();
