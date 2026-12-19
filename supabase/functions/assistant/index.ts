@@ -1,18 +1,12 @@
 // Public, login-free SMART GEAR assistant. Keep GEMINI_API_KEY in Supabase Function Secrets.
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://smart-gear-new.vercel.app",
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin",
 };
 
 Deno.serve(async (req: Request) => {
-  const origin = req.headers.get("origin");
-  if (origin && origin !== "https://smart-gear-new.vercel.app") {
-    return new Response(JSON.stringify({ error: "Origin not allowed" }), {
-      status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "শুধু POST অনুরোধ গ্রহণযোগ্য।" }), {
