@@ -65,12 +65,10 @@
   });
   messageEl.appendChild(btn);
  }
- function speakAnswer(text,button=null){
-  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
-   add('এই ব্রাউজারে Text-to-Speech সুবিধা চালু নেই।','bot');resetSpeechButton();return;
-  }
-  const synth=window.speechSynthesis;
-  synth.cancel();
+ function speakAnswer(text,button=null,skipMithi=false){
+  const hasNativeSpeech=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+  const synth=hasNativeSpeech?window.speechSynthesis:null;
+  if(synth)synth.cancel();
   const clean=String(text)
    .replace(/\x60{3}[\s\S]*?\x60{3}/g,' কোড বাদ দেওয়া হয়েছে ')
    .replace(/https?:\/\/[^\s]+/g,' লিংক ')
@@ -79,7 +77,7 @@
    .replace(/\s+/g,' ').trim();
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');resetSpeechButton();return;}
   const banglaText=/[\u0980-\u09FF]/.test(clean);
-  if(banglaText&&!arguments[2]&&window.SGMithi&&window.SGMithi.isSupported()){
+  if(banglaText&&!skipMithi&&window.SGMithi&&window.SGMithi.isSupported()){
    const targetButton=button;
    window.SGMithi.speak(clean).then(()=>{if(!targetButton||activeSpeechButton===targetButton)resetSpeechButton();}).catch(error=>{
     if(targetButton&&(activeSpeechButton!==targetButton||targetButton.dataset.playing!=='true'))return;
@@ -89,6 +87,7 @@
    });
    return;
   }
+  if(!synth){add('এই ব্রাউজারে ডিভাইসের Text-to-Speech সুবিধা নেই।','bot');resetSpeechButton();return;}
   let finished=false;
   let timer=null;
   const normalizeLang=value=>String(value||'').toLowerCase().replace(/_/g,'-');
