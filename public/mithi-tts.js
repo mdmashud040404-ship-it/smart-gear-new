@@ -52,7 +52,7 @@
         reject(new Error('বাংলা ভয়েস লোড হতে বেশি সময় লাগছে।'));
       }, 180000);
       try {
-        worker = new Worker('/mithi/worker.mjs', { type: 'module' });
+        worker = new Worker(new URL('mithi/worker.mjs', document.baseURI), { type: 'module' });
         worker.onmessage = function (event) {
           var message = event.data || {};
           if (message.type === 'ready' && !settled) {
@@ -100,7 +100,7 @@
         };
         worker.postMessage({
           type: 'init',
-          base: '/mithi/',
+          base: new URL('mithi/', document.baseURI).href,
           threads: Math.max(1, Math.min(4, navigator.hardwareConcurrency || 2)),
           frontend: true
         });
