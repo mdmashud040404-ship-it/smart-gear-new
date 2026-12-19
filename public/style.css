@@ -472,3 +472,36 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
  .sg-contact-dock{right:8px;bottom:74px;max-width:calc(100vw - 16px)}
  .sg-ai-fab{right:8px!important;bottom:10px!important}
 }
+
+
+/* Vertical labeled contact menu directly above the AI button */
+@media(max-width:650px){
+ .sg-contact-dock{
+  position:fixed;left:auto;right:10px;bottom:82px;
+  width:116px;max-width:none;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;
+  gap:5px;padding:5px;border-radius:14px;
+  z-index:20;
+ }
+ .sg-contact-dock a{
+  order:initial;flex:0 0 auto;width:100%;min-width:0;height:34px;min-height:34px;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+  gap:8px;padding:5px 9px;border-radius:10px;
+  font-size:11px;line-height:1;font-weight:850;white-space:nowrap;
+  box-shadow:0 3px 0 rgba(0,0,0,.22),0 6px 12px rgba(0,0,0,.16),inset 0 1px 0 #ffffff55;
+ }
+ .sg-contact-dock .sg-dock-call{order:1}
+ .sg-contact-dock .sg-dock-imo{order:2}
+ .sg-contact-dock .sg-dock-wa{order:3}
+ .sg-contact-dock .sg-dock-facebook{order:4}
+ .sg-contact-dock svg{width:16px;height:16px;flex:0 0 16px}
+ .sg-dock-imo b{width:18px;height:18px;font-size:9px;flex:0 0 18px}
+ .sg-dock-facebook b{width:16px;text-align:center;font-size:17px;flex:0 0 16px}
+ .sg-ai-fab{right:10px!important;bottom:12px!important;width:58px!important;height:58px!important}
+}
+@media(max-width:390px){
+ .sg-contact-dock{right:8px;bottom:76px;width:108px;gap:4px;padding:4px}
+ .sg-contact-dock a{height:31px;min-height:31px;padding:4px 8px;font-size:10px;gap:7px}
+ .sg-contact-dock svg{width:15px;height:15px;flex-basis:15px}
+ .sg-ai-fab{right:8px!important;bottom:8px!important;width:54px!important;height:54px!important}
+}
