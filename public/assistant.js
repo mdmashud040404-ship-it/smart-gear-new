@@ -72,8 +72,9 @@
   const clean=String(text)
    .replace(/\x60{3}[\s\S]*?\x60{3}/g,' কোড বাদ দেওয়া হয়েছে ')
    .replace(/https?:\/\/[^\s]+/g,' লিংক ')
-   .replace(/[*_#>\x60~|{}\[\]<>₹$€£¥৳]/g,' ')
-   .replace(/[^\p{L}\p{N}\s,.;:?!'’()\-।]/gu,' ')
+   .replace(/[৳]/g,' টাকা ')
+   .replace(/[*_#>\x60~|{}\[\]<>₹$€£¥&()?:]/g,' ')
+   .replace(/[^\p{L}\p{N}\s,.;!'’\-।]/gu,' ')
    .replace(/\s+/g,' ').trim();
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');resetSpeechButton();return;}
   const banglaText=/[\u0980-\u09FF]/.test(clean);
