@@ -397,3 +397,33 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
  .sg-dock-facebook b{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.sg-contact-dock a{animation:none;transition:none}}
+
+
+/* Mobile: icon-only mini 3D contact buttons with clear AI separation */
+@media(max-width:650px){
+ .sg-contact-dock{
+  left:8px;right:auto;bottom:12px;width:auto;max-width:none;
+  display:flex;gap:5px;padding:5px;border-radius:15px;
+ }
+ .sg-contact-dock a{
+  flex:0 0 34px;width:34px;min-width:34px;height:34px;min-height:34px;
+  padding:0;display:grid;place-items:center;gap:0;border-radius:11px;
+  font-size:0;line-height:0;
+  box-shadow:0 3px 0 rgba(0,0,0,.24),0 6px 12px rgba(0,0,0,.18),inset 0 1px 0 #ffffff55;
+  animation:sgMiniIconFloat 3.6s ease-in-out infinite;
+ }
+ .sg-contact-dock a:nth-child(2){animation-delay:.2s}
+ .sg-contact-dock a:nth-child(3){animation-delay:.4s}
+ .sg-contact-dock a:nth-child(4){animation-delay:.6s}
+ .sg-contact-dock svg{width:17px;height:17px;flex:0 0 17px}
+ .sg-dock-imo b{width:19px;height:19px;font-size:10px}
+ .sg-dock-facebook b{font-size:19px}
+ .sg-ai-fab{right:12px!important;bottom:12px!important;width:58px!important;height:58px!important}
+}
+@keyframes sgMiniIconFloat{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 -2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sg-contact-dock a{animation:none!important}
+}
