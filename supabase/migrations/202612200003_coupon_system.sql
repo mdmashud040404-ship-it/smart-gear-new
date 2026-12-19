@@ -22,3 +22,33 @@ create policy sg_coupon_customer_read on public.coupons for select to authentica
 grant select, insert, update, delete on public.coupons to authenticated;
 alter table public.orders add column if not exists coupon_code text;
 alter table public.orders add column if not exists coupon_discount numeric(10,2) not null default 0;
+
+-- Safely record coupon use only against the signed-in customer's own order.
+create or replace function public.sg_use_coupon(p_coupon_id uuid, p_order_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  c public.coupons%rowtype;
+begin
+  if not exists (
+    select 1 from public.orders o
+    where o.id = p_order_id
+      and o.customer_id = auth.uid()
+      and o.coupon_code = (select code from public.coupons where id = p_coupon_id)
+  ) then
+    raise exception 'Coupon order could not be verified';
+  end if;
+  select * into c from public.coupons where id = p_coupon_id for update;
+  if not found or not c.is_active
+     or (c.expires_at is not null and c.expires_at <= now())
+     or (c.usage_limit is not null and c.used_count >= c.usage_limit) then
+    raise exception 'Coupon is no longer available';
+  end if;
+  update public.coupons set used_count = used_count + 1 where id = p_coupon_id;
+end;
+$$;
+revoke all on function public.sg_use_coupon(uuid,uuid) from public, anon;
+grant execute on function public.sg_use_coupon(uuid,uuid) to authenticated;
