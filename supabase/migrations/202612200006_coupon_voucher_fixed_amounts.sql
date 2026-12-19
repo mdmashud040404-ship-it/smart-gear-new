@@ -1,5 +1,7 @@
 -- SMART GEAR fixed-value coupon/voucher and optional delivery discount fields
 alter table public.coupons
+  drop constraint if exists coupons_discount_value_check;
+alter table public.coupons
   drop constraint if exists coupons_discount_value_nonnegative;
 alter table public.coupons
   add constraint coupons_discount_value_nonnegative check (discount_value >= 0);
