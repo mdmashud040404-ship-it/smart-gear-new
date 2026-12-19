@@ -33,3 +33,20 @@ function subscribeOrderUpdates(){if(!db)return;db.channel('smart-gear-admin-orde
 
 function playOrderAlert(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.value=.12;osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.35);osc.onended=()=>ctx.close()}catch(e){console.warn('Order alert sound unavailable',e)}}
 $('enableNotifications').onclick=async()=>{if(!('Notification'in window)){msg('status','এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই।');return}try{const p=await Notification.requestPermission();msg('status',p==='granted'?'নোটিফিকেশন চালু হয়েছে। Admin প্যানেল খোলা থাকলে নতুন অর্ডারের খবর পাবেন।':'নোটিফিকেশন অনুমতি দেওয়া হয়নি। ব্রাউজার সেটিংস থেকে অনুমতি দিন।')}catch(e){msg('status','নোটিফিকেশন চালু করা যায়নি।')}};
+
+// Robust admin tab navigation: handle taps at document capture phase.
+document.addEventListener('click',function(event){
+ const button=event.target.closest('#nav button[data-tab]');
+ if(!button)return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ const tab=button.dataset.tab;
+ document.querySelectorAll('#nav button[data-tab]').forEach(item=>item.classList.toggle('active',item===button));
+ ['overview','orders','products','customers','offers','coupons','settings'].forEach(name=>{
+  const panel=document.getElementById('tab-'+name);
+  if(panel)panel.classList.toggle('hidden',name!==tab);
+ });
+ if(tab==='orders')loadOrders();
+ if(tab==='customers')loadCustomers();
+ if(tab==='coupons')loadCoupons();
+},true);
