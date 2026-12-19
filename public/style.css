@@ -323,7 +323,7 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 .sg-ai-orb-halo{position:absolute;width:42px;height:42px;border-radius:50%;background:#7deaff9c;filter:blur(12px);animation:sgOrbHalo 2.8s ease-in-out infinite}
 .sg-ai-orb-core{position:relative;color:#fff;font-size:36px;font-weight:900;line-height:1;text-shadow:0 0 7px #fff,0 0 18px #8cecff,0 0 30px #21aaff;transform:translateY(-4px);animation:sgOrbStar 3.2s ease-in-out infinite}
 .sg-ai-orb-spark{position:absolute;top:15px;right:18px;color:#fff;font-size:17px;text-shadow:0 0 10px #fff;animation:sgOrbSpark 2s ease-in-out infinite}
-.sg-ai-fab-label{position:absolute;bottom:8px;left:0;right:0;color:#eafaff;font-size:10px;font-weight:950;letter-spacing:2px;text-align:center;text-shadow:0 1px 5px #001c48}
+.sg-ai-fab-label{position:absolute;bottom:6px;left:-24px;right:-24px;color:#eafaff;font-size:8px;font-weight:900;letter-spacing:.35px;line-height:1.1;text-align:center;text-shadow:0 1px 5px #001c48;white-space:nowrap}
 .sg-ai-fab:hover{transform:translateY(-5px) scale(1.07)!important;box-shadow:inset 0 3px 8px #ffffffb0,0 0 0 7px #29bfff30,0 18px 38px #005baf90!important}
 @keyframes sgOrbFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @keyframes sgOrbPulse{0%,100%{filter:saturate(1);box-shadow:inset 0 3px 8px #ffffffa8,inset 0 -10px 18px #001b55b8,0 0 0 5px #29bfff24,0 12px 30px #005baf70}50%{filter:saturate(1.25);box-shadow:inset 0 3px 8px #ffffffb8,inset 0 -10px 18px #001b55b8,0 0 0 9px #29bfff10,0 14px 38px #005baf9c}}
