@@ -15,8 +15,7 @@ const files = [
     .map(path => [MODEL + 'onnx/' + path, 'onnx/' + path]),
   [MODEL + 'LICENSE', 'LICENSE-MITHI.txt'],
 ];
-if (existsSync(join(root, 'onnx', 'files.json')) && existsSync(join(root, 'worker.mjs')) &&
-    existsSync(join(root, 'LICENSE-MITHI.txt'))) {
+if (existsSync(join(root, '.ready'))) {
   console.log('[mithi] assets already present');
   process.exit(0);
 }
@@ -36,9 +35,9 @@ try {
     }
     writeFileSync(target, bytes);
   }));
+  writeFileSync(join(root, '.ready'), 'Mithi Tiny assets downloaded.\\n');
   console.log('[mithi] official browser voice assets downloaded');
 } catch (error) {
-  console.error('[mithi] voice asset download failed:', error.message);
-  // Fail the build rather than publish a broken half-installed voice runtime.
-  process.exit(1);
+  // Keep the storefront deployable if Hugging Face is temporarily unavailable; TTS falls back to device speech.
+  console.warn('[mithi] voice assets unavailable for this build; device voice fallback remains enabled:', error.message);
 }
