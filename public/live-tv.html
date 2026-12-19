@@ -12,6 +12,11 @@
     <iframe id="sgTvFrame" src="https://www.btvlive.gov.bd/channel/BTV" title="SMART GEAR Live TV Player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <p class="sg-tv-hint">চ্যানেলের অফিসিয়াল প্লেয়ার এখানে দেখানোর চেষ্টা করা হচ্ছে। কোনো চ্যানেল এমবেড অনুমতি না দিলে “নতুন ট্যাবে খুলুন” চাপুন।</p>
   </div>
+  <section class="sg-local-tv-card" aria-label="Sky Gohira Wi-Fi Live TV">
+    <div class="sg-local-tv-icon">📡</div>
+    <div class="sg-local-tv-copy"><strong>SKY GOHIRA Wi-Fi LIVE TV</strong><small>শুধু Sky Gohira Wi-Fi-তে সংযুক্ত থাকলে চলবে</small></div>
+    <a href="http://172.19.17.28/" target="_blank" rel="noopener noreferrer">চ্যানেল দেখুন ↗</a>
+  </section>
   <h3 class="sg-tv-category">🏆 SPORTS Channels</h3>
   <div class="sg-tv-channel-grid" aria-label="টিভি চ্যানেল নির্বাচন">
     <button class="sg-tv-channel" type="button" data-name="T Sports — অফিসিয়াল লাইভ স্পোর্টস" data-url="https://www.tsports.com/">🏏 <span>T Sports</span></button>
@@ -65,6 +70,11 @@
 .sg-tv-channel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border:1px solid #ffffff35;border-radius:13px;background:#ffffff12;color:#fff!important;font-weight:800;cursor:pointer;transition:.2s}
 .sg-tv-channel:hover,.sg-tv-channel.active{background:linear-gradient(120deg,#0b7890,#0c9b78);border-color:#7cf2d1;box-shadow:0 6px 18px #00101e35}
 @media(max-width:520px){.sg-tv-channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sgTvFrame{min-height:190px}}
+
+.sg-local-tv-card{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:16px 0 22px;padding:16px;border:1px solid #25c9a080;border-radius:17px;background:linear-gradient(115deg,#062b45,#087f70);color:#fff;box-shadow:0 10px 24px #062b4530}
+.sg-local-tv-icon{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:#ffffff20;font-size:27px}
+.sg-local-tv-copy{display:grid;gap:4px;flex:1;min-width:170px}.sg-local-tv-copy strong{font-weight:950}.sg-local-tv-copy small{color:#d8fff5;font-size:12px}
+.sg-local-tv-card a{padding:10px 14px;border-radius:999px;background:#ffdf00;color:#152b3b!important;font-size:12px;font-weight:900;text-decoration:none}
 </style>
 <script>
 (()=>{const frame=document.getElementById('sgTvFrame'),name=document.getElementById('sgTvNow'),open=document.getElementById('sgTvOpen');document.querySelectorAll('.sg-tv-channel').forEach(btn=>btn.addEventListener('click',()=>{const url=btn.dataset.url;name.textContent=btn.dataset.name;open.href=url;document.querySelectorAll('.sg-tv-channel').forEach(b=>b.classList.toggle('active',b===btn));if(btn.dataset.open==='external'){window.open(url,'_blank','noopener,noreferrer');return;}frame.src=url;}));})();
