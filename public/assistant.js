@@ -79,9 +79,12 @@
    const available=voices&&voices.length?voices:synth.getVoices();
    if(!available.length)return;
    const langPrefix=banglaText?'bn':'en';
-   const voice=available.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix))
-    ||available.find(v=>v.default)
-    ||available[0];
+   const voice=available.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
+   if(banglaText&&!voice){
+    add('এই ফোনে বাংলা Text-to-Speech voice পাওয়া যায়নি। Android Settings → Text-to-Speech output থেকে বাংলা voice যোগ বা নির্বাচন করুন।','bot');
+    return;
+   }
+   const selectedVoice=voice||available.find(v=>v.default)||available[0];
    const sentences=clean.match(/[^.!?।]+[.!?।]?/g)||[clean];
    const chunks=[];let current='';
    for(const sentence of sentences){
@@ -96,9 +99,10 @@
    function speakNext(){
     if(index>=chunks.length)return;
     const utterance=new SpeechSynthesisUtterance(chunks[index++]);
-    if(voice)utterance.voice=voice;
-    utterance.lang=(voice&&voice.lang)||(banglaText?'bn-BD':'en-US');
-    utterance.rate=0.9;
+    if(selectedVoice)utterance.voice=selectedVoice;
+    utterance.lang=(selectedVoice&&selectedVoice.lang)||(banglaText?'bn-BD':'en-US');
+    utterance.rate=0.82;
+    utterance.pitch=1;
     utterance.onend=speakNext;
     utterance.onerror=()=>add('ভয়েস চালাতে সমস্যা হয়েছে। ফোনের Text-to-Speech সেটিংস পরীক্ষা করুন।','bot');
     synth.speak(utterance);
