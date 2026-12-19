@@ -221,3 +221,80 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 @media(hover:hover) and (pointer:fine){.product:hover{transform:translateY(-8px) perspective(900px) rotateX(2deg) rotateY(-1deg) scale(1.012)}}
 @media(max-width:650px){body{background-attachment:scroll}.product,.panel,.contact,.category-section,.offer-section,.cart-card,.order-card,.pay-card,.login-card,.admin-panel,.stat{transition:box-shadow .2s ease}.product:hover,.panel:hover,.contact:hover,.category-section:hover,.offer-section:hover,.cart-card:hover,.order-card:hover,.pay-card:hover,.login-card:hover,.admin-panel:hover,.stat:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* SG CINEMATIC LIGHTING 3D */
+:root{--sg-electric:#39c9ff;--sg-gold:#ffd84a}
+.hero,.owner-poster-3d{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden
+}
+.hero::after,.owner-poster-3d::after{
+ content:"";
+ position:absolute;
+ z-index:2;
+ inset:-45% auto -45% -65%;
+ width:38%;
+ pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.06) 20%,rgba(89,220,255,.34) 48%,rgba(255,222,91,.24) 62%,transparent);
+ filter:blur(13px);
+ transform:skewX(-18deg);
+ animation:sgLightSweep 8s ease-in-out infinite
+}
+.owner-poster-3d::after{width:30%;animation-duration:10s}
+.product,.panel,.contact,.category-section,.offer-section,.cart-card,.order-card,.pay-card,.login-card,.admin-panel,.stat{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden
+}
+.product::before,.panel::before,.contact::before,.category-section::before,.offer-section::before,.cart-card::before,.order-card::before,.pay-card::before,.login-card::before,.admin-panel::before,.stat::before{
+ content:"";
+ position:absolute;
+ z-index:0;
+ inset:0;
+ border-radius:inherit;
+ pointer-events:none;
+ opacity:0;
+ background:radial-gradient( circle at 12% 0%,rgba(57,201,255,.20),transparent 42%),radial-gradient(circle at 100% 100%,rgba(255,216,74,.13),transparent 38%);
+ transition:opacity .35s ease
+}
+.product:hover::before,.panel:hover::before,.contact:hover::before,.category-section:hover::before,.offer-section:hover::before,.cart-card:hover::before,.order-card:hover::before,.pay-card:hover::before,.login-card:hover::before,.admin-panel:hover::before,.stat:hover::before{opacity:1}
+.btn,button,.sg-ai-fab{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden
+}
+.btn::after,button::after{
+ content:"";
+ position:absolute;
+ inset:-80% auto -80% -55%;
+ width:28%;
+ pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);
+ transform:rotate(22deg);
+ animation:sgButtonGleam 5.5s ease-in-out infinite
+}
+.sg-ai-fab{outline:1px solid rgba(74,211,255,.38);animation:sgAiFloat 4s ease-in-out infinite,sgAiGlow 3.2s ease-in-out infinite}
+@keyframes sgLightSweep{
+ 0%,18%{left:-65%;opacity:0}
+ 28%{opacity:1}
+ 62%{left:135%;opacity:.9}
+ 72%,100%{left:135%;opacity:0}
+}
+@keyframes sgButtonGleam{
+ 0%,65%{left:-55%;opacity:0}
+ 72%{opacity:.8}
+ 90%,100%{left:145%;opacity:0}
+}
+@keyframes sgAiGlow{
+ 0%,100%{box-shadow:0 10px 0 #043b78,0 12px 28px rgba(3,129,220,.22),0 0 0 0 rgba(57,201,255,.18)}
+ 50%{box-shadow:0 10px 0 #043b78,0 16px 36px rgba(3,129,220,.38),0 0 0 9px rgba(57,201,255,0)}
+}
+@media(hover:none){
+ .product::before,.panel::before,.contact::before,.category-section::before,.offer-section::before,.cart-card::before,.order-card::before,.pay-card::before,.login-card::before,.admin-panel::before,.stat::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero::after,.owner-poster-3d::after,.btn::after,button::after{animation:none!important;display:none}
+ .sg-ai-fab{animation:none!important}
+}
