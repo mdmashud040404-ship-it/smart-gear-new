@@ -371,3 +371,29 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
  .sg-dock-imo b{width:17px;height:17px;font-size:10px}
  .sg-dock-facebook b{font-size:16px}
 }
+
+
+/* Extra-compact 3D contact dock */
+.sg-contact-dock{gap:4px;padding:5px;border-radius:13px}
+.sg-contact-dock a{
+ min-height:32px;padding:5px 7px;gap:3px;font-size:10px;border-radius:9px;
+ transform-style:preserve-3d;box-shadow:0 3px 0 rgba(0,0,0,.20),0 6px 12px rgba(0,0,0,.16);
+ animation:sgDockBob 3.8s ease-in-out infinite;
+ transition:transform .22s ease,box-shadow .22s ease,filter .22s ease
+}
+.sg-contact-dock a:nth-child(2){animation-delay:.25s}
+.sg-contact-dock a:nth-child(3){animation-delay:.5s}
+.sg-contact-dock a:nth-child(4){animation-delay:.75s}
+.sg-contact-dock a:hover{transform:translateY(-4px) perspective(260px) rotateX(12deg) scale(1.04);box-shadow:0 6px 0 rgba(0,0,0,.18),0 12px 18px rgba(0,0,0,.2);filter:brightness(1.1)}
+.sg-contact-dock svg{width:14px;height:14px;flex-basis:14px;filter:drop-shadow(0 1px 1px #001)}
+.sg-dock-imo b{width:16px;height:16px;font-size:9px}
+.sg-dock-facebook b{font-size:15px;text-shadow:0 1px 2px #003}
+@keyframes sgDockBob{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@media(max-width:480px){
+ .sg-contact-dock{left:6px;right:78px;bottom:10px;max-width:calc(100vw - 84px);gap:2px;padding:3px;border-radius:11px}
+ .sg-contact-dock a{flex:1;min-width:0;min-height:29px;padding:4px 3px;gap:2px;font-size:8px;border-radius:8px}
+ .sg-contact-dock svg{width:12px;height:12px;flex-basis:12px}
+ .sg-dock-imo b{width:14px;height:14px;font-size:8px}
+ .sg-dock-facebook b{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.sg-contact-dock a{animation:none;transition:none}}
