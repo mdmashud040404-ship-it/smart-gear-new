@@ -66,32 +66,32 @@
   const banglaText=/[\u0980-\u09FF]/.test(clean);
   let finished=false;
   let timer=null;
-  const onVoices=()=>{
-   const voices=synth.getVoices();
-   if(voices.length&&!finished){
-    finished=true;
-    if(timer)clearTimeout(timer);
-    synth.removeEventListener?.('voiceschanged',onVoices);
-    startSpeaking(voices);
-   }
-  };
+  const normalizeLang=value=>String(value||'').toLowerCase().replace(/_/g,'-');
   function startSpeaking(voices){
-   const available=voices&&voices.length?voices:synth.getVoices();
-   if(!available.length)return;
-   const langPrefix=banglaText?'bn':'en';
-   const voice=available.find(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
-   if(banglaText&&!voice){
-    add('এই ফোনে বাংলা Text-to-Speech voice পাওয়া যায়নি। Android Settings → Text-to-Speech output থেকে বাংলা voice যোগ বা নির্বাচন করুন।','bot');
-    return;
-   }
-   const selectedVoice=voice||available.find(v=>v.default)||available[0];
+   if(finished)return;
+   finished=true;
+   if(timer)clearTimeout(timer);
+   synth.removeEventListener?.('voiceschanged',onVoices);
+   const available=Array.isArray(voices)?voices:[];
+   const matching=available.filter(v=>{
+    const lang=normalizeLang(v.lang);
+    return banglaText?lang==='bn'||lang.startsWith('bn-'):lang==='en'||lang.startsWith('en-');
+   });
+   // Android Chrome may report an incomplete or misleading voice list.
+   // If no Bengali voice is listed, still request bn-BD from the device engine
+   // instead of stopping or silently selecting an English voice.
+   const preferred=matching.find(v=>banglaText&&normalizeLang(v.lang)==='bn-bd')
+    ||matching.find(v=>banglaText&&normalizeLang(v.lang)==='bn-in')
+    ||matching.find(v=>v.default)
+    ||matching[0]
+    ||null;
    const sentences=clean.match(/[^.!?।]+[.!?।]?/g)||[clean];
    const chunks=[];let current='';
    for(const sentence of sentences){
     for(const word of sentence.trim().split(/\s+/)){
      if(!word)continue;
      const next=current?current+' '+word:word;
-     if(next.length>180&&current){chunks.push(current);current=word;}else current=next;
+     if(next.length>150&&current){chunks.push(current);current=word;}else current=next;
     }
     if(current){chunks.push(current);current='';}
    }
@@ -99,27 +99,33 @@
    function speakNext(){
     if(index>=chunks.length)return;
     const utterance=new SpeechSynthesisUtterance(chunks[index++]);
-    if(selectedVoice)utterance.voice=selectedVoice;
-    utterance.lang=(selectedVoice&&selectedVoice.lang)||(banglaText?'bn-BD':'en-US');
-    utterance.rate=0.82;
+    if(preferred)utterance.voice=preferred;
+    utterance.lang=banglaText?'bn-BD':'en-US';
+    utterance.rate=0.88;
     utterance.pitch=1;
     utterance.onend=speakNext;
-    utterance.onerror=()=>add('ভয়েস চালাতে সমস্যা হয়েছে। ফোনের Text-to-Speech সেটিংস পরীক্ষা করুন।','bot');
+    utterance.onerror=event=>{
+     if(event&&event.error==='interrupted')return;
+     add('ভয়েস চালাতে সমস্যা হয়েছে। ফোনের Text-to-Speech voice ও ভাষা সেটিংস পরীক্ষা করুন।','bot');
+    };
+    synth.resume?.();
     synth.speak(utterance);
    }
    speakNext();
   }
+  function onVoices(){
+   const voices=synth.getVoices();
+   if(voices.length)startSpeaking(voices);
+  }
   const existing=synth.getVoices();
-  if(existing.length){finished=true;startSpeaking(existing);return;}
+  if(existing.length){startSpeaking(existing);return;}
   if(typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',onVoices);
   else synth.onvoiceschanged=onVoices;
   timer=setTimeout(()=>{
    if(finished)return;
-   const voices=synth.getVoices();
-   if(voices.length){finished=true;startSpeaking(voices);}
-   else{finished=true;add('ফোনে কোনো Text-to-Speech voice পাওয়া যাচ্ছে না। Android Settings-এ Text-to-Speech output চালু আছে কি না দেখুন।','bot');}
-   synth.removeEventListener?.('voiceschanged',onVoices);
-  },6000);
+   // Try the requested language even when Android Chrome exposes no usable list.
+   startSpeaking([]);
+  },1800);
  }
  document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window){speakAnswer(lastAnswer)}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
  messages.querySelectorAll('.sg-ai-msg.bot').forEach(el=>addSpeakControl(el,el.textContent));
