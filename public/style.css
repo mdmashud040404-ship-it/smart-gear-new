@@ -356,3 +356,18 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 @media(prefers-reduced-motion:reduce){.sg-contact-dock{backdrop-filter:none}}
 
 .sg-dock-facebook{background:#1877f2}.sg-dock-facebook b{font-family:Arial,sans-serif;font-size:22px;font-weight:950;line-height:1}
+
+
+/* Compact contact dock: keep clear of the floating AI button */
+.sg-contact-dock{gap:5px;padding:6px;border-radius:15px}
+.sg-contact-dock a{min-height:36px;padding:6px 8px;gap:4px;font-size:11px;border-radius:10px}
+.sg-contact-dock svg{width:16px;height:16px;flex-basis:16px}
+.sg-dock-imo b{width:19px;height:19px;font-size:11px}
+.sg-dock-facebook b{font-size:18px}
+@media(max-width:480px){
+ .sg-contact-dock{left:7px;right:82px;bottom:12px;max-width:calc(100vw - 89px);gap:3px;padding:4px;border-radius:12px}
+ .sg-contact-dock a{flex:1;min-width:0;min-height:33px;padding:5px 4px;gap:3px;font-size:9px;border-radius:9px}
+ .sg-contact-dock svg{width:14px;height:14px;flex-basis:14px}
+ .sg-dock-imo b{width:17px;height:17px;font-size:10px}
+ .sg-dock-facebook b{font-size:16px}
+}
