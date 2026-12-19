@@ -670,3 +670,27 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 @media(prefers-reduced-motion:reduce){
   .sg-contact-dock a,.sg-ai-fab{animation:none!important}
 }
+
+
+/* Colorful rounded-square 3D lighting; preserve each icon's original artwork and fill */
+.sg-contact-dock a,
+.sg-ai-fab{
+  position:relative;
+  isolation:isolate;
+  border:1px solid rgba(255,255,255,.55)!important;
+  filter:drop-shadow(0 0 3px rgba(65,190,255,.42));
+  animation:sgMiniIconFloat 3.6s ease-in-out infinite,sgColorLightPulse 2.8s ease-in-out infinite!important;
+  animation-delay:0s,0s!important;
+}
+.sg-contact-dock .sg-dock-call{filter:drop-shadow(0 0 4px rgba(49,255,158,.75))}
+.sg-contact-dock .sg-dock-imo{filter:drop-shadow(0 0 4px rgba(63,190,255,.8))}
+.sg-contact-dock .sg-dock-wa{filter:drop-shadow(0 0 4px rgba(64,255,135,.78))}
+.sg-contact-dock .sg-dock-facebook{filter:drop-shadow(0 0 4px rgba(80,150,255,.85))}
+.sg-ai-fab{filter:drop-shadow(0 0 4px rgba(67,225,255,.85)) drop-shadow(0 0 7px rgba(157,95,255,.45))}
+@keyframes sgColorLightPulse{
+  0%,100%{filter:brightness(1) drop-shadow(0 0 3px rgba(76,210,255,.35))}
+  50%{filter:brightness(1.16) drop-shadow(0 0 8px rgba(115,225,255,.9)) drop-shadow(0 0 13px rgba(167,110,255,.48))}
+}
+@media(prefers-reduced-motion:reduce){
+  .sg-contact-dock a,.sg-ai-fab{animation:none!important;filter:none!important}
+}
