@@ -694,3 +694,29 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 @media(prefers-reduced-motion:reduce){
   .sg-contact-dock a,.sg-ai-fab{animation:none!important;filter:none!important}
 }
+
+
+/* Keep the AI shortcut clearly visible and include it in the same colorful lighting */
+.sg-ai-fab{
+  display:block!important;
+  position:fixed!important;
+  z-index:1002!important;
+  visibility:visible!important;
+  opacity:1!important;
+  overflow:visible!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+  box-shadow:0 0 7px rgba(70,220,255,.9),0 0 15px rgba(150,95,255,.65),0 3px 8px rgba(0,0,0,.25)!important;
+}
+.sg-ai-fab-label{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  font-size:5px!important;
+}
+.sg-ai-orb{display:grid!important;visibility:visible!important;opacity:1!important}
+@media(max-width:650px){
+  .sg-ai-fab{right:14px!important;bottom:12px!important}
+}
+@media(max-width:390px){
+  .sg-ai-fab{right:12px!important;bottom:12px!important}
+}
