@@ -175,16 +175,26 @@
   async function speak(text) {
     stop();
     var runId = generation;
-    // Start/resume audio synchronously during the button click, before model loading begins.
-    var audioReady = createContext();
-    var parts = makeChunks(text);
-    if (!parts.length) throw new Error('পড়ার মতো লেখা পাওয়া যায়নি।');
-    await Promise.all([audioReady, ensureWorker(runId)]);
-    if (runId !== generation) throw new Error('Voice playback stopped.');
-    for (var i = 0; i < parts.length; i++) {
-      var samples = await synthesize(parts[i], runId);
+    try {
+      // Start/resume audio synchronously during the button click, before model loading begins.
+      var audioReady = createContext();
+      var parts = makeChunks(text);
+      if (!parts.length) throw new Error('পড়ার মতো লেখা পাওয়া যায়নি।');
+      await Promise.all([audioReady, ensureWorker(runId)]);
       if (runId !== generation) throw new Error('Voice playback stopped.');
-      await playSamples(samples, runId);
+      for (var i = 0; i < parts.length; i++) {
+        var samples = await synthesize(parts[i], runId);
+        if (runId !== generation) throw new Error('Voice playback stopped.');
+        await playSamples(samples, runId);
+      }
+    } catch (error) {
+      if (runId === generation && (!error || error.message !== 'Voice playback stopped.')) {
+        if (worker) { try { worker.terminate(); } catch (_) {} }
+        worker = null;
+        readyPromise = null;
+        readyReject = null;
+      }
+      throw error;
     }
   }
 
@@ -194,6 +204,7 @@
     isSupported: function () {
       return typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined' &&
         !!(window.AudioContext || window.webkitAudioContext);
-    }
+    },
+    isReady: function () { return !!worker && !!readyPromise; }
   };
 })();
