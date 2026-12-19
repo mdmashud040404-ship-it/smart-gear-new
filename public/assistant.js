@@ -78,6 +78,7 @@
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');resetSpeechButton();return;}
   const banglaText=/[\u0980-\u09FF]/.test(clean);
   if(banglaText&&!skipMithi&&window.SGMithi&&window.SGMithi.isSupported()){
+   if(!window.SGMithi.isReady())add('প্রথমবার বাংলা ভয়েস প্রস্তুত হচ্ছে। প্রায় ৪৫ MB ফাইল লোড হতে কিছু সময় লাগতে পারে—ইন্টারনেট চালু রাখুন।','bot');
    const targetButton=button;
    window.SGMithi.speak(clean).then(()=>{if(!targetButton||activeSpeechButton===targetButton)resetSpeechButton();}).catch(error=>{
     if(targetButton&&(activeSpeechButton!==targetButton||targetButton.dataset.playing!=='true'))return;
