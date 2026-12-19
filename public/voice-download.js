@@ -13,7 +13,7 @@
  }
  async function registerWorker(){
   if(!('serviceWorker' in navigator)||!('caches' in window))throw new Error('এই ব্রাউজারে অফলাইন সংরক্ষণ সমর্থিত নয়।');
-  await navigator.serviceWorker.register('/voice-sw.js');
+  await navigator.serviceWorker.register(new URL('voice-sw.js', document.baseURI));
   await navigator.serviceWorker.ready;
  }
  async function restoreDownloadState(){
@@ -22,7 +22,7 @@
    const cache=await caches.open(CACHE);
    const keys=await cache.keys();
    const cachedPaths=new Set(keys.map(request=>new URL(request.url).pathname));
-   if(assets.every(path=>cachedPaths.has('/mithi/'+path)))complete();
+   if(assets.every(path=>cachedPaths.has(new URL('mithi/'+path,document.baseURI).pathname)))complete();
    else localStorage.removeItem(KEY);
   }catch(_){}
  }
@@ -38,10 +38,10 @@
    await registerWorker();
    const cache=await caches.open(CACHE);
    for(let i=0;i<assets.length;i++){
-    const path='/mithi/'+assets[i];
-    const response=await fetch(path,{cache:'reload'});
+    const assetUrl=new URL('mithi/'+assets[i],document.baseURI);
+    const response=await fetch(assetUrl,{cache:'reload'});
     if(!response.ok)throw new Error('ফাইল পাওয়া যায়নি: '+assets[i]);
-    await cache.put(new Request(new URL(path,location.origin)),response.clone());
+    await cache.put(new Request(assetUrl),response.clone());
     status.textContent='ডাউনলোড হচ্ছে: '+(i+1)+' / '+assets.length;
    }
    localStorage.setItem(KEY,'1');
