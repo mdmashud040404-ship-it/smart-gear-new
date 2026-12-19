@@ -833,3 +833,25 @@ nav a[aria-current=page],nav a:hover{color:var(--brand)!important}
 .live-tv-page .live-tv-note{padding:12px 14px;border-radius:12px;background:#ffffff12;color:#d5f2ec}
 @media(max-width:700px){.live-tv-page .live-tv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.live-tv-page .live-tv-grid{grid-template-columns:1fr}.live-tv-page .live-tv-card{min-height:0}.live-tv-page .live-tv-icon{height:105px;flex-basis:105px}}
+
+
+/* PREMIUM RGB TEXT — smooth moving spectrum with readable contrast */
+@keyframes sgSpectrumFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes sgPriceGlow{0%,100%{color:#087f70;text-shadow:0 0 0 transparent}25%{color:#1678d2;text-shadow:0 0 9px #1678d233}50%{color:#8b4bd6;text-shadow:0 0 9px #8b4bd633}75%{color:#d14c8b;text-shadow:0 0 9px #d14c8b33}}
+:where(.brand,h1,h2,.section-kicker,.deal-ribbon span){
+ background-image:linear-gradient(90deg,#087f70 0%,#168bd2 22%,#8754d6 45%,#d34b91 67%,#e08a2e 84%,#087f70 100%)!important;
+ background-size:260% 100%!important;background-position:0% 50%;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+ animation:sgSpectrumFlow 9s ease-in-out infinite!important;
+}
+nav a{transition:color .2s,background .2s}
+nav a:hover,nav a[aria-current=page]{color:#087f70!important;-webkit-text-fill-color:#087f70!important}
+:where(.product .price,.product .price-current,.sg-price-now,.sg-price-now strong,.price,.discount-save){animation:sgPriceGlow 7s ease-in-out infinite!important;font-weight:900!important}
+.live-tv-page .section-heading h2{
+ background-image:linear-gradient(90deg,#fff,#83f3df,#a8c8ff,#fff)!important;background-size:220% 100%!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;animation:sgSpectrumFlow 8s ease-in-out infinite!important;
+}
+.live-tv-page .live-tv-info h3{color:#172033!important;-webkit-text-fill-color:#172033!important}
+@media(prefers-reduced-motion:reduce){:where(.brand,h1,h2,.section-kicker,.deal-ribbon span,.product .price,.product .price-current,.sg-price-now,.sg-price-now strong,.price,.discount-save,.live-tv-page .section-heading h2){animation:none!important}}
