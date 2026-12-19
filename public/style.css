@@ -929,3 +929,8 @@ nav a:hover,nav a[aria-current=page]{color:#087f70!important;-webkit-text-fill-c
 .sg-product-order{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(110deg,#087f70,#12a58d);color:#fff;font:inherit;font-weight:800;font-size:16px}
 body.sg-modal-open{overflow:hidden}
 @media(max-width:650px){.sg-product-modal{padding:0;align-items:flex-end}.sg-product-dialog{width:100%;max-height:94dvh;border-radius:20px 20px 0 0;grid-template-columns:1fr;grid-template-rows:minmax(220px,42dvh) auto}.sg-product-media{min-height:0}.sg-product-media img{max-height:42dvh}.sg-product-info{padding:16px 18px 22px}.sg-product-info h2{font-size:20px}.sg-product-final{font-size:25px}.sg-product-description{font-size:14px;margin:12px 0 18px}}
+
+/* Keep Like, Comment, Share and Save in one compact row */
+.social-actions{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:0!important;width:100%;overflow:hidden}
+.social-actions .social-btn{flex:1 1 25%;min-width:0;width:25%;padding:6px 1px!important;margin:0!important;text-align:center;font-size:clamp(9px,2.5vw,11px)!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
+@media(max-width:360px){.social-actions .social-btn{font-size:9px!important;padding:5px 0!important}}
