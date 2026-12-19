@@ -659,3 +659,14 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
  .sg-contact-dock{right:8px!important;bottom:58px!important}
  .sg-ai-fab{right:12px!important;bottom:12px!important}
 }
+
+
+/* Use one synchronized 3D float animation on all five right-side shortcuts */
+.sg-contact-dock a,
+.sg-ai-fab{
+  animation:sgMiniIconFloat 3.6s ease-in-out infinite!important;
+  animation-delay:0s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .sg-contact-dock a,.sg-ai-fab{animation:none!important}
+}
