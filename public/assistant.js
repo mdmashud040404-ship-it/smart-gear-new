@@ -65,7 +65,7 @@
   });
   messageEl.appendChild(btn);
  }
- function speakAnswer(text,button=null,skipMithi=false){
+ function speakAnswer(text,button=null){
   const hasNativeSpeech=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
   const synth=hasNativeSpeech?window.speechSynthesis:null;
   if(synth)synth.cancel();
@@ -78,20 +78,7 @@
    .replace(/\s+/g,' ').trim();
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');resetSpeechButton();return;}
   const banglaText=/[\u0980-\u09FF]/.test(clean);
-  // Mithi browser worker is not yet included in this repository. Use the device TTS
-  // directly rather than waiting for a missing worker and then falling back.
-  // Prefer the locally downloaded Mithi Bengali voice; fall back to device TTS if it cannot start.
-  if(banglaText&&!skipMithi&&window.SGMithi?.isSupported()){
-   window.SGMithi.speak(clean).then(()=>{
-    if(button===null||activeSpeechButton===button)resetSpeechButton();
-   }).catch(()=>{
-    // Do not restart speech if the user pressed Stop or switched to another answer.
-    if(button&&(activeSpeechButton!==button||button.dataset.playing!=='true'))return;
-    if(!hasNativeSpeech){add('বাংলা ভয়েস চালু করা যায়নি। মডেল ফাইল লোড হয়নি বা ব্রাউজারটি সমর্থিত নয়।','bot');resetSpeechButton();return;}
-    speakAnswer(clean,button,true);
-   });
-   return;
-  }
+  // Use the phone's existing Bengali speech engine; no extra model download.
   if(!synth){add('এই ব্রাউজারে ডিভাইসের Text-to-Speech সুবিধা নেই।','bot');resetSpeechButton();return;}
   let finished=false;
   let timer=null, poll=null;
@@ -136,9 +123,9 @@
     const utterance=new SpeechSynthesisUtterance(chunks[index++]);
     if(preferred)utterance.voice=preferred;
     utterance.lang=preferred?.lang||(banglaText?'bn-BD':'en-US');
-    utterance.rate=0.90;
-    utterance.pitch=1;
-    utterance.volume=1;
+    utterance.rate=0.86;
+    utterance.pitch=1.0;
+    utterance.volume=1.0;
     utterance.onend=speakNext;
     utterance.onerror=event=>{
      if(event&&event.error==='interrupted')return;
