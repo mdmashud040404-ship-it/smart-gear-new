@@ -7,10 +7,14 @@ returns trigger
 language plpgsql
 as $$
 begin
-  if new.status = 'cancelled' and (tg_op = 'INSERT' or old.status is distinct from 'cancelled') then
-    new.cancelled_at := now();
-  elsif new.status is distinct from 'cancelled' then
-    new.cancelled_at := null;
+  if tg_op = 'INSERT' then
+    if new.status = 'cancelled' then new.cancelled_at := now(); end if;
+  else
+    if new.status = 'cancelled' and old.status is distinct from 'cancelled' then
+      new.cancelled_at := now();
+    elsif new.status is distinct from 'cancelled' then
+      new.cancelled_at := null;
+    end if;
   end if;
   return new;
 end;
