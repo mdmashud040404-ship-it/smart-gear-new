@@ -427,3 +427,32 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 @media(prefers-reduced-motion:reduce){
  .sg-contact-dock a{animation:none!important}
 }
+
+
+/* Place named contact shortcuts beside the AI orb on the bottom-right */
+@media(max-width:650px){
+ .sg-contact-dock{
+  left:auto;right:78px;bottom:15px;width:auto;
+  max-width:calc(100vw - 150px);
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:4px;padding:4px 5px;border-radius:14px;
+ }
+ .sg-contact-dock a{
+  flex:0 1 auto;width:auto;min-width:0;min-height:32px;height:32px;
+  display:flex;flex-direction:row;align-items:center;justify-content:center;
+  gap:4px;padding:5px 7px;border-radius:9px;
+  font-size:9px;line-height:1;white-space:nowrap;
+ }
+ .sg-contact-dock svg{width:14px;height:14px;flex:0 0 14px}
+ .sg-dock-imo b{width:15px;height:15px;font-size:8px}
+ .sg-dock-facebook b{font-size:15px}
+ .sg-ai-fab{right:10px!important;bottom:12px!important;width:58px!important;height:58px!important}
+}
+@media(max-width:390px){
+ .sg-contact-dock{right:70px;max-width:calc(100vw - 138px);gap:2px;padding:3px}
+ .sg-contact-dock a{gap:2px;padding:4px 4px;font-size:8px;min-height:30px;height:30px}
+ .sg-contact-dock svg{width:12px;height:12px;flex-basis:12px}
+ .sg-dock-imo b{width:13px;height:13px;font-size:7px}
+ .sg-dock-facebook b{font-size:13px}
+ .sg-ai-fab{width:54px!important;height:54px!important;right:8px!important}
+}
