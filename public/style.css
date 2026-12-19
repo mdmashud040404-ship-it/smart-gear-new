@@ -783,3 +783,11 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 .sg-ai-read-btn{position:absolute;right:8px;bottom:6px;min-width:30px;height:27px;padding:2px 8px;border:1px solid #cfe5de;border-radius:8px;background:#e8f7f1;color:#075f55;font-size:14px;line-height:1;cursor:pointer}
 .sg-ai-read-btn:active{transform:scale(.94)}
 .sg-ai-read-btn:focus-visible{outline:2px solid #087f70;outline-offset:2px}
+
+
+/* First-time offline Bengali voice download */
+.sg-ai-download-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 2px}
+#sgAiDownload{border:1px solid #b9e5d9;border-radius:10px;background:#eaf8f3;color:#075f55;padding:8px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+#sgAiDownload:disabled{opacity:.65;cursor:wait}
+#sgAiDownloadStatus{color:#64756f;font-size:11px;line-height:1.45}
+.sg-ai-download-row:has(#sgAiDownload[hidden]){display:none}
