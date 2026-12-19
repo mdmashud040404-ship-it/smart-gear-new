@@ -78,6 +78,35 @@
 .sg-local-tv-card a{padding:9px 13px;border-radius:999px;background:#ffdf00;color:#152b3b!important;font-size:12px;font-weight:900;text-decoration:none}
 .sg-local-tv-frame{display:block;width:100%;height:clamp(300px,62vw,620px);border:0;border-radius:12px;background:#000}
 .sg-local-tv-note{margin:10px 2px 0;line-height:1.5}
+
+/* SMART GEAR Live TV refresh — all original channels and local IP remain unchanged */
+.live-tv-page{padding:clamp(16px,3vw,30px)!important;border:1px solid #d9ebe7;background:linear-gradient(145deg,#f8fffd,#edf7f5 48%,#f5f8ff)!important;color:#172b3a!important;box-shadow:0 18px 45px #0c665214!important}
+.live-tv-page .section-heading{align-items:center;margin-bottom:20px}
+.live-tv-page .section-heading h2{margin:3px 0 0;font-size:clamp(28px,5vw,42px);background:none!important;color:#075f55!important;-webkit-text-fill-color:#075f55!important;animation:none!important}
+.live-tv-page .section-kicker{color:#0b8a76!important;font-weight:900;letter-spacing:2px}
+.live-tv-page .heading-note{background:#e0f5ef;border:1px solid #c5e9de;color:#086c5d!important}
+.sg-local-tv-card{padding:clamp(12px,2.5vw,20px);border:1px solid #bce8dc;background:linear-gradient(135deg,#06384b,#087f70 72%,#13a58b);box-shadow:0 14px 32px #075d5030}
+.sg-local-tv-icon{background:#ffffff24;border:1px solid #ffffff35;box-shadow:inset 0 1px 0 #ffffff55,0 8px 18px #001c3030}
+.sg-local-tv-head strong{font-size:clamp(15px,2.2vw,19px);letter-spacing:.4px}
+.sg-local-tv-head small{line-height:1.5}
+.sg-local-tv-card a{background:#fff;color:#076b5d!important;box-shadow:0 4px 12px #001b2530;transition:transform .2s,box-shadow .2s}
+.sg-local-tv-card a:hover{transform:translateY(-2px);box-shadow:0 7px 16px #001b2540}
+.sg-local-tv-frame{height:clamp(260px,58vw,600px);border:2px solid #ffffff55;box-shadow:0 8px 22px #00192350}
+.sg-local-tv-note{line-height:1.65}
+.sg-tv-player-wrap{padding:clamp(12px,2.5vw,20px);border:1px solid #173b4b;border-radius:20px;background:linear-gradient(145deg,#071b2e,#0b3443);box-shadow:0 14px 32px #102d3c22}
+.sg-tv-player-head{padding:5px 3px 13px}
+.sg-tv-player-head strong{font-size:clamp(14px,2vw,17px)}
+#sgTvFrame{min-height:220px;border:1px solid #ffffff25;box-shadow:0 8px 22px #0007}
+.sg-tv-hint{line-height:1.65}
+.sg-tv-category{display:flex;align-items:center;gap:9px;margin:27px 0 13px;padding-bottom:9px;border-bottom:1px solid #d2e8e1;color:#075f55!important;font-size:clamp(17px,2.5vw,21px)}
+.sg-tv-channel-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.sg-tv-channel{position:relative;overflow:hidden;min-height:64px;padding:12px 10px;border:1px solid #d8e9e4;border-radius:15px;background:linear-gradient(145deg,#fff,#f4fbf8);color:#183c43!important;box-shadow:0 5px 13px #123d3510,inset 0 1px 0 #fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.sg-tv-channel:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#0ba98b,#168bd2);opacity:.55}
+.sg-tv-channel:hover,.sg-tv-channel.active{transform:translateY(-3px);border-color:#0da88c;background:linear-gradient(135deg,#e5faf2,#e9f5ff);color:#075f55!important;box-shadow:0 10px 20px #087f7020}
+.sg-tv-channel.active{outline:2px solid #0c9e83;outline-offset:1px}
+@media(max-width:520px){.live-tv-page{padding:13px!important;border-radius:18px!important}.sg-local-tv-head{align-items:flex-start}.sg-local-tv-head>div{min-width:calc(100% - 64px)}.sg-local-tv-head>a{margin-left:60px}.sg-local-tv-frame{height:330px}.sg-tv-channel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-tv-channel{min-height:58px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sg-tv-channel,.sg-local-tv-card a{transition:none!important}}
+
 </style>
 <script>
 (()=>{const frame=document.getElementById('sgTvFrame'),name=document.getElementById('sgTvNow'),open=document.getElementById('sgTvOpen');document.querySelectorAll('.sg-tv-channel').forEach(btn=>btn.addEventListener('click',()=>{const url=btn.dataset.url;name.textContent=btn.dataset.name;open.href=url;document.querySelectorAll('.sg-tv-channel').forEach(b=>b.classList.toggle('active',b===btn));if(btn.dataset.open==='external'){window.open(url,'_blank','noopener,noreferrer');return;}frame.src=url;}));})();
