@@ -869,3 +869,10 @@ nav a:hover,nav a[aria-current=page]{color:#087f70!important;-webkit-text-fill-c
 
 /* Offer poster expiry countdown */
 .offer-expiry-field{display:grid;gap:7px;font-weight:800;color:#087f70}.offer-expiry-field input{min-height:44px;padding:10px;border:1px solid #cfe7de;border-radius:10px;font:inherit}.sg-offer-admin-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;margin:9px 0;border:1px solid #e2ece8;border-radius:12px;background:#fbfefd}.sg-offer-countdown{display:inline-flex;padding:6px 10px;border-radius:9px;background:#e5f5ef;color:#08745f;font-weight:900;font-variant-numeric:tabular-nums}.sg-offer-countdown.is-expired{background:#fff0ef;color:#bd3328}.sg-public-offer .sg-offer-countdown{margin-top:10px;width:max-content;max-width:100%;font-size:13px}.sg-public-offer img{width:100%;height:auto;object-fit:contain}
+
+/* Offer poster edit and delete controls */
+
+.sg-offer-admin-info{display:flex;align-items:center;gap:10px;min-width:150px;flex:1}
+.sg-offer-admin-thumb{width:58px;height:58px;object-fit:cover;border-radius:10px;border:1px solid #dce9e4;background:#f5faf8}
+.sg-offer-admin-row .admin-actions{display:flex;gap:7px;flex-wrap:wrap}
+.sg-offer-admin-row .admin-actions button{padding:8px 11px;font-size:12px}
