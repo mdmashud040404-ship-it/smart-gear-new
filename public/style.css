@@ -911,3 +911,21 @@ nav a:hover,nav a[aria-current=page]{color:#087f70!important;-webkit-text-fill-c
  footer{font-size:11px}
 }
 @media(max-width:360px){.grid{gap:7px}.product{padding:7px}.product h3{font-size:12px}.product button{font-size:10px}.social-actions button{font-size:9px}}
+
+/* Daraz-style product detail view */
+.sg-product-modal{position:fixed;inset:0;z-index:10050;background:#101827b8;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+.sg-product-modal[hidden]{display:none}
+.sg-product-dialog{position:relative;width:min(920px,100%);max-height:94dvh;overflow:auto;background:#fff;border-radius:20px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);box-shadow:0 24px 80px #0005}
+.sg-product-close{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#172033;font-size:28px;box-shadow:0 3px 14px #0002;cursor:pointer}
+.sg-product-media{background:#f4f6f8;display:flex;align-items:center;justify-content:center;min-height:360px}
+.sg-product-media img{width:100%;height:100%;max-height:620px;object-fit:contain}
+.sg-product-no-image{font-size:90px;padding:50px}
+.sg-product-info{padding:34px 28px;align-self:center}
+.sg-product-info h2{font-size:clamp(22px,3vw,30px);line-height:1.3;margin:8px 0 14px}
+#sgProductBadges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.sg-product-old{color:#697386;font-size:14px;margin:14px 0 3px}
+.sg-product-final{font-size:30px;font-weight:900;color:#087f70}
+.sg-product-description{white-space:pre-wrap;color:#4b5563;line-height:1.8;margin:18px 0 24px}
+.sg-product-order{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(110deg,#087f70,#12a58d);color:#fff;font:inherit;font-weight:800;font-size:16px}
+body.sg-modal-open{overflow:hidden}
+@media(max-width:650px){.sg-product-modal{padding:0;align-items:flex-end}.sg-product-dialog{width:100%;max-height:94dvh;border-radius:20px 20px 0 0;grid-template-columns:1fr;grid-template-rows:minmax(220px,42dvh) auto}.sg-product-media{min-height:0}.sg-product-media img{max-height:42dvh}.sg-product-info{padding:16px 18px 22px}.sg-product-info h2{font-size:20px}.sg-product-final{font-size:25px}.sg-product-description{font-size:14px;margin:12px 0 18px}}
