@@ -1,4 +1,6 @@
 -- SMART GEAR voucher delivery discount support
+alter table public.coupons drop constraint if exists coupons_discount_value_check;
+alter table public.coupons add constraint coupons_discount_value_nonnegative check (discount_value >= 0);
 alter table public.coupons
   add column if not exists delivery_discount_type text not null default 'none'
     check (delivery_discount_type in ('none','percent','fixed','free')),
