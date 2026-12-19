@@ -77,9 +77,11 @@
     const lang=normalizeLang(v.lang);
     return banglaText?lang==='bn'||lang.startsWith('bn-'):lang==='en'||lang.startsWith('en-');
    });
-   // Android Chrome may report an incomplete or misleading voice list.
-   // If no Bengali voice is listed, still request bn-BD from the device engine
-   // instead of stopping or silently selecting an English voice.
+   // Never use an English voice to read Bengali text.
+   if(banglaText&&!matching.length){
+    add('বাংলা ভয়েস পাওয়া যায়নি। ফোনের Settings → System → Languages & input → Text-to-speech output-এ গিয়ে Google Speech Services নির্বাচন করে Bengali voice ইনস্টল করুন। তারপর আবার চেষ্টা করুন।','bot');
+    return;
+   }
    const preferred=matching.find(v=>banglaText&&normalizeLang(v.lang)==='bn-bd')
     ||matching.find(v=>banglaText&&normalizeLang(v.lang)==='bn-in')
     ||matching.find(v=>v.default)
@@ -100,8 +102,8 @@
     if(index>=chunks.length)return;
     const utterance=new SpeechSynthesisUtterance(chunks[index++]);
     if(preferred)utterance.voice=preferred;
-    utterance.lang=banglaText?'bn-BD':'en-US';
-    utterance.rate=0.88;
+    utterance.lang=preferred?.lang||(banglaText?'bn-BD':'en-US');
+    utterance.rate=0.80;
     utterance.pitch=1;
     utterance.onend=speakNext;
     utterance.onerror=event=>{
