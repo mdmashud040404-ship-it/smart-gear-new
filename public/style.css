@@ -720,34 +720,3 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 @media(max-width:390px){
   .sg-ai-fab{right:12px!important;bottom:12px!important}
 }
-
-
-/* Optional RGB text shimmer: color only, no layout or typography changes */
-@keyframes sgRgbTextShift{
-  0%{background-position:0% 50%}
-  100%{background-position:300% 50%}
-}
-body:not(.sg-no-rgb-text) :is(
-  h1,h2,h3,h4,h5,h6,p,a,button,label,small,strong,b,em,
-  .brand,.hero-label,.section-kicker,.heading-note,
-  .product h3,.price,.price-current,.price-old,.discount-save,
-  .sg-price-old,.sg-price-now,.sg-saving,
-  .sg-contact-dock a,.sg-ai-fab-label,
-  nav a,footer,.deal-ribbon,.chips button
-){
-  background-image:linear-gradient(90deg,
-    #ff4d6d 0%,#ffb347 16%,#fff45c 30%,#42e695 45%,
-    #35c9ff 60%,#8b72ff 76%,#ff65c8 90%,#ff4d6d 100%);
-  background-size:300% 100%;
-  background-position:0% 50%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  -webkit-text-fill-color:transparent;
-  animation:sgRgbTextShift 9s linear infinite;
-}
-@media(prefers-reduced-motion:reduce){
- body:not(.sg-no-rgb-text) :is(h1,h2,h3,h4,h5,h6,p,a,button,label,small,strong,b,em,.brand,.hero-label,.section-kicker,.heading-note,.product h3,.price,.price-current,.price-old,.discount-save,.sg-price-old,.sg-price-now,.sg-saving,.sg-contact-dock a,.sg-ai-fab-label,nav a,footer,.deal-ribbon,.chips button){
-  animation:none!important;background-position:50% 50%;
- }
-}
