@@ -77,17 +77,8 @@
    .replace(/\s+/g,' ').trim();
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');resetSpeechButton();return;}
   const banglaText=/[\u0980-\u09FF]/.test(clean);
-  if(banglaText&&!skipMithi&&window.SGMithi&&window.SGMithi.isSupported()){
-   if(!window.SGMithi.isReady())add('প্রথমবার বাংলা ভয়েস প্রস্তুত হচ্ছে। প্রায় ৪৫ MB ফাইল লোড হতে কিছু সময় লাগতে পারে—ইন্টারনেট চালু রাখুন।','bot');
-   const targetButton=button;
-   window.SGMithi.speak(clean).then(()=>{if(!targetButton||activeSpeechButton===targetButton)resetSpeechButton();}).catch(error=>{
-    if(targetButton&&(activeSpeechButton!==targetButton||targetButton.dataset.playing!=='true'))return;
-    if(error&&error.message==='Voice playback stopped.')return;
-    add('ডিভাইসের বাংলা ভয়েস দিয়ে বিকল্পভাবে পড়ার চেষ্টা করছি।','bot');
-    speakAnswer(clean,targetButton,true);
-   });
-   return;
-  }
+  // Mithi browser worker is not yet included in this repository. Use the device TTS
+  // directly rather than waiting for a missing worker and then falling back.
   if(!synth){add('এই ব্রাউজারে ডিভাইসের Text-to-Speech সুবিধা নেই।','bot');resetSpeechButton();return;}
   let finished=false;
   let timer=null;
