@@ -796,3 +796,40 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 .live-tv-section{margin:28px 0;padding:clamp(16px,3vw,26px);border-radius:22px;background:linear-gradient(135deg,#071d35,#075d68 58%,#087f70);color:#fff;box-shadow:0 14px 32px #061d3526}.live-tv-section .section-heading h2{color:#fff}.live-tv-section .section-kicker,.live-tv-section .heading-note{color:#bceee5}.live-tv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.live-tv-card{overflow:hidden;background:#fff;color:#172033;border-radius:16px;box-shadow:0 8px 22px #001c3033}.live-tv-feature{grid-column:span 2}.live-tv-screen{aspect-ratio:16/9;background:#07111d}.live-tv-screen iframe{width:100%;height:100%;border:0}.live-tv-icon{height:125px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,#e8f8f5,#d9eafa)}.live-tv-info{padding:15px}.live-tv-tag{font-size:10px;font-weight:900;letter-spacing:1px;color:#087f70}.live-tv-info h3{margin:4px 0;font-size:19px}.live-tv-info p{margin:5px 0 12px;color:#687386;font-size:13px}.live-tv-info a{display:inline-block;color:#087f70;font-weight:800;text-decoration:none}.live-tv-info a:hover{text-decoration:underline}.live-tv-note{font-size:12px;color:#d5f2ec;margin:14px 0 0}@media(max-width:700px){.live-tv-grid{grid-template-columns:1fr 1fr}.live-tv-feature{grid-column:1/-1}}@media(max-width:430px){.live-tv-grid{grid-template-columns:1fr}}
 
 .live-tv-page{margin-top:10px}.live-tv-page .section-heading{margin-bottom:18px}
+
+
+/* FINAL CLEAN DESIGN — consistent colors, no rainbow text */
+:root{--ink:#172033;--muted:#687386;--brand:#087f70;--brand2:#12a58d;--bg:#f4f7fb;--line:#e5eaf0}
+:where(.brand,nav a,h1,h2,h3,h4,h5,h6,.hero-label,.section-kicker,.heading-note,.product h3,.product .price,.product .price-current,.product .discount-save,.sg-price-old,.sg-price-now,.sg-saving,.sg-contact-dock a span,.sg-ai-fab-label,.deal-ribbon span,footer,.btn,button:not(.sg-ai-fab),.head-action,.price,.discount-save){animation:none!important}
+:where(.brand,nav a,h1,h2,h3,h4,h5,h6,.hero-label,.section-kicker,.heading-note,.product h3,.deal-ribbon span,footer,.head-action){color:inherit}
+.product .price,.product .price-current,.sg-price-now,.sg-price-now strong,.price,.discount-save{color:var(--brand)!important;text-shadow:none!important}
+.top{box-shadow:0 5px 24px #12243a10}
+nav a{color:#344054!important}
+nav a[aria-current=page],nav a:hover{color:var(--brand)!important}
+.btn,button:not(.sg-ai-fab){background:var(--brand);color:#fff}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-kicker{color:var(--brand)!important}
+.heading-note{color:var(--muted)!important}
+.product{border-radius:16px;border-color:#e8edf2;box-shadow:0 7px 22px #14243a0b}
+.product:hover{box-shadow:0 14px 30px #14243a16}
+.sg-contact-dock{background:transparent!important;box-shadow:none!important}
+.sg-contact-dock a,.sg-ai-fab{animation:none!important;filter:none!important}
+.sg-ai-fab{border-radius:50%!important;box-shadow:0 6px 18px #075f5540!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Refined standalone TV page */
+.live-tv-page{padding:clamp(18px,3vw,34px)!important;border-radius:24px!important;background:linear-gradient(135deg,#071d35 0%,#073e50 55%,#087f70 100%)!important;box-shadow:0 18px 42px #0b26331c!important}
+.live-tv-page .section-heading h2{font-size:clamp(27px,4vw,38px);letter-spacing:.2px}
+.live-tv-page .heading-note{display:inline-flex;padding:7px 12px;border:1px solid #ffffff30;border-radius:99px;background:#ffffff12;color:#d7f8ef!important}
+.live-tv-page .live-tv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.live-tv-page .live-tv-card{display:flex;flex-direction:column;min-height:245px;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 12px 28px #00101e35;transition:transform .18s,box-shadow .18s}
+.live-tv-page .live-tv-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px #00101e50}
+.live-tv-page .live-tv-card:first-child{grid-column:auto}
+.live-tv-page .live-tv-icon{height:132px;flex:0 0 132px;font-size:54px;background:linear-gradient(135deg,#eaf8f5,#dcecf7)}
+.live-tv-page .live-tv-info{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:18px}
+.live-tv-page .live-tv-info h3{font-size:20px;color:#172033!important}
+.live-tv-page .live-tv-info p{line-height:1.65}
+.live-tv-page .live-tv-info a{margin-top:auto;padding:10px 13px;border-radius:10px;background:#e8f6f1;color:#076b5e!important}
+.live-tv-page .live-tv-info a:hover{background:#d7f0e8;text-decoration:none}
+.live-tv-page .live-tv-note{padding:12px 14px;border-radius:12px;background:#ffffff12;color:#d5f2ec}
+@media(max-width:700px){.live-tv-page .live-tv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.live-tv-page .live-tv-grid{grid-template-columns:1fr}.live-tv-page .live-tv-card{min-height:0}.live-tv-page .live-tv-icon{height:105px;flex-basis:105px}}
