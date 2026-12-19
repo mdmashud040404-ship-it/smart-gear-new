@@ -720,3 +720,34 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 @media(max-width:390px){
   .sg-ai-fab{right:12px!important;bottom:12px!important}
 }
+
+
+/* Safe RGB typography: animate text color only; preserve every background, icon and layout */
+@keyframes sgRgbTextColor{
+  0%{color:#ff5577}
+  16%{color:#ff9f43}
+  32%{color:#e5c832}
+  48%{color:#35b978}
+  64%{color:#20a9d8}
+  80%{color:#7865df}
+  100%{color:#e34db6}
+}
+:where(
+  .brand,nav a,
+  h1,h2,h3,h4,h5,h6,
+  .hero-label,.section-kicker,.heading-note,
+  .product h3,.product .price,.product .price-current,
+  .product .discount-save,.sg-price-old,.sg-price-now,.sg-saving,
+  .sg-contact-dock a span,.sg-ai-fab-label,
+  .deal-ribbon span,footer
+){
+  animation:sgRgbTextColor 8s linear infinite;
+}
+:where(.btn,button:not(.sg-ai-fab),.head-action){
+  animation:sgRgbTextColor 8s linear infinite;
+}
+@media(prefers-reduced-motion:reduce){
+  :where(.brand,nav a,h1,h2,h3,h4,h5,h6,.hero-label,.section-kicker,.heading-note,.product h3,.product .price,.product .price-current,.product .discount-save,.sg-price-old,.sg-price-now,.sg-saving,.sg-contact-dock a span,.sg-ai-fab-label,.deal-ribbon span,footer,.btn,button:not(.sg-ai-fab),.head-action){
+    animation:none!important;
+  }
+}
