@@ -49,7 +49,7 @@
   btn.dataset.playing='false';
   btn.setAttribute('aria-label','এই উত্তরটি শুনুন');
   btn.addEventListener('click',()=>{
-   if(!('speechSynthesis'in window)){add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot');return;}
+   if(!('speechSynthesis'in window)&&!window.SGMithi?.isSupported()){add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot');return;}
    if(btn.dataset.playing==='true'){
     stopSpeechPlayback();
     resetSpeechButton();
@@ -80,6 +80,18 @@
   const banglaText=/[\u0980-\u09FF]/.test(clean);
   // Mithi browser worker is not yet included in this repository. Use the device TTS
   // directly rather than waiting for a missing worker and then falling back.
+  // Prefer the locally downloaded Mithi Bengali voice; fall back to device TTS if it cannot start.
+  if(banglaText&&!skipMithi&&window.SGMithi?.isSupported()){
+   window.SGMithi.speak(clean).then(()=>{
+    if(button===null||activeSpeechButton===button)resetSpeechButton();
+   }).catch(()=>{
+    // Do not restart speech if the user pressed Stop or switched to another answer.
+    if(button&&(activeSpeechButton!==button||button.dataset.playing!=='true'))return;
+    if(!hasNativeSpeech){add('বাংলা ভয়েস চালু করা যায়নি। মডেল ফাইল লোড হয়নি বা ব্রাউজারটি সমর্থিত নয়।','bot');resetSpeechButton();return;}
+    speakAnswer(clean,button,true);
+   });
+   return;
+  }
   if(!synth){add('এই ব্রাউজারে ডিভাইসের Text-to-Speech সুবিধা নেই।','bot');resetSpeechButton();return;}
   let finished=false;
   let timer=null, poll=null;
@@ -158,7 +170,7 @@
    startSpeaking(synth.getVoices());
   },8500);
  }
- document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window){speakAnswer(lastAnswer)}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
+ document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window||window.SGMithi?.isSupported()){speakAnswer(lastAnswer)}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
  messages.querySelectorAll('.sg-ai-msg.bot').forEach(el=>addSpeakControl(el,el.textContent));
  document.getElementById('sgAiVoice').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('আপনার ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়।','bot');return}const rec=new SR();rec.lang='bn-BD';rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};rec.onerror=()=>add('ভয়েস শোনা যায়নি। আবার চেষ্টা করুন।','bot');rec.start()});
 })();
