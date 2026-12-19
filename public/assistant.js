@@ -17,7 +17,7 @@
    const cfg=window.SG_CONFIG||{};
    if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw new Error('Supabase public configuration পাওয়া যায়নি।');
    const endpoint=cfg.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/assistant';
-   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY,'Authorization':'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({message})});
+   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY},body:JSON.stringify({message})});
    const data=await r.json().catch(()=>({}));
    if(!r.ok)throw new Error(data.error||'এই মুহূর্তে উত্তর পাওয়া যাচ্ছে না।');
    answer=String(data.answer||'').trim();
