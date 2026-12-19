@@ -777,3 +777,9 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
     text-shadow:none!important;
   }
 }
+
+/* Per-message AI voice playback */
+.sg-ai-msg.bot{position:relative;padding-bottom:38px}
+.sg-ai-read-btn{position:absolute;right:8px;bottom:6px;min-width:30px;height:27px;padding:2px 8px;border:1px solid #cfe5de;border-radius:8px;background:#e8f7f1;color:#075f55;font-size:14px;line-height:1;cursor:pointer}
+.sg-ai-read-btn:active{transform:scale(.94)}
+.sg-ai-read-btn:focus-visible{outline:2px solid #087f70;outline-offset:2px}
