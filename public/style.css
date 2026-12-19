@@ -511,3 +511,66 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
 .sg-ai-fab{width:78px;height:88px;padding:0;display:block;position:fixed}
 .sg-ai-orb{inset:0 0 auto 50%;width:58px;height:58px;transform:translateX(-50%)}
 .sg-ai-fab-label{position:absolute;left:2px;right:2px;bottom:7px;font-size:7px;font-weight:800;letter-spacing:0;line-height:1;text-align:center;white-space:nowrap}
+
+
+/* Uniform floating contact and assistant buttons */
+.sg-contact-dock{
+  width:66px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:5px!important;
+  padding:4px!important;
+}
+.sg-contact-dock a{
+  box-sizing:border-box!important;
+  width:58px!important;
+  height:58px!important;
+  min-height:58px!important;
+  flex:0 0 58px!important;
+  padding:5px 2px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:3px!important;
+  font-size:8px!important;
+  line-height:1!important;
+}
+.sg-contact-dock svg{
+  width:19px!important;
+  height:19px!important;
+  flex:0 0 19px!important;
+}
+.sg-dock-imo b{
+  width:19px!important;height:19px!important;flex:0 0 19px!important;
+  font-size:9px!important;
+}
+.sg-dock-facebook b{
+  width:19px!important;font-size:18px!important;flex:0 0 19px!important;
+}
+.sg-ai-fab{
+  box-sizing:border-box!important;
+  width:66px!important;
+  height:66px!important;
+  min-width:66px!important;
+  min-height:66px!important;
+  padding:0!important;
+}
+.sg-ai-orb{
+  width:48px!important;
+  height:48px!important;
+  left:50%!important;
+  top:0!important;
+  transform:translateX(-50%)!important;
+}
+.sg-ai-orb-core{font-size:29px!important}
+.sg-ai-orb-spark{font-size:13px!important;top:10px!important;right:12px!important}
+.sg-ai-fab-label{
+  left:1px!important;right:1px!important;bottom:5px!important;
+  font-size:6px!important;letter-spacing:0!important;line-height:1!important;
+}
+@media(max-width:480px){
+  .sg-contact-dock{width:66px!important;left:8px!important;right:auto!important;bottom:78px!important}
+  .sg-ai-fab{width:66px!important;height:66px!important;right:8px!important;bottom:8px!important}
+}
