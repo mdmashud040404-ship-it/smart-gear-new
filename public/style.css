@@ -456,3 +456,19 @@ footer{background:rgba(255,255,255,.88);border-top:1px solid rgba(8,65,125,.12)}
  .sg-dock-facebook b{font-size:13px}
  .sg-ai-fab{width:54px!important;height:54px!important;right:8px!important}
 }
+
+
+/* Stack the named contact shortcuts directly ABOVE the AI orb */
+@media(max-width:650px){
+ .sg-contact-dock{
+  left:auto;right:10px;bottom:80px;
+  width:auto;max-width:calc(100vw - 20px);
+  justify-content:flex-end;
+  z-index:20;
+ }
+ .sg-ai-fab{right:10px!important;bottom:12px!important}
+}
+@media(max-width:390px){
+ .sg-contact-dock{right:8px;bottom:74px;max-width:calc(100vw - 16px)}
+ .sg-ai-fab{right:8px!important;bottom:10px!important}
+}
