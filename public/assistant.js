@@ -78,7 +78,7 @@
    .replace(/\s+/g,' ').trim();
   if(!clean){add('পড়ার মতো লেখা পাওয়া যায়নি।','bot');resetSpeechButton();return;}
   const banglaText=/[\u0980-\u09FF]/.test(clean);
-  // Use the phone's existing Bengali speech engine; no extra model download.
+  function speakNativeFallback(){
   if(!synth){add('এই ব্রাউজারে ডিভাইসের Text-to-Speech সুবিধা নেই।','bot');resetSpeechButton();return;}
   let finished=false;
   let timer=null, poll=null;
@@ -156,6 +156,14 @@
    if(finished)return;
    startSpeaking(synth.getVoices());
   },8500);
+  }
+  let downloadedModel=false;
+  try{downloadedModel=localStorage.getItem('sg_mithi_downloaded_v1')==='1';}catch(_){}
+  if(banglaText&&downloadedModel&&window.SGMithi?.isSupported?.()){
+   window.SGMithi.speak(clean).then(()=>resetSpeechButton()).catch(()=>speakNativeFallback());
+   return;
+  }
+  speakNativeFallback();
  }
  document.getElementById('sgAiSpeak').addEventListener('click',()=>{if(!lastAnswer)return add('আগে AI-কে একটি প্রশ্ন করুন।','bot');if('speechSynthesis'in window||window.SGMithi?.isSupported()){speakAnswer(lastAnswer)}else add('এই ব্রাউজারে ভয়েস সুবিধা নেই।','bot')});
  messages.querySelectorAll('.sg-ai-msg.bot').forEach(el=>addSpeakControl(el,el.textContent));
