@@ -149,6 +149,38 @@ body.sg-live-tv-theme .live-tv-page{
  }
 }
 </style>
+
+<style id="sg-wifi-tv-fullscreen-fix">
+/* Keep both TV choices visible and make Wi-Fi TV a true full-screen view. */
+html body.sg-live-tv-theme .sg-tv-mode-switch{display:grid!important;visibility:visible!important;opacity:1!important}
+html body.sg-live-tv-theme .sg-tv-mode-switch:not([hidden]){display:grid!important}
+html body.sg-live-tv-theme .sg-tv-mode-btn{display:flex!important;visibility:visible!important;opacity:1!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ display:block!important;overflow:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:10px!important;box-sizing:border-box!important;
+ background:linear-gradient(145deg,#031323,#064b50)!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-tv-back{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:10px!important;z-index:2147483001!important;
+ display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+ padding:0!important;border-radius:50%!important;font-size:0!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-public-tv-intro{margin:52px 0 8px!important;padding:8px 12px!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-card{
+ display:flex!important;flex-direction:column!important;min-height:calc(100dvh - 145px)!important;
+ margin:0!important;padding:8px!important;border-radius:12px!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head{margin:0 0 7px!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head>div{min-width:0!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-frame{
+ flex:1 1 auto!important;width:100%!important;height:calc(100dvh - 235px)!important;min-height:300px!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-note{font-size:10px!important;margin:5px 0 0!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen{overflow:hidden!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen>header,
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen>nav{display:none!important}
+</style>
 </head>
 <body class="sg-live-tv-theme">
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
@@ -306,7 +338,7 @@ body.sg-live-tv-theme .live-tv-page{
 @media(max-width:520px){.sg-tv-mode-switch{gap:8px}.sg-tv-mode-btn{min-height:68px;padding:9px 7px;font-size:13px;border-radius:13px}}
 </style>
 <script id="sg-tv-mode-switch">
-(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';document.body.classList.toggle('sg-torongo-fullscreen',which==='public');wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));if(which==='public'){requestAnimationFrame(()=>document.getElementById('sgTorongoFrame')?.focus({preventScroll:true}));}}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
+(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';wifiPanel.classList.toggle('sg-wifi-fullscreen',which==='wifi');document.body.classList.toggle('sg-wifi-tv-fullscreen',which==='wifi');document.body.classList.toggle('sg-torongo-fullscreen',which==='public');wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));if(which==='wifi'){requestAnimationFrame(()=>document.getElementById('sgWifiPanel')?.scrollTo(0,0));}if(which==='public'){requestAnimationFrame(()=>document.getElementById('sgTorongoFrame')?.focus({preventScroll:true}));}}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
 </script>
 
 
