@@ -919,5 +919,44 @@ html body.sg-live-tv-theme:not(.sg-wifi-tv-fullscreen) #sgWifiSpeedIndicator{dis
 })();
 </script>
 
+
+<script id="sg-wifi-root-overlay-failsafe">
+(()=>{
+ const init=()=>{
+  if(document.getElementById('sgWifiRootOverlay'))return;
+  const panel=document.getElementById('sgWifiPanel');
+  const originalBack=document.getElementById('sgTvBackWifi');
+  const label=document.getElementById('sgWifiSpeedLabel');
+  const value=document.getElementById('sgWifiSpeedValue');
+  if(!panel||!originalBack)return;
+  const bar=document.createElement('div');
+  bar.id='sgWifiRootOverlay';
+  bar.setAttribute('style','position:fixed!important;top:calc(env(safe-area-inset-top, 0px) + 10px)!important;left:10px!important;right:10px!important;z-index:2147483647!important;display:flex;align-items:center;gap:9px;pointer-events:none;font-family:Arial,sans-serif;');
+  const back=document.createElement('button');
+  back.type='button';back.setAttribute('aria-label','Back to TV menu');back.textContent='‹';
+  back.setAttribute('style','pointer-events:auto!important;flex:0 0 48px;width:48px;height:48px;padding:0;border:2px solid #55ffe5;border-radius:14px;background:linear-gradient(145deg,#102d49,#061323);color:#55ffe5;font-size:36px;font-weight:700;line-height:1;box-shadow:0 5px 18px #000b,0 0 16px #00e6c9aa;');
+  const speed=document.createElement('div');
+  speed.setAttribute('style','min-width:0;flex:1;min-height:48px;box-sizing:border-box;padding:6px 12px;border:1px solid #69ffe0;border-radius:14px;background:rgba(3,23,39,.97);color:#eaffff;box-shadow:0 5px 18px #0009;display:flex;flex-direction:column;justify-content:center;gap:2px;');
+  const heading=document.createElement('strong');
+  heading.setAttribute('style','font-size:11px;line-height:1.2;color:#8fffe9;white-space:nowrap;');
+  const detail=document.createElement('small');
+  detail.setAttribute('style','font-size:10px;line-height:1.2;color:#e8faff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;');
+  speed.append(heading,detail);bar.append(back,speed);document.body.appendChild(bar);
+  const sync=()=>{
+   const active=!panel.hidden && document.body.classList.contains('sg-wifi-tv-fullscreen');
+   bar.style.setProperty('display',active?'flex':'none','important');
+   heading.textContent=label?.textContent?.trim()||'WiFi নেটওয়ার্ক';
+   detail.textContent=value?.textContent?.trim()||'স্পিড তথ্য পাওয়া যাচ্ছে না';
+  };
+  back.addEventListener('click',()=>originalBack.click());
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+  if(label)new MutationObserver(sync).observe(label,{childList:true,subtree:true,characterData:true});
+  if(value)new MutationObserver(sync).observe(value,{childList:true,subtree:true,characterData:true});
+  new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['hidden','class']});
+  sync();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body></html>
 
