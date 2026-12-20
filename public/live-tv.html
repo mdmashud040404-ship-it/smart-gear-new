@@ -543,4 +543,89 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-public-remote-note{
  max-width:calc(100vw - 130px)!important
 }
 </style>
+
+<!-- SMART GEAR remote receiver setup: listens for paired-device commands via Supabase. -->
+<script id="sg-supabase-remote-receiver">
+(()=>{
+ 'use strict';
+ const CONFIG=window.SG_CONFIG||{
+  SUPABASE_URL:'https://pubtafzkxgmzudtagftu.supabase.co',
+  SUPABASE_ANON_KEY:'sb_publishable_tYwTGaR3C0hH-G6QbRYY_5IDmT1MN'
+ };
+ const video=document.getElementById('sgPublicVideo');
+ const player=document.querySelector('.sg-public-player');
+ const cards=[...document.querySelectorAll('.sg-public-channel')];
+ if(!video||!player||!CONFIG.SUPABASE_URL||!CONFIG.SUPABASE_ANON_KEY)return;
+ const KEY='sg_tv_remote_session_v1';
+ let sessionId='';
+ try{
+  sessionId=localStorage.getItem(KEY)||'';
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)){
+   sessionId=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+   localStorage.setItem(KEY,sessionId);
+  }
+ }catch(e){sessionId=crypto.randomUUID?crypto.randomUUID():'sg-'+Date.now();}
+ const pair=document.createElement('div');
+ pair.id='sgRemotePairInfo';
+ pair.style.cssText='margin:8px auto;padding:8px 10px;border:1px solid #36cfc0;border-radius:10px;background:#061b2ddd;color:#eafffb;text-align:center;font:12px/1.5 system-ui;max-width:520px;overflow-wrap:anywhere';
+ pair.innerHTML='<b>SMART GEAR রিমোট সংযোগ</b><br><span>এই TV-এর Pairing ID: </span><code id="sgRemotePairCode"></code><br><small id="sgRemotePairStatus">রিমোট সংযোগ প্রস্তুত হচ্ছে…</small>';
+ const anchor=player.parentElement||player;
+ anchor.insertBefore(pair,player.nextSibling);
+ pair.querySelector('#sgRemotePairCode').textContent=sessionId;
+ const status=pair.querySelector('#sgRemotePairStatus');
+ const loadScript=()=>new Promise((resolve,reject)=>{
+  if(window.supabase?.createClient)return resolve();
+  const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  s.onload=resolve;s.onerror=reject;document.head.appendChild(s);
+ });
+ const execute=async action=>{
+  if(document.body.classList.contains('sg-torongo-fullscreen')){
+   status.textContent='TorongoPlus iframe-এর নিয়ন্ত্রণ গ্রহণের ব্যবস্থা নেই; এই রিমোট শুধু SMART GEAR নিজস্ব প্লেয়ার নিয়ন্ত্রণ করতে পারবে।';
+   return;
+  }
+  if(action==='previous'||action==='next'){
+   const visible=cards.filter(c=>!c.hidden);
+   if(!visible.length)return;
+   let i=visible.findIndex(c=>c.classList.contains('active'));
+   i=i<0?(action==='next'?-1:0):(i);
+   i=(i+(action==='next'?1:-1)+visible.length)%visible.length;
+   visible[i].click();
+  }else if(action==='volume_down'){
+   video.volume=Math.max(0,Math.round((video.volume-.1)*10)/10);
+  }else if(action==='volume_up'){
+   video.volume=Math.min(1,Math.round((video.volume+.1)*10)/10);
+  }else if(action==='play_pause'){
+   if(video.paused)await video.play().catch(()=>{});else video.pause();
+  }
+ };
+ loadScript().then(()=>{
+  const client=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
+  let cursor=new Date().toISOString();
+  let busy=false;
+  const poll=async()=>{
+   if(busy)return;busy=true;
+   try{
+    const {data,error}=await client.from('tv_remote_commands')
+     .select('id,action,created_at').eq('session_id',sessionId)
+     .gt('created_at',cursor).order('created_at',{ascending:true}).limit(25);
+    if(error)throw error;
+    for(const cmd of (data||[])){
+     cursor=cmd.created_at>cursor?cmd.created_at:cursor;
+     await execute(cmd.action);
+    }
+    status.textContent='সংযুক্ত · রিমোট কমান্ড গ্রহণের জন্য প্রস্তুত';
+   }catch(err){
+    status.textContent='সংযোগ হয়নি: Supabase table / SELECT policy পরীক্ষা করুন।';
+    console.warn('SMART GEAR remote receiver:',err);
+   }finally{busy=false;}
+  };
+  poll();setInterval(poll,1200);
+ }).catch(err=>{
+  status.textContent='Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।';
+  console.warn(err);
+ });
+})();
+</script>
+
 </body></html>
