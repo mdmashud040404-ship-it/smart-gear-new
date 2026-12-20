@@ -470,4 +470,31 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{
 })();
 </script>
 
+
+<!-- Final SMART GEAR Back button correction -->
+<style id="sg-back-button-final-correction">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
+ position:fixed!important;top:auto!important;right:auto!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;
+ left:12px!important;inset:auto auto calc(env(safe-area-inset-bottom,0px) + 12px) 12px!important;
+ width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+ max-width:40px!important;max-height:40px!important;padding:0!important;margin:0!important;
+ display:grid!important;place-items:center!important;transform:none!important;
+ border-radius:50%!important;font-size:0!important;line-height:0!important;
+ z-index:2147483647!important;pointer-events:auto!important;visibility:visible!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{display:block!important;width:20px!important;height:20px!important}
+</style>
+<script id="sg-back-button-final-correction-script">
+(()=>{const b=document.getElementById('sgTvBackPublic');if(!b)return;
+if(b.parentElement!==document.body)document.body.appendChild(b);
+b.setAttribute('aria-label','SMART GEAR-এ ফিরে যান');b.title='Back';
+const apply=()=>{const on=document.body.classList.contains('sg-torongo-fullscreen');
+b.style.setProperty('display',on?'grid':'none','important');
+if(on){b.style.setProperty('position','fixed','important');b.style.setProperty('top','auto','important');b.style.setProperty('right','auto','important');b.style.setProperty('bottom','calc(env(safe-area-inset-bottom, 0px) + 12px)','important');b.style.setProperty('left','12px','important');b.style.setProperty('z-index','2147483647','important');}
+};
+apply();new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body></html>
