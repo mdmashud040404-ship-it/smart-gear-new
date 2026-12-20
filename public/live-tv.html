@@ -22,6 +22,11 @@
   </div>
   <div id="sgPublicPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgPublicTab" hidden>
   <button type="button" class="sg-tv-back" id="sgTvBackPublic">← TV মেনুতে ফিরে যান</button>
+  <section class="sg-torongo-shell" aria-label="TorongoPlus TV">
+    <div class="sg-torongo-head"><div><strong>📡 TORONGOPLUS TV</strong><small>TorongoPlus-এর নিজস্ব সাইট SMART GEAR-এর ভেতরে</small></div><a href="https://torongoplusvercel.app/" target="_self" rel="noopener">সাইট খুলুন ↗</a></div>
+    <iframe id="sgTorongoFrame" class="sg-torongo-frame" src="https://torongoplusvercel.app/" title="TorongoPlus TV — SMART GEAR Public TV" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <p class="sg-torongo-note">যদি TorongoPlus নিজস্ব নিরাপত্তার কারণে অন্য সাইটের ভেতরে দেখানো বন্ধ রাখে, তাহলে এখানে ফাঁকা দেখা যেতে পারে। সে ক্ষেত্রে “সাইট খুলুন” চাপলে SMART GEAR-এর একই পেজে TorongoPlus খুলবে।</p>
+  </section>
   <div class="sg-public-tv-intro"><strong>🌐 SMART GEAR PUBLIC TV</strong><span>ফ্রি পাবলিক স্ট্রিম · মোবাইল ডাটা ও যেকোনো Wi-Fi দিয়ে দেখুন</span></div>
   <div class="sg-public-howto"><b>▶️ দেখার সহজ নিয়ম</b><span>১) নিচের তালিকা থেকে চ্যানেল চাপুন</span><span>২) প্লেয়ারে Play চাপুন</span><span>৩) ফুলস্ক্রিন করতে ভিডিওর Fullscreen আইকন চাপুন</span></div>
   <div class="sg-public-player">
@@ -159,6 +164,15 @@
 </script>
 
 
+<style id="sg-torongo-embed-style">
+.sg-torongo-shell{margin:14px 0 20px;padding:13px;border:1px solid #43dcca;border-radius:18px;background:linear-gradient(145deg,#08233c,#075b61);box-shadow:0 14px 32px #0006;color:#fff}
+.sg-torongo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sg-torongo-head>div{display:grid;gap:4px}.sg-torongo-head strong{font-size:17px;font-weight:950;letter-spacing:.4px}.sg-torongo-head small,.sg-torongo-note{color:#c8e8e9;font-size:12px;line-height:1.55}
+.sg-torongo-head a{padding:9px 13px;border-radius:999px;background:#d9fff4;color:#064c4a!important;font-size:12px;font-weight:900;text-decoration:none}
+.sg-torongo-frame{display:block;width:100%;height:clamp(520px,78vh,850px);border:1px solid #5ce9d5;border-radius:12px;background:#fff}
+.sg-torongo-note{margin:9px 2px 0}
+@media(max-width:520px){.sg-torongo-shell{padding:9px}.sg-torongo-frame{height:75vh;min-height:480px}}
+</style>
 <style id="sg-public-tv-player-style">
 .sg-public-howto{display:grid;gap:5px;margin:12px 0;padding:13px 15px;border-radius:14px;background:#0b3545;border:1px solid #2bcbb0;color:#eafffb;font-size:13px}
 .sg-public-howto b{font-size:15px;color:#73ffe1;margin-bottom:3px}
