@@ -22,51 +22,36 @@
   </div>
   <div id="sgPublicPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgPublicTab" hidden>
   <button type="button" class="sg-tv-back" id="sgTvBackPublic">← TV মেনুতে ফিরে যান</button>
-  <div class="sg-public-tv-intro"><strong>🌐 SMART GEAR PUBLIC TV</strong><span>পাবলিক ওয়েবসাইটে প্রকাশিত চ্যানেল ও অফিসিয়াল লাইভ প্লেয়ার</span></div>
-  <div class="sg-tv-player-wrap">
-    <div class="sg-tv-player-head"><span class="sg-live-dot"></span><strong id="sgTvNow">BTV — বাংলাদেশ টেলিভিশন</strong><a id="sgTvOpen" href="https://www.btvlive.gov.bd/channel/BTV" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খুলুন ↗</a></div>
-    <iframe id="sgTvFrame" src="https://www.btvlive.gov.bd/channel/BTV" title="SMART GEAR LIVE TV Player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <p class="sg-tv-hint">চ্যানেলের অফিসিয়াল প্লেয়ার এখানে দেখানোর চেষ্টা করা হচ্ছে। কোনো চ্যানেল এমবেড অনুমতি না দিলে “নতুন ট্যাবে খুলুন” চাপুন।</p>
+  <div class="sg-public-tv-intro"><strong>🌐 SMART GEAR PUBLIC TV</strong><span>ফ্রি পাবলিক স্ট্রিম · মোবাইল ডাটা ও যেকোনো Wi-Fi দিয়ে দেখুন</span></div>
+  <div class="sg-public-howto"><b>▶️ দেখার সহজ নিয়ম</b><span>১) নিচের তালিকা থেকে চ্যানেল চাপুন</span><span>২) প্লেয়ারে Play চাপুন</span><span>৩) ফুলস্ক্রিন করতে ভিডিওর Fullscreen আইকন চাপুন</span></div>
+  <div class="sg-public-player">
+    <div class="sg-public-player-head"><span class="sg-live-dot"></span><strong id="sgPublicNow">চ্যানেল নির্বাচন করুন</strong><a id="sgPublicOpen" href="https://iptv-org.github.io/iptv/countries/bd.m3u" target="_blank" rel="noopener noreferrer">স্ট্রিম লিংক ↗</a></div>
+    <video id="sgPublicVideo" controls playsinline preload="none" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Crect width='1280' height='720' fill='%23031322'/%3E%3Ctext x='50%25' y='48%25' fill='%2355ffe0' font-size='64' text-anchor='middle' font-family='Arial'%3ESMART GEAR%3C/text%3E%3Ctext x='50%25' y='60%25' fill='white' font-size='34' text-anchor='middle' font-family='Arial'%3EPUBLIC TV%3C/text%3E%3C/svg%3E"></video>
+    <p id="sgPublicStatus" role="status">একটি চ্যানেল বেছে নিন। প্রথমবার চালু হতে কয়েক সেকেন্ড লাগতে পারে।</p>
   </div>
-
-  <h3 class="sg-tv-category">🏆 SPORTS Channels</h3>
-  <div class="sg-tv-channel-grid" aria-label="টিভি চ্যানেল নির্বাচন">
-    <button class="sg-tv-channel" type="button" data-name="T Sports — অফিসিয়াল লাইভ স্পোর্টস" data-url="https://www.tsports.com/">🏏 <span>T Sports</span></button>
-    <button class="sg-tv-channel" type="button" data-name="PTV Sports — অফিসিয়াল চ্যানেল" data-url="https://sports.ptv.com.pk/ptvsportslive">🏆 <span>PTV Sports</span></button>
-    <button class="sg-tv-channel active" type="button" data-name="BTV — বাংলাদেশ টেলিভিশন" data-url="https://www.btvlive.gov.bd/channel/BTV">🇧🇩 <span>BTV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="BTV News" data-url="https://www.btvlive.gov.bd/channel/BTV-News">📰 <span>BTV News</span></button>
-    <button class="sg-tv-channel" type="button" data-name="BTV চট্টগ্রাম" data-url="https://www.btvlive.gov.bd/channel/BTV-Chattogram">🌊 <span>BTV Chattogram</span></button>
-    <button class="sg-tv-channel" type="button" data-name="সংসদ টেলিভিশন" data-url="https://www.btvlive.gov.bd/channel/Sangsad-Television">🏛️ <span>সংসদ TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="RTV" data-url="https://www.rtvbd.tv/live.php">📡 <span>RTV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Deepto TV" data-url="https://www.deeptoplay.com/live-tvs/deepto-tv-live">📺 <span>Deepto TV</span></button>
+  <div class="sg-public-tools"><input id="sgPublicSearch" type="search" placeholder="🔎 চ্যানেলের নাম লিখে খুঁজুন..." aria-label="চ্যানেল খুঁজুন"><select id="sgPublicFilter" aria-label="ক্যাটাগরি"><option value="all">সব চ্যানেল</option><option value="news">সংবাদ</option><option value="entertainment">বিনোদন</option><option value="sports">খেলাধুলা</option><option value="music">গান</option><option value="other">অন্যান্য</option></select></div>
+  <div class="sg-public-channel-grid" id="sgPublicChannels">
+    <button type="button" class="sg-public-channel" data-name="Ananda TV" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8">📺 <span>Ananda TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="ATN Bangla" data-group="entertainment" data-url="https://tvsen5.aynaott.com/atnbangla/index.m3u8">📺 <span>ATN Bangla</span></button>
+    <button type="button" class="sg-public-channel" data-name="Bangla Vision" data-group="entertainment" data-url="https://tvsen5.aynaott.com/banglavision/index.m3u8">📺 <span>Bangla Vision</span></button>
+    <button type="button" class="sg-public-channel" data-name="Boishakhi TV" data-group="entertainment" data-url="https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8">🌸 <span>Boishakhi TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Channel S Bangladesh" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/channels.stream/live-orgin/channels.stream/playlist.m3u8">🎭 <span>Channel S</span></button>
+    <button type="button" class="sg-public-channel" data-name="Ekhon TV" data-group="news" data-url="https://tplay.live/out/bangladesh/ekhontv.index.m3u8">📰 <span>Ekhon TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Ekushey TV" data-group="news" data-url="https://ekusheyserver.com/etvlivesn.m3u8">📰 <span>Ekushey TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Green TV" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/greentv.stream/live-orgin/greentv.stream/playlist.m3u8">📺 <span>Green TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Maasranga TV" data-group="entertainment" data-url="https://tvsen5.aynaott.com/maasrangatv/index.m3u8">🦜 <span>Maasranga TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="My TV Bangladesh" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8">📺 <span>My TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="NAN TV" data-group="news" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/nantv.stream/live-orgin/nantv.stream/playlist.m3u8">📰 <span>NAN TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Nexus TV" data-group="entertainment" data-url="https://tvsen6.aynaott.com/Epm7WrFa/index.m3u8">📺 <span>Nexus TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="NTV Bangladesh" data-group="entertainment" data-url="https://tvsen5.aynaott.com/xV4jEKf3D9zc/index.m3u8">📺 <span>NTV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Rajdhani TV" data-group="entertainment" data-url="https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8">📺 <span>Rajdhani TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="RTV Bangladesh" data-group="entertainment" data-url="https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8">📺 <span>RTV</span></button>
+    <button type="button" class="sg-public-channel" data-name="T Sports" data-group="sports" data-url="https://tvsen5.aynaott.com/TnMn5kZz8aLm/index.m3u8">🏏 <span>T Sports</span></button>
+    <button type="button" class="sg-public-channel" data-name="ATN Music" data-group="music" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/atnmusic.stream/playlist.m3u8">🎵 <span>ATN Music</span></button>
+    <button type="button" class="sg-public-channel" data-name="Madani Channel Bangla" data-group="other" data-url="https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8">📡 <span>Madani Channel</span></button>
+    <button type="button" class="sg-public-channel" data-name="Vokta TV" data-group="other" data-url="https://vokta.raytahost.com/live/voktatv/index.m3u8">📺 <span>Vokta TV</span></button>
   </div>
-
-  <h3 class="sg-tv-category">🏟️ SPORTS & LIVE STREAMING</h3>
-  <div class="sg-tv-channel-grid" aria-label="লাইভ স্পোর্টস ও স্ট্রিমিং">
-    <button class="sg-tv-channel" type="button" data-name="Toffee — অফিসিয়াল লাইভ প্ল্যাটফর্ম" data-url="https://toffeelive.com/">🍿 <span>Toffee Live</span></button>
-  </div>
-  <h3 class="sg-tv-category">📰 NEWS Channels</h3>
-  <div class="sg-tv-channel-grid" aria-label="সংবাদ চ্যানেল">
-    <button class="sg-tv-channel" type="button" data-name="Somoy TV — অফিসিয়াল ওয়েবসাইট" data-url="https://www.somoynews.tv/"><span>📰</span><span>Somoy TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Jamuna TV — অফিসিয়াল ওয়েবসাইট" data-url="https://www.jamuna.tv/"><span>📡</span><span>Jamuna TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Independent TV — অফিসিয়াল ওয়েবসাইট" data-url="https://www.independent24.com/"><span>📺</span><span>Independent TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Channel 24 — অফিসিয়াল ওয়েবসাইট" data-url="https://www.channel24bd.tv/"><span>📰</span><span>Channel 24</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Ekattor TV — অফিসিয়াল ওয়েবসাইট" data-url="https://ekattor.tv/"><span>📡</span><span>Ekattor TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="DBC News — অফিসিয়াল লাইভ পেজ" data-url="https://dbcnews.tv/"><span>🗞️</span><span>DBC News</span></button>
-    <button class="sg-tv-channel" type="button" data-name="ATN News — অফিসিয়াল ওয়েবসাইট" data-url="https://www.atnnewstv.com/"><span>📰</span><span>ATN News</span></button>
-    <button class="sg-tv-channel" type="button" data-name="News24 — অফিসিয়াল ওয়েবসাইট" data-url="https://www.news24bd.tv/"><span>📺</span><span>News24</span></button>
-  </div>
-  <h3 class="sg-tv-category">🎬 Entertainment Channels</h3>
-  <div class="sg-tv-channel-grid" aria-label="বিনোদন চ্যানেল">
-    <button class="sg-tv-channel" type="button" data-name="ATN Bangla — অফিসিয়াল ওয়েবসাইট" data-url="https://www.atnbangla.tv/"><span>🎭</span><span>ATN Bangla</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Bangla Vision — অফিসিয়াল ওয়েবসাইট" data-url="https://www.bvnews24.com/"><span>📺</span><span>Bangla Vision</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Boishakhi TV — অফিসিয়াল ওয়েবসাইট" data-url="https://boishakhionline.com/"><span>🌸</span><span>Boishakhi TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="NTV — অফিসিয়াল ওয়েবসাইট" data-url="https://www.ntvbd.com/"><span>🎬</span><span>NTV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Maasranga TV — অফিসিয়াল ওয়েবসাইট" data-url="https://maasranga.tv/"><span>🦜</span><span>Maasranga TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="My TV — অফিসিয়াল ওয়েবসাইট" data-url="https://mytvbd.tv/"><span>📺</span><span>My TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="Nagorik TV — অফিসিয়াল ওয়েবসাইট" data-url="https://nagorik.com/"><span>🏙️</span><span>Nagorik TV</span></button>
-    <button class="sg-tv-channel" type="button" data-name="SA TV — অফিসিয়াল ওয়েবসাইট" data-url="https://www.satv.tv/"><span>📡</span><span>SA TV</span></button>
-  </div>
+  <p class="sg-public-disclaimer">এই প্লেয়ার তৃতীয় পক্ষের পাবলিক স্ট্রিম লিংক ব্যবহার করে; SMART GEAR ভিডিও হোস্ট করে না। স্ট্রিম বন্ধ, অঞ্চল-সীমাবদ্ধ বা এমবেডে বাধা থাকলে সেই চ্যানেল নাও চলতে পারে। কেবল বিনামূল্যে প্রকাশিত চ্যানেল ব্যবহার করুন। <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener noreferrer">স্ট্রিম তালিকার উৎস</a></p>
   </div>
 </section>
 <p><a class="btn" href="/">← SMART GEAR-এ ফিরে যান</a></p>
@@ -287,7 +272,33 @@ body.sg-live-tv-theme .sg-tv-channel.active{background:linear-gradient(120deg,#0
 @media(max-width:520px){.sg-tv-mode-switch{gap:8px}.sg-tv-mode-btn{min-height:68px;padding:9px 7px;font-size:13px;border-radius:13px}}
 </style>
 <script id="sg-tv-mode-switch">
-(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
+(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));}wifiTab.addEventListener('click',()=>{window.location.assign('http://172.19.17.28/');});publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
+</script>
+
+
+<style id="sg-public-tv-player-style">
+.sg-public-howto{display:grid;gap:5px;margin:12px 0;padding:13px 15px;border-radius:14px;background:#0b3545;border:1px solid #2bcbb0;color:#eafffb;font-size:13px}
+.sg-public-howto b{font-size:15px;color:#73ffe1;margin-bottom:3px}
+.sg-public-player{padding:12px;border-radius:18px;background:linear-gradient(145deg,#03101e,#092e40);border:1px solid #20cdb077;box-shadow:0 14px 32px #0005}
+.sg-public-player-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#fff;padding:4px 3px 12px}
+.sg-public-player-head strong{flex:1;font-size:15px}
+.sg-public-player-head a{color:#9ff5e2;font-size:12px;font-weight:800}
+#sgPublicVideo{display:block;width:100%;aspect-ratio:16/9;max-height:68vh;background:#000;border:1px solid #ffffff25;border-radius:12px}
+#sgPublicStatus{margin:9px 3px 1px;color:#c8e9e3;font-size:12px;line-height:1.5}
+.sg-public-tools{display:grid;grid-template-columns:1fr 180px;gap:9px;margin:15px 0 12px}
+.sg-public-tools input,.sg-public-tools select{width:100%;min-width:0;padding:12px;border-radius:12px;border:1px solid #2b8b81;background:#06263b;color:#fff;font:inherit}
+.sg-public-tools input::placeholder{color:#b5d8d2}
+.sg-public-channel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.sg-public-channel{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:55px;padding:11px;border:1px solid #2c7180;border-radius:13px;background:linear-gradient(145deg,#0c3046,#102c48);color:#eafffb;font-weight:850;cursor:pointer;text-align:left}
+.sg-public-channel:hover,.sg-public-channel.active{background:linear-gradient(120deg,#087f86,#087d69);border-color:#69ffe2;box-shadow:0 7px 18px #00101e55}
+.sg-public-channel[hidden]{display:none!important}
+.sg-public-disclaimer{margin:13px 2px 2px;color:#c8e9e3;font-size:11px;line-height:1.6}
+.sg-public-disclaimer a{color:#77f5de}
+@media(max-width:520px){.sg-public-tools{grid-template-columns:1fr}.sg-public-channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-public-channel{font-size:12px;min-height:53px;padding:9px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script id="sg-public-tv-player">
+(()=>{const video=document.getElementById('sgPublicVideo'),now=document.getElementById('sgPublicNow'),open=document.getElementById('sgPublicOpen'),status=document.getElementById('sgPublicStatus'),search=document.getElementById('sgPublicSearch'),filter=document.getElementById('sgPublicFilter'),cards=[...document.querySelectorAll('.sg-public-channel')];if(!video||!cards.length)return;let hls=null;function play(card){const url=card.dataset.url;cards.forEach(x=>x.classList.toggle('active',x===card));now.textContent=card.dataset.name;open.href=url;status.textContent='চ্যানেল লোড হচ্ছে…';if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().then(()=>status.textContent='চ্যানেল চলছে।').catch(()=>status.textContent='Play চাপুন। না চললে “স্ট্রিম লিংক” খুলে দেখুন।');}else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().then(()=>status.textContent='চ্যানেল চলছে।').catch(()=>status.textContent='Play চাপুন।'));hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)status.textContent='এই স্ট্রিমটি এখন চালানো যাচ্ছে না। অন্য চ্যানেল বেছে নিন অথবা “স্ট্রিম লিংক” খুলুন।';});}else{status.textContent='এই ব্রাউজারে HLS সমর্থন নেই। স্ট্রিম লিংক খুলে দেখুন।';}}cards.forEach(card=>card.addEventListener('click',()=>play(card)));function apply(){const q=(search.value||'').trim().toLowerCase(),g=filter.value;cards.forEach(card=>{const matchName=card.dataset.name.toLowerCase().includes(q),matchGroup=g==='all'||card.dataset.group===g;card.hidden=!(matchName&&matchGroup);});}search.addEventListener('input',apply);filter.addEventListener('change',apply);document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>{if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();});})();
 </script>
 
 </body></html>
