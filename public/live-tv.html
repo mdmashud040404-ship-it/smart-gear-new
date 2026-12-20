@@ -1,6 +1,24 @@
 <!doctype html>
 <html lang="bn">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087f70"><meta name="description" content="SMART GEAR — অফিসিয়াল লাইভ টিভি চ্যানেল"><title>SMART GEAR LIVE TV</title><link rel="stylesheet" href="style.css"><style>.live-tv-nav-link{display:inline-flex!important;align-items:center;gap:6px;padding:8px 15px!important;margin:3px;border-radius:999px;background:linear-gradient(120deg,#075985,#0e9f8a)!important;color:#fff!important;font-weight:900!important;box-shadow:0 4px 14px #087f7040}.live-tv-nav-link:hover{filter:brightness(1.12);transform:translateY(-1px)}</style></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087f70"><meta name="description" content="SMART GEAR — অফিসিয়াল লাইভ টিভি চ্যানেল"><title>SMART GEAR LIVE TV</title><link rel="stylesheet" href="style.css"><style>.live-tv-nav-link{display:inline-flex!important;align-items:center;gap:6px;padding:8px 15px!important;margin:3px;border-radius:999px;background:linear-gradient(120deg,#075985,#0e9f8a)!important;color:#fff!important;font-weight:900!important;box-shadow:0 4px 14px #087f7040}.live-tv-nav-link:hover{filter:brightness(1.12);transform:translateY(-1px)}</style><style id="sg-public-back-final-fix">
+/* Public TV: only a compact back icon at the bottom-right corner. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-tv-back#sgTvBackPublic{
+ position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;
+ left:auto!important;right:12px!important;transform:none!important;
+ display:grid!important;place-items:center!important;
+ width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;
+ max-width:38px!important;max-height:38px!important;box-sizing:border-box!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ border-radius:50%!important;font-size:0!important;line-height:0!important;
+ color:#fff!important;background:#073b50ee!important;border:1px solid #65e9db!important;
+ box-shadow:0 3px 12px #0009!important;z-index:2147483647!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-tv-back#sgTvBackPublic svg{
+ display:block!important;width:19px!important;height:19px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important
+}
+</style></head>
 <body class="sg-live-tv-theme">
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
 <nav aria-label="প্রধান মেনু"><a href="/">সব পণ্য</a><a href="/#categories">ক্যাটাগরি</a><a class="live-tv-nav-link" href="/live-tv.html" aria-current="page">📺 LIVE TV</a><a href="/orders.html">আমার অর্ডার</a><a href="/account.html">আমার অ্যাকাউন্ট</a></nav>
@@ -370,18 +388,3 @@ const note=document.createElement('p');note.className='sg-public-remote-note';no
 </script>
 
 </body></html>
-
-<style id="sg-public-back-icon-only-final">
-/* Back is a compact icon in one bottom corner; no full-width text button. */
-body.sg-torongo-fullscreen #sgTvBackPublic{
- position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;
- left:auto!important;right:12px!important;transform:none!important;
- display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
- min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;
- margin:0!important;padding:0!important;overflow:hidden!important;border-radius:50%!important;
- font-size:0!important;line-height:0!important;white-space:nowrap!important;
- background:#073b50ee!important;color:#fff!important;border:1px solid #65e9db!important;
- box-shadow:0 3px 12px #0009!important;z-index:2147483647!important
-}
-body.sg-torongo-fullscreen #sgTvBackPublic svg{display:block!important;width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-</style>
