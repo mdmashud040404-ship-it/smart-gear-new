@@ -58,20 +58,14 @@ small{color:#9dbfc5}
  connect.addEventListener('click',async()=>{
   session=input.value.trim();
   if(!valid(session)){status.textContent='সঠিক Pairing ID দিন।';return;}
-  connect.disabled=true;status.textContent='সংযোগ হচ্ছে…';
+  connect.disabled=true;status.textContent='রিমোট প্রস্তুত হচ্ছে…';
   try{
    await load();
    client=window.supabase.createClient(URL,KEY);
-   const {error}=await client.from('tv_remote_commands').insert({session_id:session,action:'play_pause'}).select('id').limit(1);
-   if(error)throw error;
-   // The initial test command is intentionally avoided as it would toggle playback.
-   // Remove the probe row by relying on an insert-only, no-select flow below.
-   status.textContent='TV সংযুক্ত হয়েছে। রিমোট ব্যবহার করতে পারেন।';
+   status.textContent='রিমোট প্রস্তুত। বাটন চাপলে TV-তে কমান্ড যাবে।';
    buttons.forEach(b=>b.disabled=false);
-  }catch(e){
-   status.textContent='সংযোগ ব্যর্থ: tv_remote_commands টেবিলের INSERT policy এবং Supabase URL/key পরীক্ষা করুন।';
-   console.error(e);
-  }finally{connect.disabled=false;}
+  }catch(e){status.textContent='সংযোগ ব্যর্থ: ইন্টারনেট সংযোগ পরীক্ষা করুন।';console.error(e);}
+  finally{connect.disabled=false;}
  });
  buttons.forEach(b=>b.addEventListener('click',async()=>{
   if(!client||!session)return;
