@@ -13,7 +13,7 @@
 <label for="method">পেমেন্ট মাধ্যম</label><select id="method" required><option value="bKash">bKash Personal</option><option value="Nagad">Nagad Personal</option><option value="Bank">Bank Transfer</option></select>
 <label for="amount">টাকার পরিমাণ (৳)</label><input id="amount" type="number" min="1" step="0.01" placeholder="যেমন 1500" required>
 <label for="sender">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="sender" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
-<label for="trx">Transaction ID (TrxID)</label><input id="trx" type="text" maxlength="40" placeholder="TrxID লিখুন">
+<label for="trx">Transaction ID (TrxID)</label><input id="trx" type="text" maxlength="40" placeholder="TrxID লিখুন" required autocomplete="off">
 <p class="pay-note">তথ্য জমা দিলে WhatsApp-এ পেমেন্টের তথ্য পাঠানোর বার্তা তৈরি হবে। টাকা পাওয়া ও TrxID যাচাই না হওয়া পর্যন্ত অর্ডার Paid হিসেবে গণ্য হবে না।</p>
 <button class="pay-submit" type="submit">WhatsApp-এ পেমেন্ট তথ্য পাঠান</button>
 </form></div></main>
