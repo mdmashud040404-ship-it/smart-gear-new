@@ -112,6 +112,43 @@ body.sg-live-tv-theme .sg-mode-arrow{
 }
 </style>
 
+<style id="sg-tv-fullscreen-finish">
+/* Make the backdrop visibly continuous behind the site header and navigation. */
+html,body.sg-live-tv-theme{width:100%;overflow-x:hidden}
+body.sg-live-tv-theme .top{
+ background:rgba(2,13,29,.78)!important;color:#f4ffff!important;
+ border-bottom:1px solid rgba(130,255,239,.16)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.22)!important;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+body.sg-live-tv-theme .top .brand,
+body.sg-live-tv-theme .top a:not(.brand){color:#eaffff!important}
+body.sg-live-tv-theme nav{
+ background:rgba(3,20,39,.72)!important;
+ border-top:1px solid rgba(130,255,239,.12)!important;
+ border-bottom:1px solid rgba(130,255,239,.14)!important;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+body.sg-live-tv-theme nav a{color:#d9f5f5!important}
+body.sg-live-tv-theme nav a:hover{color:#75fff0!important}
+body.sg-live-tv-theme main{
+ padding:0!important;margin:0!important;width:100%!important;max-width:none!important;
+ min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);
+}
+body.sg-live-tv-theme .live-tv-page{
+ display:block;width:100%!important;max-width:none!important;
+ min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);
+ margin:0!important;border-radius:0!important;
+}
+@media(max-width:640px){
+ body.sg-live-tv-theme .top{padding:10px 12px!important;gap:10px!important}
+ body.sg-live-tv-theme .top .brand{font-size:19px!important}
+ body.sg-live-tv-theme nav{gap:16px!important;padding:10px 14px!important}
+ body.sg-live-tv-theme main,body.sg-live-tv-theme .live-tv-page{
+  min-height:calc(100svh - 100px);
+ }
+}
+</style>
 </head>
 <body class="sg-live-tv-theme">
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
