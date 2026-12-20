@@ -965,3 +965,14 @@ body.sg-modal-open{overflow:hidden}
 .sg-qty-control strong{min-width:24px;text-align:center;font-size:17px;color:#123d36}
 .sg-product-order{width:100%}
 @media(max-width:420px){.sg-product-quantity{margin:12px 0 8px;padding:10px 12px}.sg-qty-control button{width:32px;height:32px}}
+
+/* SMART GEAR offer poster — bold, high-contrast promotional text */
+.sg-public-offer{width:100%;max-width:100%;padding:0 0 18px;border:1px solid #d5e9e3;border-radius:18px;overflow:hidden;background:linear-gradient(155deg,#ffffff 0%,#f0fbf7 100%);box-shadow:0 9px 24px rgba(5,75,65,.12)}
+.sg-public-offer img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#f4faf8}
+.sg-public-offer h3{margin:16px 16px 7px;color:#073b36;font-size:clamp(19px,3vw,27px);font-weight:1000;line-height:1.25;letter-spacing:.1px;text-wrap:balance;text-shadow:0 1px 0 #fff}
+.sg-public-offer p{margin:0 16px 12px;color:#244a45;font-size:clamp(14px,2vw,17px);font-weight:800;line-height:1.65;text-wrap:pretty}
+.sg-public-offer .sg-offer-countdown{margin:8px 16px 0;width:max-content;max-width:calc(100% - 32px);padding:9px 14px;border:1px solid #ffcf66;border-radius:12px;background:linear-gradient(135deg,#fff3c8,#ffe19a);color:#713b00;font-size:14px;font-weight:1000;letter-spacing:.2px;box-shadow:0 3px 0 #e9c36f}
+#offers .section-heading h2{font-weight:1000;color:#073b36;text-shadow:0 2px 0 #d8f3e9}
+#offers .section-kicker,#offers .heading-note{font-weight:900}
+@media(max-width:600px){.sg-public-offer{border-radius:14px;padding-bottom:14px}.sg-public-offer h3{margin:12px 12px 6px;font-size:20px}.sg-public-offer p{margin:0 12px 10px;font-size:14px}.sg-public-offer .sg-offer-countdown{margin:7px 12px 0;max-width:calc(100% - 24px);font-size:13px}}
+
