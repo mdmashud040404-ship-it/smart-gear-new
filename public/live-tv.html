@@ -8,8 +8,8 @@
 <section class="live-tv-section live-tv-page">
   <div class="section-heading"><div><span class="section-kicker">SMART GEAR ENTERTAINMENT</span><h2>📺 SMART GEAR LIVE TV</h2></div><span class="heading-note">পছন্দের টিভি বেছে দেখুন</span></div>
   <div class="sg-tv-mode-switch" role="tablist" aria-label="টিভি নির্বাচন">
-    <button type="button" class="sg-tv-mode-btn active" id="sgWifiTab" role="tab" aria-selected="true" aria-controls="sgWifiPanel">📶 SMART GEAR WIFI TV</button>
-    <button type="button" class="sg-tv-mode-btn" id="sgPublicTab" role="tab" aria-selected="false" aria-controls="sgPublicPanel">🌐 SMART GEAR PUBLIC TV</button>
+    <button type="button" class="sg-tv-mode-btn active sg-mode-wifi" id="sgWifiTab" role="tab" aria-selected="true" aria-controls="sgWifiPanel"><span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="26" rx="4"/><path d="M17 42h14M24 36v6M14 19c5-5 15-5 20 0M18 23c3-3 9-3 12 0M22 27c1-1 3-1 4 0"/><circle cx="24" cy="30" r="1.5"/></svg></span><span class="sg-mode-copy"><strong>SMART GEAR WIFI TV</strong><small>নিজস্ব Wi-Fi নেটওয়ার্ক</small></span><span class="sg-mode-arrow">↗</span></button>
+    <button type="button" class="sg-tv-mode-btn sg-mode-public" id="sgPublicTab" role="tab" aria-selected="false" aria-controls="sgPublicPanel"><span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 9 12 9 18s-3 12-9 18M24 6c-6 6-9 12-9 18s3 12 9 18M10 14h28M10 34h28"/></svg></span><span class="sg-mode-copy"><strong>SMART GEAR PUBLIC TV</strong><small>ফ্রি পাবলিক লাইভ চ্যানেল</small></span><span class="sg-mode-arrow">↗</span></button>
   </div>
   <div id="sgWifiPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgWifiTab" hidden>
   <button type="button" class="sg-tv-back" id="sgTvBackWifi">← TV মেনুতে ফিরে যান</button>
@@ -331,5 +331,54 @@ body.sg-live-tv-theme .sg-tv-channel.active{background:linear-gradient(120deg,#0
 <script id="sg-public-tv-player">
 (()=>{const video=document.getElementById('sgPublicVideo'),now=document.getElementById('sgPublicNow'),open=document.getElementById('sgPublicOpen'),status=document.getElementById('sgPublicStatus'),search=document.getElementById('sgPublicSearch'),filter=document.getElementById('sgPublicFilter'),cards=[...document.querySelectorAll('.sg-public-channel')];if(!video||!cards.length)return;let hls=null;function play(card){const url=card.dataset.url;cards.forEach(x=>x.classList.toggle('active',x===card));now.textContent=card.dataset.name;open.href=url;status.textContent='চ্যানেল লোড হচ্ছে…';if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();if(!/\.(m3u8|m3u)(\?|$)/i.test(url)){window.open(url,'_blank','noopener,noreferrer');status.textContent='সম্প্রচারকের অফিসিয়াল পেজ নতুন ট্যাবে খোলা হয়েছে।';return;}if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().then(()=>status.textContent='চ্যানেল চলছে।').catch(()=>status.textContent='Play চাপুন। না চললে “স্ট্রিম লিংক” খুলে দেখুন।');}else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().then(()=>status.textContent='চ্যানেল চলছে।').catch(()=>status.textContent='Play চাপুন।'));hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)status.textContent='এই স্ট্রিমটি এখন চালানো যাচ্ছে না। অন্য চ্যানেল বেছে নিন অথবা “স্ট্রিম লিংক” খুলুন।';});}else{status.textContent='এই ব্রাউজারে HLS সমর্থন নেই। স্ট্রিম লিংক খুলে দেখুন।';}}cards.forEach(card=>card.addEventListener('click',()=>play(card)));function apply(){const q=(search.value||'').trim().toLowerCase(),g=filter.value;cards.forEach(card=>{const matchName=card.dataset.name.toLowerCase().includes(q),matchGroup=g==='all'||card.dataset.group===g;card.hidden=!(matchName&&matchGroup);});}search.addEventListener('input',apply);filter.addEventListener('change',apply);document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>{if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();});})();
 </script>
+
+
+<style id="sg-live-tv-brand-refresh">
+/* Match the SMART GEAR storefront: clean mint background, teal branding and raised cards */
+body.sg-live-tv-theme{
+ background:radial-gradient(ellipse at 12% 0%,#e3f7f1 0,transparent 34%),radial-gradient(ellipse at 92% 12%,#eaf1ff 0,transparent 30%),#f4f7fb!important;
+ background-attachment:fixed!important;
+}
+.sg-live-tv-theme .top{background:rgba(255,255,255,.9)!important;border-bottom:1px solid #dcebe7!important;box-shadow:0 3px 18px #14243a0d!important}
+.sg-live-tv-theme nav{background:rgba(255,255,255,.86)!important;border-bottom:1px solid #e5eee9!important;box-shadow:0 5px 18px #14243a0a!important}
+.sg-live-tv-theme .live-tv-page{background:linear-gradient(145deg,#fff 0%,#f3fbf8 58%,#f5f8ff 100%)!important;border:1px solid #d9ebe7!important;box-shadow:0 18px 45px #0c665214!important;color:#172033!important}
+.sg-tv-mode-switch{gap:16px!important;margin:22px 0 24px!important}
+.sg-tv-mode-btn{
+ position:relative;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;
+ min-height:112px!important;padding:17px 19px!important;text-align:left!important;
+ border:1px solid #d4ebe3!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#ffffff,#edf8f4)!important;color:#075f55!important;
+ box-shadow:0 5px 0 #c9e2d9,0 12px 26px #087f7012!important;
+ transition:transform .22s,box-shadow .22s,border-color .22s!important;
+}
+.sg-tv-mode-btn:hover{transform:translateY(-4px)!important;border-color:#8ed8c5!important;box-shadow:0 7px 0 #c9e2d9,0 18px 30px #087f7020!important;background:linear-gradient(145deg,#fff,#e3f6ef)!important}
+.sg-tv-mode-btn.active{border-color:#0b9b83!important;background:linear-gradient(125deg,#e7fbf4,#d8f3ec)!important;color:#075f55!important;box-shadow:0 5px 0 #a9d9ca,0 0 0 2px #12a58d22,0 14px 28px #087f7020!important}
+.sg-mode-icon{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#18aa91,#087f70);box-shadow:inset 0 1px 2px #ffffff80,0 7px 15px #087f7040;transform:translateZ(0)}
+.sg-mode-public .sg-mode-icon{background:linear-gradient(145deg,#268fc5,#075d83);box-shadow:inset 0 1px 2px #ffffff80,0 7px 15px #075d8340}
+.sg-mode-icon svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.sg-mode-copy{display:grid;gap:5px;min-width:0;flex:1}
+.sg-mode-copy strong{font-size:clamp(14px,2vw,18px);font-weight:950;letter-spacing:.2px;line-height:1.25}
+.sg-mode-copy small{font-size:12px;font-weight:650;color:#687386}
+.sg-mode-arrow{font-size:23px;color:#0b927b;font-weight:900}
+.sg-mode-public .sg-mode-arrow{color:#167da7}
+.sg-public-tv-intro{background:linear-gradient(120deg,#075c59,#0c927c 60%,#24b99a)!important;border:1px solid #b5e7d8!important;box-shadow:0 10px 24px #075d501a}
+.sg-public-howto{background:linear-gradient(145deg,#f1faf7,#e6f5f0)!important;border:1px solid #d4ebe3!important;color:#172b3a!important}
+.sg-public-howto b{color:#087f70!important}
+.sg-public-player{background:linear-gradient(145deg,#052f3b,#075d59 70%,#0c927c)!important;border:1px solid #8bd8c7!important}
+.sg-public-channel{background:linear-gradient(145deg,#fff,#edf8f4)!important;color:#075f55!important;border:1px solid #d4ebe3!important;box-shadow:0 3px 0 #d9eae3,0 5px 12px #087f7010!important}
+.sg-public-channel:hover,.sg-public-channel.active{background:linear-gradient(120deg,#087f70,#19a98e)!important;color:#fff!important;border-color:#83e5d0!important}
+.sg-public-tools input,.sg-public-tools select{background:#fff!important;color:#172033!important;border:1px solid #d4e6df!important}
+.sg-public-tools input::placeholder{color:#87938f!important}
+.sg-public-disclaimer,#sgPublicStatus{color:#687386!important}
+.sg-public-disclaimer a{color:#087f70!important}
+.sg-tv-back{background:linear-gradient(120deg,#087f70,#19a98e)!important;box-shadow:0 5px 12px #087f7025}
+@media(max-width:520px){
+ .sg-tv-mode-switch{grid-template-columns:1fr!important;gap:11px!important}
+ .sg-tv-mode-btn{min-height:88px!important;padding:13px 14px!important;border-radius:16px!important}
+ .sg-mode-icon{width:54px;height:54px;flex-basis:54px;border-radius:15px}
+ .sg-mode-icon svg{width:31px;height:31px}
+}
+@media(prefers-reduced-motion:reduce){.sg-tv-mode-btn{transition:none!important}}
+</style>
 
 </body></html>
