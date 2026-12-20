@@ -41,7 +41,8 @@ begin
       payment_submitted_at = now()
   where id = p_order_id
     and customer_id = auth.uid()
-    and payment_method in ('bkash_manual','nagad_manual','bank_manual')
+    and payment_method = case p_method when 'bKash' then 'bkash_manual' when 'Nagad' then 'nagad_manual' when 'Bank' then 'bank_manual' end
+    and round(total::numeric,2) = round(p_amount,2)
     and status <> 'cancelled';
 
   if not found then
