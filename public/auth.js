@@ -58,6 +58,6 @@ document.getElementById('forgot').onclick=async()=>{
   if(!client){show('Supabase সেটআপ পাওয়া যায়নি।');return}
   const email=document.getElementById('email').value.trim();
   if(!email){show('আগে ইমেইল ঘরে অ্যাকাউন্টের ইমেইল লেখো।');return}
-  try{const r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/update-password.html'});show(r.error?'রিকভারি ইমেইল পাঠানো যায়নি: '+r.error.message:'পাসওয়ার্ড পরিবর্তনের লিংক পাঠানো হয়েছে।')}
+  try{const r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/update-password.html'});if(r.error){const detail=String(r.error.message||'').toLowerCase();show(detail.includes('rate limit')||detail.includes('email rate')?'Supabase ইমেইল পাঠানোর সীমা শেষ হয়েছে। কিছুক্ষণ অপেক্ষা করুন; বারবার চেষ্টা করবেন না। স্থায়ী সমাধানের জন্য Supabase Auth-এ নিজের SMTP ইমেইল সার্ভার সেটআপ প্রয়োজন।':'রিকভারি ইমেইল পাঠানো যায়নি: '+r.error.message)}else show('পাসওয়ার্ড পরিবর্তনের লিংক পাঠানো হয়েছে। Inbox ও Spam ফোল্ডার দেখুন।')}
   catch(e){show('রিকভারি ইমেইল পাঠাতে সমস্যা হয়েছে।')}
 };
