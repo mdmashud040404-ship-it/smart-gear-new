@@ -328,5 +328,24 @@ body.sg-torongo-fullscreen #sgTorongoFrame{display:block!important;position:abso
 body.sg-torongo-fullscreen #sgTvBackPublic{position:fixed!important;top:8px!important;left:8px!important;z-index:2147483647!important;margin:0!important;padding:6px 10px!important;font-size:12px!important;opacity:.9!important;background:#073b50e8!important;color:#fff!important;border:1px solid #65e9db!important;border-radius:999px!important}
 </style>
 
-</body></html>
 
+<style id="sg-public-back-button-bottom">
+/* Keep the Public TV back control at the bottom of the screen. */
+body.sg-torongo-fullscreen #sgTvBackPublic{
+  position:fixed!important;
+  top:auto!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  z-index:2147483647!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:42px!important;
+  padding:9px 16px!important;
+  opacity:.96!important;
+}
+</style>
+
+</body></html>
