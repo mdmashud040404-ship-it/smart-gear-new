@@ -16,8 +16,10 @@ async function loadProductCoupons(){
  const box=document.getElementById('sgProductCouponList');if(!box)return;
  box.innerHTML='<p class="sg-coupon-loading">কুপন ও ভাউচার খোঁজা হচ্ছে...</p>';
  if(!db){box.innerHTML='<p class="sg-coupon-empty">এখন কুপন দেখানো যাচ্ছে না। পরে আবার চেষ্টা করুন।</p>';return}
- const {data,error}=await db.from('coupons').select('id,code,discount_type,discount_value,min_order,usage_limit,used_count,expires_at,is_active,promo_kind,delivery_discount_type,delivery_discount_value').eq('is_active',true).order('created_at',{ascending:false}).limit(30);
- if(error){console.warn('Public coupon list:',error.message);box.innerHTML='<p class="sg-coupon-empty">কুপন তালিকা লোড হয়নি।</p>';return}
+ let {data,error}=await db.from('coupons').select('id,code,discount_type,discount_value,min_order,usage_limit,used_count,expires_at,is_active,promo_kind,delivery_discount_type,delivery_discount_value').eq('is_active',true).order('created_at',{ascending:false}).limit(30);
+ // নতুন promo_kind/delivery কলাম না থাকলেও পুরোনো কুপন যেন দেখা যায়
+ if(error){console.warn('Coupon extended query failed; retrying basic fields:',error.message);const fallback=await db.from('coupons').select('id,code,discount_type,discount_value,min_order,usage_limit,used_count,expires_at,is_active').eq('is_active',true).order('created_at',{ascending:false}).limit(30);data=fallback.data;error=fallback.error;}
+ if(error){console.warn('Public coupon list:',error.message);box.innerHTML='<p class="sg-coupon-empty">কুপন লোড হয়নি: '+esc(error.message)+'</p>';return}
  const now=Date.now(),rows=(data||[]).filter(c=>(!c.expires_at||new Date(c.expires_at).getTime()>now)&&(!c.usage_limit||Number(c.used_count||0)<Number(c.usage_limit)));
  if(!rows.length){box.innerHTML='<p class="sg-coupon-empty">এই মুহূর্তে কোনো চালু কুপন বা ভাউচার নেই।</p>';return}
  box.innerHTML=rows.map(c=>{
