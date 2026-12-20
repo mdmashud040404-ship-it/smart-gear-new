@@ -1,0 +1,21 @@
+name: Deploy SMART GEAR to Vercel
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deployment
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "::error::Add the VERCEL_DEPLOY_HOOK secret in GitHub repository settings."
+            exit 1
+          fi
+          curl --fail --show-error --silent --request POST "$VERCEL_DEPLOY_HOOK"
+          echo "Vercel deployment trigger accepted."
