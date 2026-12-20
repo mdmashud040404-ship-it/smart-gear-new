@@ -160,7 +160,7 @@
 @media(max-width:520px){.sg-tv-mode-switch{gap:8px}.sg-tv-mode-btn{min-height:68px;padding:9px 7px;font-size:13px;border-radius:13px}}
 </style>
 <script id="sg-tv-mode-switch">
-(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
+(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';document.body.classList.toggle('sg-torongo-fullscreen',which==='public');wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
 </script>
 
 
@@ -249,6 +249,33 @@ html body.sg-live-tv-theme footer{background:#050d20!important;color:#d8f8f4!imp
 @keyframes sgTvTitlePulse{from{filter:drop-shadow(0 0 3px #13d8c4)}to{filter:drop-shadow(0 0 13px #4e91ff)}}
 @media(max-width:520px){html body.sg-live-tv-theme .sg-tv-mode-switch{grid-template-columns:1fr!important;gap:12px!important}html body.sg-live-tv-theme .sg-tv-mode-btn{min-height:94px!important;padding:13px!important}html body.sg-live-tv-theme .sg-mode-icon{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}html body.sg-live-tv-theme .sg-mode-icon svg{width:35px!important;height:35px!important}}
 @media(prefers-reduced-motion:reduce){html body.sg-live-tv-theme .section-heading h2{animation:none!important}}
+
+/* PUBLIC TV: TorongoPlus uses the full available screen */
+html body.sg-live-tv-theme.sg-torongo-fullscreen{overflow:hidden!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-shell{
+ position:fixed!important;inset:0!important;z-index:9998!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;background:#000!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-frame{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-height:100vh!important;border:0!important;border-radius:0!important;background:#000!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-head{
+ position:absolute!important;z-index:2!important;top:10px!important;right:10px!important;
+ margin:0!important;padding:8px 10px!important;border-radius:12px!important;
+ background:#061b2ddd!important;backdrop-filter:blur(8px)!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-head small,
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-note{display:none!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-tv-back#sgTvBackPublic{
+ position:fixed!important;z-index:10000!important;top:10px!important;left:10px!important;
+ margin:0!important;background:#073b50ee!important;border:1px solid #65e9db!important;
+ box-shadow:0 4px 18px #0008!important
+}
+
 </style>
 
 </body></html>
