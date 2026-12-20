@@ -388,11 +388,39 @@ const note=document.createElement('p');note.className='sg-public-remote-note';no
 </script>
 
 
-<style id="sg-public-back-bottom-left-final">
-/* Keep SMART GEAR return control at the extreme bottom-left. */
+<style id="sg-public-controls-final">
+/* SMART GEAR back icon: fixed at bottom-left, above the embedded TV. */
 html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
- position:fixed!important;top:auto!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;left:10px!important;transform:none!important;
- margin:0!important;z-index:2147483647!important;
+ position:fixed!important;top:auto!important;right:auto!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;left:10px!important;
+ transform:none!important;display:grid!important;place-items:center!important;
+ width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;
+ max-width:38px!important;max-height:38px!important;box-sizing:border-box!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ border-radius:50%!important;font-size:0!important;line-height:0!important;
+ color:#fff!important;background:#073b50ee!important;border:1px solid #65e9db!important;
+ box-shadow:0 3px 12px #0009!important;z-index:2147483647!important
 }
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{
+ display:block!important;width:19px!important;height:19px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important
+}
+/* Compact five-key remote for SMART GEAR's own HLS/video player. */
+html body.sg-live-tv-theme .sg-public-remote{
+ display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;
+ align-items:center!important;gap:4px!important;width:max-content!important;
+ max-width:100%!important;margin:7px auto 2px!important;padding:5px!important;
+ border:1px solid #36cfc0!important;border-radius:11px!important;
+ background:#061b2ddd!important;box-shadow:0 4px 12px #0005!important
+}
+html body.sg-live-tv-theme .sg-public-remote button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:34px!important;min-height:30px!important;padding:4px 6px!important;
+ border:1px solid #55dcca!important;border-radius:7px!important;
+ background:#10445a!important;color:#fff!important;font-size:10px!important;
+ font-weight:800!important;white-space:nowrap!important
+}
+html body.sg-live-tv-theme .sg-public-remote-note{display:none!important}
 </style>
 </body></html>
