@@ -315,6 +315,48 @@ html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen button.sg-tv-back#sgT
 }
 </style>
 
+ 
+<style id="sg-wifi-speed-indicator-final">
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel #sgTvBackWifi{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:12px!important;right:auto!important;
+ z-index:2147483647!important;display:grid!important;place-items:center!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;padding:0!important;margin:0!important;
+ border:1px solid #7df9e8!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#0b5261,#07182c)!important;color:#eaffff!important;
+ box-shadow:0 5px 18px #000b,0 0 14px #00e6c966!important;
+ font-size:0!important;line-height:0!important;transform:none!important;
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel #sgTvBackWifi:before{content:none!important;display:none!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel #sgTvBackWifi svg{
+ display:block!important;width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;
+ stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:68px!important;right:auto!important;
+ z-index:2147483647!important;display:flex!important;align-items:center!important;gap:9px!important;
+ min-height:46px!important;max-width:calc(100vw - 84px)!important;box-sizing:border-box!important;
+ padding:6px 13px!important;border:1px solid rgba(105,255,224,.72)!important;border-radius:14px!important;
+ color:#eaffff!important;background:rgba(3,23,39,.91)!important;
+ box-shadow:0 5px 18px #0009,0 0 13px #00dfc833!important;
+ -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+ font-family:Arial,sans-serif!important;pointer-events:none!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-icon{
+ display:grid!important;place-items:center!important;width:28px!important;height:28px!important;flex:0 0 28px!important;
+ border-radius:9px!important;background:#087f70!important;color:#fff!important;font-size:17px!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-copy{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator strong{font-size:11px!important;line-height:1.2!important;color:#8fffe9!important;white-space:nowrap!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{font-size:10px!important;line-height:1.2!important;color:#e8faff!important;white-space:nowrap!important}
+@media(max-width:380px){
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator{left:64px!important;padding:5px 8px!important;gap:6px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-icon{width:24px!important;height:24px!important;flex-basis:24px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator strong{font-size:10px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{font-size:9px!important}
+}
+</style>
+
 </head>
 <body class="sg-live-tv-theme sg-wifi-tv-fullscreen">
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
@@ -327,7 +369,11 @@ html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen button.sg-tv-back#sgT
     <button type="button" class="sg-tv-mode-btn sg-mode-public" id="sgPublicTab" role="tab" aria-selected="false" aria-controls="sgPublicPanel"><span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 9 12 9 18s-3 12-9 18M24 6c-6 6-9 12-9 18s3 12 9 18M10 14h28M10 34h28"/></svg></span><span class="sg-mode-copy"><strong>SMART GEAR PUBLIC TV</strong><small>ফ্রি পাবলিক লাইভ চ্যানেল</small></span><span class="sg-mode-arrow">↗</span></button>
   </div>
   <div id="sgWifiPanel" class="sg-tv-mode-panel sg-wifi-fullscreen" role="tabpanel" aria-labelledby="sgWifiTab">
-  <button type="button" class="sg-tv-back" id="sgTvBackWifi" aria-label="Back">BACK</button>
+  <button type="button" class="sg-tv-back" id="sgTvBackWifi" aria-label="Back" title="Back to SMART GEAR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button>
+  <div id="sgWifiSpeedIndicator" class="sg-wifi-speed-indicator" role="status" aria-live="polite" title="Browser network estimate">
+    <span class="sg-wifi-speed-icon" aria-hidden="true">◉</span>
+    <span class="sg-wifi-speed-copy"><strong id="sgWifiSpeedLabel">নেটওয়ার্ক দেখা হচ্ছে</strong><small id="sgWifiSpeedValue">স্পিড তথ্য লোড হচ্ছে</small></span>
+  </div>
   <div class="sg-public-tv-intro"><strong>📶 SMART GEAR WIFI TV · IP TV</strong><span>আপনার WiFi নেটওয়ার্কের IP TV চ্যানেল</span></div>
   <section class="sg-local-tv-card" aria-label="SMART GEAR channel list">
     <div class="sg-local-tv-head"><span class="sg-local-tv-icon">📺</span><div><strong>SMART GEAR LIVE TV CHANNEL LIST</strong><small>নির্দিষ্ট Wi-Fi নেটওয়ার্কে সংযুক্ত থাকলে চ্যানেল তালিকা দেখুন</small></div><a href="http://172.19.17.28/" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খুলুন ↗</a></div>
@@ -758,5 +804,34 @@ apply();new MutationObserver(apply).observe(document.body,{attributes:true,attri
 })();
 </script>
 
+
+
+<script id="sg-wifi-speed-indicator-script">
+(()=> {
+ const label=document.getElementById('sgWifiSpeedLabel');
+ const value=document.getElementById('sgWifiSpeedValue');
+ const icon=document.querySelector('#sgWifiSpeedIndicator .sg-wifi-speed-icon');
+ if(!label||!value)return;
+ const update=()=>{
+  const online=navigator.onLine!==false;
+  const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(!online){label.textContent='ইন্টারনেট সংযোগ নেই';value.textContent='Offline';if(icon)icon.textContent='×';return;}
+  if(icon)icon.textContent='◉';
+  const type=conn&&conn.type?String(conn.type).toLowerCase():'';
+  const effective=conn&&conn.effectiveType?String(conn.effectiveType).toUpperCase():'';
+  const down=conn&&Number.isFinite(Number(conn.downlink))?Number(conn.downlink):null;
+  let network='ইন্টারনেট সংযুক্ত';
+  if(type==='wifi')network='WiFi Connected';
+  else if(type==='cellular')network='Mobile Data';
+  else if(effective)network=effective+' Network';
+  label.textContent=network;
+  value.textContent=down!==null?'আনুমানিক Download: '+down.toFixed(1)+' Mbps':'ব্রাউজারে স্পিড তথ্য পাওয়া যাচ্ছে না';
+ };
+ update();
+ window.addEventListener('online',update);
+ window.addEventListener('offline',update);
+ if(navigator.connection&&navigator.connection.addEventListener)navigator.connection.addEventListener('change',update);
+})();
+</script>
 
 </body></html>
