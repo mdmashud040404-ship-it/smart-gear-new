@@ -8,10 +8,12 @@
 <section class="live-tv-section live-tv-page">
   <div class="section-heading"><div><span class="section-kicker">SMART GEAR ENTERTAINMENT</span><h2>📺 SMART GEAR LIVE TV</h2></div><span class="heading-note">পছন্দের টিভি বেছে দেখুন</span></div>
   <div class="sg-tv-mode-switch" role="tablist" aria-label="টিভি নির্বাচন">
-    <button type="button" class="sg-tv-mode-btn active" id="sgWifiTab" role="tab" aria-selected="true" aria-controls="sgWifiPanel">📶 Smart Gear WiFi TV</button>
-    <button type="button" class="sg-tv-mode-btn" id="sgPublicTab" role="tab" aria-selected="false" aria-controls="sgPublicPanel">🌐 Smart Gear Public TV</button>
+    <button type="button" class="sg-tv-mode-btn active" id="sgWifiTab" role="tab" aria-selected="true" aria-controls="sgWifiPanel">📶 SMART GEAR WIFI TV</button>
+    <button type="button" class="sg-tv-mode-btn" id="sgPublicTab" role="tab" aria-selected="false" aria-controls="sgPublicPanel">🌐 SMART GEAR PUBLIC TV</button>
   </div>
-  <div id="sgWifiPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgWifiTab">
+  <div id="sgWifiPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgWifiTab" hidden>
+  <button type="button" class="sg-tv-back" id="sgTvBackWifi">← TV মেনুতে ফিরে যান</button>
+  <div class="sg-public-tv-intro"><strong>📶 SMART GEAR WIFI TV · IP TV</strong><span>আপনার WiFi নেটওয়ার্কের IP TV চ্যানেল</span></div>
   <section class="sg-local-tv-card" aria-label="SMART GEAR channel list">
     <div class="sg-local-tv-head"><span class="sg-local-tv-icon">📺</span><div><strong>SMART GEAR LIVE TV CHANNEL LIST</strong><small>নির্দিষ্ট Wi-Fi নেটওয়ার্কে সংযুক্ত থাকলে চ্যানেল তালিকা দেখুন</small></div><a href="http://172.19.17.28/" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খুলুন ↗</a></div>
     <iframe class="sg-local-tv-frame" src="http://172.19.17.28/" title="SMART GEAR Live Channel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -19,6 +21,7 @@
   </section>
   </div>
   <div id="sgPublicPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgPublicTab" hidden>
+  <button type="button" class="sg-tv-back" id="sgTvBackPublic">← TV মেনুতে ফিরে যান</button>
   <div class="sg-public-tv-intro"><strong>🌐 SMART GEAR PUBLIC TV</strong><span>পাবলিক ওয়েবসাইটে প্রকাশিত চ্যানেল ও অফিসিয়াল লাইভ প্লেয়ার</span></div>
   <div class="sg-tv-player-wrap">
     <div class="sg-tv-player-head"><span class="sg-live-dot"></span><strong id="sgTvNow">BTV — বাংলাদেশ টেলিভিশন</strong><a id="sgTvOpen" href="https://www.btvlive.gov.bd/channel/BTV" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খুলুন ↗</a></div>
@@ -273,7 +276,7 @@ body.sg-live-tv-theme .sg-tv-channel.active{background:linear-gradient(120deg,#0
 </style>
 
 <style id="sg-tv-two-mode-layout">
-.sg-tv-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+.sg-tv-mode-switch[hidden]{display:none!important}\n.sg-tv-back{display:inline-flex;align-items:center;margin:0 0 14px;padding:10px 15px;border:1px solid #2ac9ad;border-radius:999px;background:#082d43;color:#eafffb;font-weight:900;cursor:pointer}\n.sg-tv-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 20px}
 .sg-tv-mode-btn{min-height:62px;padding:12px 14px;border:1px solid #28cdb0;border-radius:16px;background:linear-gradient(135deg,#092b43,#0b4651);color:#eafffb;font-size:clamp(14px,2vw,18px);font-weight:950;cursor:pointer;box-shadow:0 8px 20px #00101e30;transition:.2s}
 .sg-tv-mode-btn.active{background:linear-gradient(120deg,#087f86,#087d69);border-color:#76ffe4;box-shadow:0 0 0 2px #45e6c655,0 10px 24px #00101e45;color:#fff}
 .sg-tv-mode-btn:focus-visible{outline:3px solid #ffe36b;outline-offset:3px}
@@ -284,7 +287,7 @@ body.sg-live-tv-theme .sg-tv-channel.active{background:linear-gradient(120deg,#0
 @media(max-width:520px){.sg-tv-mode-switch{gap:8px}.sg-tv-mode-btn{min-height:68px;padding:9px 7px;font-size:13px;border-radius:13px}}
 </style>
 <script id="sg-tv-mode-switch">
-(()=>{const wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){const wifi=which==='wifi';wifiPanel.hidden=!wifi;publicPanel.hidden=wifi;wifiTab.classList.toggle('active',wifi);publicTab.classList.toggle('active',!wifi);wifiTab.setAttribute('aria-selected',String(wifi));publicTab.setAttribute('aria-selected',String(!wifi));}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));show('wifi');})();
+(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
 </script>
 
 </body></html>
