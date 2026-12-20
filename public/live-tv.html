@@ -181,6 +181,44 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen{overflow:hidden!important}
 html body.sg-live-tv-theme.sg-wifi-tv-fullscreen>header,
 html body.sg-live-tv-theme.sg-wifi-tv-fullscreen>nav{display:none!important}
 </style>
+
+<style id="sg-wifi-tv-bigger-premium-back">
+/* Larger Wi-Fi TV viewing area and a polished Back control. */
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen{padding:6px!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-tv-back#sgTvBackWifi{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:10px!important;right:auto!important;
+ z-index:2147483647!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;height:44px!important;min-height:44px!important;max-width:calc(100vw - 20px)!important;
+ margin:0!important;padding:0 17px 0 13px!important;overflow:visible!important;
+ border:1px solid rgba(160,255,239,.9)!important;border-radius:999px!important;
+ background:linear-gradient(135deg,#0bd6b1 0%,#087f9b 52%,#254fa4 100%)!important;
+ color:#fff!important;font-size:13px!important;font-weight:900!important;line-height:1!important;letter-spacing:.1px!important;
+ box-shadow:0 5px 18px #0009,inset 0 1px 0 #ffffff80,0 0 18px #19e6d455!important;
+ text-shadow:0 1px 3px #002b38!important;backdrop-filter:blur(10px)!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-tv-back#sgTvBackWifi:before{
+ content:"‹";display:inline-grid;place-items:center;width:25px;height:25px;margin-right:8px;
+ border-radius:50%;background:#ffffff25;border:1px solid #ffffff65;font-size:25px;font-weight:500;line-height:20px;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-public-tv-intro{
+ margin:0 0 6px!important;padding:7px 10px 7px 165px!important;min-height:42px!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-card{
+ min-height:calc(100dvh - 64px)!important;height:calc(100dvh - 64px)!important;
+ margin:0!important;padding:5px!important;box-sizing:border-box!important;gap:4px!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head{margin:0 0 4px!important;padding:2px 4px!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-frame{
+ flex:1 1 auto!important;width:100%!important;height:calc(100dvh - 145px)!important;min-height:0!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-note{font-size:9px!important;margin:2px 0 0!important}
+@media(max-width:520px){
+ html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-public-tv-intro{padding:7px 8px 7px 145px!important;font-size:11px!important}
+ html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-tv-back#sgTvBackWifi{height:40px!important;min-height:40px!important;padding:0 12px 0 9px!important;font-size:11px!important}
+ html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head small{display:none!important}
+}
+</style>
 </head>
 <body class="sg-live-tv-theme">
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
