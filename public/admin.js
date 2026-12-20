@@ -57,7 +57,7 @@ document.addEventListener('click',function(event){
  event.stopImmediatePropagation();
  const tab=button.dataset.tab;
  document.querySelectorAll('#nav button[data-tab]').forEach(item=>item.classList.toggle('active',item===button));
- ['overview','orders','products','customers','offers','coupons','settings'].forEach(name=>{
+ ['overview','orders','payment','products','customers','offers','coupons','settings'].forEach(name=>{
   const panel=document.getElementById('tab-'+name);
   if(panel)panel.classList.toggle('hidden',name!==tab);
  });
