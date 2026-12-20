@@ -350,4 +350,23 @@ body.sg-torongo-fullscreen #sgTvBackPublic{
 }
 </style>
 
+
+<style id="sg-public-compact-remote">
+.sg-public-remote{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:9px auto 2px;padding:7px;width:max-content;max-width:100%;border:1px solid #36cfc0;border-radius:13px;background:#061b2ddd;box-shadow:0 5px 16px #0005}
+.sg-public-remote button{min-width:38px;min-height:32px;padding:5px 8px;border:1px solid #55dcca;border-radius:8px;background:#10445a;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.sg-public-remote button:active{background:#087f86;transform:scale(.96)}
+.sg-public-remote-note{flex-basis:100%;margin:0;text-align:center;color:#bfece7;font-size:9px}
+@media screen and (max-width:900px) and (orientation:landscape){.sg-public-remote{display:none!important}}
+@media screen and (orientation:landscape) and (max-height:520px){.sg-public-remote{display:none!important}}
+body.sg-torongo-fullscreen #sgTvBackPublic{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;left:auto!important;right:9px!important;transform:none!important}
+</style>
+<script id="sg-public-remote-controls">
+(()=>{const video=document.getElementById('sgPublicVideo'),player=document.querySelector('.sg-public-player'),cards=[...document.querySelectorAll('.sg-public-channel')];if(!video||!player||player.querySelector('.sg-public-remote'))return;
+const remote=document.createElement('div');remote.className='sg-public-remote';remote.setAttribute('aria-label','SMART GEAR রিমোট কন্ট্রোল');
+const specs=[['⏮','আগের চ্যানেল','prev'],['⏭','পরের চ্যানেল','next'],['VOL−','ভলিউম কম','down'],['VOL+','ভলিউম বাড়ান','up'],['▶ / ❚❚','Play / Pause','toggle']];
+specs.forEach(([label,title,action])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>{if(action==='prev'||action==='next'){const visible=cards.filter(c=>!c.hidden);if(!visible.length)return;let i=visible.findIndex(c=>c.classList.contains('active'));i=i<0?0:(i+(action==='next'?1:-1)+visible.length)%visible.length;visible[i].click();}else if(action==='down'){video.volume=Math.max(0,Math.round((video.volume-.1)*10)/10);}else if(action==='up'){video.volume=Math.min(1,Math.round((video.volume+.1)*10)/10);}else{if(video.paused)video.play().catch(()=>{});else video.pause();}});remote.appendChild(b);});
+const note=document.createElement('p');note.className='sg-public-remote-note';note.textContent='এই রিমোট SMART GEAR-এর নিজস্ব ভিডিও প্লেয়ারে কাজ করে';remote.appendChild(note);video.insertAdjacentElement('afterend',remote);
+})();
+</script>
+
 </body></html>
