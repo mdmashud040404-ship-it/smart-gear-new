@@ -160,4 +160,43 @@ body.sg-live-tv-theme{
 </style>
 <script>
 (()=>{const frame=document.getElementById('sgTvFrame'),name=document.getElementById('sgTvNow'),open=document.getElementById('sgTvOpen');document.querySelectorAll('.sg-tv-channel').forEach(btn=>btn.addEventListener('click',()=>{const url=btn.dataset.url;name.textContent=btn.dataset.name;open.href=url;document.querySelectorAll('.sg-tv-channel').forEach(b=>b.classList.toggle('active',b===btn));if(btn.dataset.open==='external'){window.open(url,'_blank','noopener,noreferrer');return;}frame.src=url;}));})();
-</script><footer>© SMART GEAR · আপনার বিশ্বস্ত অনলাইন স্টোর</footer></body></html>
+</script><style id="sg-live-tv-final-refresh">
+/* SMART GEAR LIVE TV — high contrast branded background */
+html,body.sg-live-tv-theme{min-height:100%;background:#041321!important}
+body.sg-live-tv-theme{
+ background:
+ radial-gradient(ellipse at 12% 12%,rgba(0,220,180,.24),transparent 34%),
+ radial-gradient(ellipse at 88% 18%,rgba(0,140,255,.25),transparent 35%),
+ radial-gradient(ellipse at 50% 100%,rgba(25,90,180,.2),transparent 45%),
+ linear-gradient(135deg,#020b18 0%,#062b3a 48%,#07152c 100%)!important;
+ background-attachment:fixed!important;color:#ecfffc!important
+}
+.sg-live-tv-theme .top{background:rgba(3,18,34,.92)!important;border-bottom:1px solid #16c9aa66!important;backdrop-filter:blur(18px)}
+.sg-live-tv-theme .top .brand{color:#fff!important}
+.sg-live-tv-theme nav{background:rgba(4,24,42,.94)!important;border-bottom:1px solid #1ad3b455!important}
+.sg-live-tv-theme nav a{color:#d8fff7!important}
+.sg-live-tv-theme main{max-width:1240px!important}
+.sg-live-tv-theme .live-tv-page{
+ background:linear-gradient(145deg,rgba(5,29,48,.97),rgba(6,48,60,.96) 52%,rgba(7,27,53,.98))!important;
+ border:1px solid #22d6b477!important;border-radius:26px!important;
+ box-shadow:0 24px 70px #0009,inset 0 1px 0 #ffffff22!important;color:#effffb!important
+}
+.sg-live-tv-theme .live-tv-page .section-heading h2{
+ display:inline-block!important;padding:8px 0!important;
+ color:#fff!important;-webkit-text-fill-color:transparent!important;
+ background:linear-gradient(90deg,#52ffe0,#8dcaff,#d9a7ff,#52ffe0)!important;
+ background-size:220% auto!important;background-clip:text!important;-webkit-background-clip:text!important;
+ text-shadow:0 0 24px #1ad9bf55!important;animation:sgTvBrandGlow 5s linear infinite!important
+}
+.sg-live-tv-theme .section-kicker{color:#52e8d0!important}
+.sg-live-tv-theme .heading-note{background:#0c3d4b!important;border:1px solid #23c9ad66!important;color:#dffff8!important}
+.sg-live-tv-theme .sg-tv-category{color:#6cf5df!important;border-color:#2ad1b344!important}
+.sg-live-tv-theme .sg-tv-channel{background:linear-gradient(145deg,#0c3046,#102c48)!important;border-color:#2b7080!important;color:#eafffb!important}
+.sg-live-tv-theme .sg-tv-channel:hover,.sg-live-tv-theme .sg-tv-channel.active{background:linear-gradient(120deg,#087f86,#087d69)!important;color:#fff!important;border-color:#69ffe2!important}
+.sg-live-tv-theme .sg-tv-player-wrap{background:linear-gradient(145deg,#020d1c,#082e40)!important;border:1px solid #20cdb077!important}
+.sg-live-tv-theme .sg-local-tv-card{background:linear-gradient(130deg,#07334a,#087f70 65%,#07527a)!important;border:1px solid #52f2d0!important}
+.sg-live-tv-theme footer{background:#020c19!important;color:#cffff4!important}
+@keyframes sgTvBrandGlow{to{background-position:220% center}}
+@media(prefers-reduced-motion:reduce){.sg-live-tv-theme .live-tv-page .section-heading h2{animation:none!important}}
+</style>
+<footer>© SMART GEAR · আপনার বিশ্বস্ত অনলাইন স্টোর</footer></body></html>
