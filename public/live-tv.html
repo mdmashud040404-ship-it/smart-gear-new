@@ -229,6 +229,31 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen .live-tv-page>.section-heading,
 html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow:auto!important;z-index:2147483000!important}
 html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 </style>
+
+<style id="sg-wifi-back-rgb-3d">
+@keyframes sgBackRgbText{0%{background-position:0% 50%;filter:hue-rotate(0deg)}100%{background-position:300% 50%;filter:hue-rotate(360deg)}}
+@keyframes sgBackRgbGlow{0%,100%{box-shadow:0 7px 0 #07526a,0 10px 18px #000b,0 0 12px #00eaff,0 0 25px #00eaff66}50%{box-shadow:0 7px 0 #641b78,0 10px 18px #000b,0 0 16px #ff00d9,0 0 30px #ff00d966}}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:104px!important;height:46px!important;padding:0 20px!important;
+ border:2px solid transparent!important;border-radius:13px!important;
+ background:linear-gradient(#061827,#061827) padding-box,linear-gradient(110deg,#00f0ff,#a000ff,#ff168d,#00ff9d,#00f0ff) border-box!important;
+ color:transparent!important;background-size:auto,300% 300%!important;
+ font-family:Arial,sans-serif!important;font-size:16px!important;font-weight:1000!important;
+ letter-spacing:2px!important;-webkit-text-fill-color:transparent!important;
+ background-image:linear-gradient(110deg,#00f0ff,#b000ff,#ff168d,#00ff9d,#00f0ff),linear-gradient(#061827,#061827)!important;
+ background-origin:border-box!important;background-clip:text,border-box!important;
+ -webkit-background-clip:text,border-box!important;
+ text-shadow:0 1px 0 #fff8,0 2px 0 #00dfff,0 4px 0 #07526a,0 6px 8px #000!important;
+ transform:perspective(450px) rotateX(9deg)!important;
+ animation:sgBackRgbText 4s linear infinite,sgBackRgbGlow 2.4s ease-in-out infinite!important;
+ transition:transform .2s ease,filter .2s ease!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi:before{content:"‹"!important;display:inline-block!important;margin-right:9px!important;font-size:25px!important;font-weight:900!important;color:#00f0ff!important;-webkit-text-fill-color:#00f0ff!important;text-shadow:0 2px 0 #07526a,0 0 9px #00eaff!important}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi:active{transform:perspective(450px) rotateX(0deg) translateY(4px)!important;filter:brightness(1.2)!important}
+@media(prefers-reduced-motion:reduce){html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi{animation:none!important}}
+</style>
+
 </head>
 <body class="sg-live-tv-theme sg-wifi-tv-fullscreen">
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
@@ -241,7 +266,7 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi{display:inline-fl
     <button type="button" class="sg-tv-mode-btn sg-mode-public" id="sgPublicTab" role="tab" aria-selected="false" aria-controls="sgPublicPanel"><span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 9 12 9 18s-3 12-9 18M24 6c-6 6-9 12-9 18s3 12 9 18M10 14h28M10 34h28"/></svg></span><span class="sg-mode-copy"><strong>SMART GEAR PUBLIC TV</strong><small>ফ্রি পাবলিক লাইভ চ্যানেল</small></span><span class="sg-mode-arrow">↗</span></button>
   </div>
   <div id="sgWifiPanel" class="sg-tv-mode-panel sg-wifi-fullscreen" role="tabpanel" aria-labelledby="sgWifiTab">
-  <button type="button" class="sg-tv-back" id="sgTvBackWifi">← TV মেনুতে ফিরে যান</button>
+  <button type="button" class="sg-tv-back" id="sgTvBackWifi" aria-label="Back">BACK</button>
   <div class="sg-public-tv-intro"><strong>📶 SMART GEAR WIFI TV · IP TV</strong><span>আপনার WiFi নেটওয়ার্কের IP TV চ্যানেল</span></div>
   <section class="sg-local-tv-card" aria-label="SMART GEAR channel list">
     <div class="sg-local-tv-head"><span class="sg-local-tv-icon">📺</span><div><strong>SMART GEAR LIVE TV CHANNEL LIST</strong><small>নির্দিষ্ট Wi-Fi নেটওয়ার্কে সংযুক্ত থাকলে চ্যানেল তালিকা দেখুন</small></div><a href="http://172.19.17.28/" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খুলুন ↗</a></div>
