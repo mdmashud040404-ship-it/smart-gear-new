@@ -289,6 +289,32 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel.sg-wifi-fullscreen
 }
 </style>
 
+
+<style id="sg-wifi-true-edge-to-edge-fullscreen">
+html,body.sg-live-tv-theme{width:100%!important;min-height:100%!important;margin:0!important;padding:0!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen{height:100%!important;overflow:hidden!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;
+ border:0!important;border-radius:0!important;z-index:2147483000!important;box-sizing:border-box!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-card{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head,
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-note,
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-public-tv-intro{display:none!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-frame{
+ position:absolute!important;inset:0!important;display:block!important;width:100vw!important;height:100%!important;
+ min-height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen button.sg-tv-back#sgTvBackWifi{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:12px!important;
+ z-index:2147483647!important;
+}
+</style>
+
 </head>
 <body class="sg-live-tv-theme sg-wifi-tv-fullscreen">
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
