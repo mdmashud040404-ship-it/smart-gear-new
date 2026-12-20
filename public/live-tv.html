@@ -387,4 +387,12 @@ const note=document.createElement('p');note.className='sg-public-remote-note';no
 })();
 </script>
 
+
+<style id="sg-public-back-bottom-left-final">
+/* Keep SMART GEAR return control at the extreme bottom-left. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
+ position:fixed!important;top:auto!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;left:10px!important;transform:none!important;
+ margin:0!important;z-index:2147483647!important;
+}
+</style>
 </body></html>
