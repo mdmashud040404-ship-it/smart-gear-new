@@ -835,3 +835,76 @@ apply();new MutationObserver(apply).observe(document.body,{attributes:true,attri
 </script>
 
 </body></html>
+
+<!-- Last-resort Wi-Fi controls: move overlays out of the TV panel/iframe stacking context. -->
+<style id="sg-wifi-controls-viewport-final">
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi{
+ position:fixed!important;inset:calc(env(safe-area-inset-top,0px) + 12px) auto auto 12px!important;
+ display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;padding:0!important;margin:0!important;
+ border:1px solid #7df9e8!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#0b5261,#07182c)!important;color:#eaffff!important;
+ box-shadow:0 5px 18px #000b,0 0 14px #00e6c966!important;
+ z-index:2147483647!important;pointer-events:auto!important;transform:none!important;
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi:before{content:none!important;display:none!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi svg{
+ display:block!important;width:24px!important;height:24px!important;fill:none!important;
+ stroke:currentColor!important;stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator{
+ position:fixed!important;inset:calc(env(safe-area-inset-top,0px) + 12px) 12px auto 68px!important;
+ display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:9px!important;
+ width:max-content!important;max-width:calc(100vw - 92px)!important;min-height:46px!important;
+ box-sizing:border-box!important;padding:6px 12px!important;border:1px solid #69ffe0!important;
+ border-radius:14px!important;color:#eaffff!important;background:rgba(3,23,39,.96)!important;
+ box-shadow:0 5px 18px #000b,0 0 13px #00dfc855!important;
+ -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+ z-index:2147483647!important;pointer-events:none!important;overflow:hidden!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-icon{
+ display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;
+ border-radius:9px!important;background:#087f70!important;color:#fff!important;font-size:17px!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-copy{
+ display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator strong{
+ display:block!important;color:#8fffe9!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{
+ display:block!important;color:#e8faff!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important
+}
+html body.sg-live-tv-theme:not(.sg-wifi-tv-fullscreen) #sgTvBackWifi,
+html body.sg-live-tv-theme:not(.sg-wifi-tv-fullscreen) #sgWifiSpeedIndicator{display:none!important}
+@media(max-width:380px){
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator{left:64px!important;right:8px!important;padding:5px 8px!important;gap:6px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-icon{width:24px!important;height:24px!important;flex-basis:24px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator strong{font-size:10px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{font-size:9px!important;white-space:normal!important}
+}
+</style>
+<script id="sg-wifi-controls-viewport-final-script">
+(()=>{
+ const back=document.getElementById('sgTvBackWifi');
+ const speed=document.getElementById('sgWifiSpeedIndicator');
+ if(!back||!speed)return;
+ // Keep both controls as direct body children so iframe/panel stacking cannot cover them.
+ if(back.parentElement!==document.body)document.body.appendChild(back);
+ if(speed.parentElement!==document.body)document.body.appendChild(speed);
+ const apply=()=>{
+  const active=document.body.classList.contains('sg-wifi-tv-fullscreen');
+  const set=(el,k,v)=>el.style.setProperty(k,v,'important');
+  set(back,'display',active?'grid':'none');
+  set(back,'position','fixed');set(back,'top','calc(env(safe-area-inset-top, 0px) + 12px)');
+  set(back,'left','12px');set(back,'right','auto');set(back,'bottom','auto');set(back,'z-index','2147483647');
+  set(speed,'display',active?'flex':'none');
+  set(speed,'position','fixed');set(speed,'top','calc(env(safe-area-inset-top, 0px) + 12px)');
+  set(speed,'left','68px');set(speed,'right','12px');set(speed,'bottom','auto');set(speed,'z-index','2147483647');
+ };
+ apply();
+ new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('pageshow',apply);
+})();
+</script>
