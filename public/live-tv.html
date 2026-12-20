@@ -381,8 +381,8 @@ body.sg-torongo-fullscreen #sgTvBackPublic{top:auto!important;bottom:calc(env(sa
 (()=>{const video=document.getElementById('sgPublicVideo'),player=document.querySelector('.sg-public-player'),cards=[...document.querySelectorAll('.sg-public-channel')];if(!video||!player||player.querySelector('.sg-public-remote'))return;
 const remote=document.createElement('div');remote.className='sg-public-remote';remote.setAttribute('aria-label','SMART GEAR রিমোট কন্ট্রোল');
 const specs=[['⏮','আগের চ্যানেল','prev'],['⏭','পরের চ্যানেল','next'],['VOL−','ভলিউম কম','down'],['VOL+','ভলিউম বাড়ান','up'],['▶ / ❚❚','Play / Pause','toggle']];
-specs.forEach(([label,title,action])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>{if(action==='prev'||action==='next'){const visible=cards.filter(c=>!c.hidden);if(!visible.length)return;let i=visible.findIndex(c=>c.classList.contains('active'));i=i<0?0:(i+(action==='next'?1:-1)+visible.length)%visible.length;visible[i].click();}else if(action==='down'){video.volume=Math.max(0,Math.round((video.volume-.1)*10)/10);}else if(action==='up'){video.volume=Math.min(1,Math.round((video.volume+.1)*10)/10);}else{if(video.paused)video.play().catch(()=>{});else video.pause();}});remote.appendChild(b);});
-const note=document.createElement('p');note.className='sg-public-remote-note';note.textContent='এই রিমোট SMART GEAR-এর নিজস্ব ভিডিও প্লেয়ারে কাজ করে';remote.appendChild(note);video.insertAdjacentElement('afterend',remote);
+specs.forEach(([label,title,action])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>{if(document.body.classList.contains('sg-torongo-fullscreen')){document.body.classList.remove('sg-torongo-fullscreen');}if(action==='prev'||action==='next'){const visible=cards.filter(c=>!c.hidden);if(!visible.length)return;let i=visible.findIndex(c=>c.classList.contains('active'));i=i<0?0:(i+(action==='next'?1:-1)+visible.length)%visible.length;visible[i].click();}else if(action==='down'){video.volume=Math.max(0,Math.round((video.volume-.1)*10)/10);}else if(action==='up'){video.volume=Math.min(1,Math.round((video.volume+.1)*10)/10);}else{if(video.paused)video.play().catch(()=>{});else video.pause();}});remote.appendChild(b);});
+const note=document.createElement('p');note.className='sg-public-remote-note';note.textContent='এই রিমোট SMART GEAR-এর নিজস্ব ভিডিও প্লেয়ারে কাজ করে';remote.appendChild(note);document.body.appendChild(remote);
 })();
 </script>
 
@@ -495,5 +495,33 @@ if(on){b.style.setProperty('position','fixed','important');b.style.setProperty('
 apply();new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+
+
+<style id="sg-remote-overlay-fix-20261220">
+/* Keep the SMART GEAR remote above the embedded TorongoPlus frame. */
+html body.sg-live-tv-theme .sg-public-remote{z-index:2147483646}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-public-remote{
+ position:fixed!important;left:50%!important;right:auto!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;
+ top:auto!important;transform:translateX(-50%)!important;
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;width:max-content!important;
+ max-width:calc(100vw - 112px)!important;margin:0!important;padding:6px!important;
+ background:#061b2df2!important;border:1px solid #36cfc0!important;
+ border-radius:12px!important;box-shadow:0 4px 16px #000b!important;
+ z-index:2147483646!important;visibility:visible!important;opacity:1!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-public-remote button{
+ min-width:34px!important;min-height:32px!important;padding:5px 7px!important;
+ font-size:10px!important;touch-action:manipulation!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-public-remote-note{
+ display:none!important
+}
+@media(max-width:380px){
+ html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-public-remote{gap:3px!important;padding:4px!important}
+ html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-public-remote button{min-width:30px!important;padding:4px!important;font-size:9px!important}
+}
+</style>
 
 </body></html>
