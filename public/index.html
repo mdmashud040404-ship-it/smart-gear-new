@@ -30,7 +30,16 @@
 #offerGrid .sg-public-offer .sg-offer-countdown{margin:8px 20px 4px!important}
 @media(max-width:600px){.sg-rgb-offer-title{font-size:clamp(23px,7vw,34px)!important}#offerGrid{gap:14px!important}#offerGrid .sg-public-offer{border-radius:17px!important;border-width:2px!important;padding-bottom:16px!important}#offerGrid .sg-public-offer h3{margin:13px 13px 6px!important;font-size:21px!important}#offerGrid .sg-public-offer p{margin:0 13px 10px!important;font-size:14px!important}#offerGrid .sg-public-offer .sg-offer-countdown{margin:7px 13px 3px!important}}
 @media(prefers-reduced-motion:reduce){.sg-rgb-offer-title .rgb-word-one,.sg-rgb-offer-title .rgb-word-two,.sg-rgb-offer-title .rgb-word-three{animation:none!important}}
-</style></head>
+</style>
+<style id="sg-offer-viewport-fullbleed">
+/* Full-viewport offer poster: image stays uncropped and scales responsively */
+#offers.sg-offer-viewport-fullbleed{width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;padding:clamp(12px,2vw,24px) clamp(10px,2.5vw,34px)!important;box-sizing:border-box!important;}
+#offers.sg-offer-viewport-fullbleed #offerGrid{width:100%!important;max-width:none!important;grid-template-columns:minmax(0,1fr)!important;}
+#offers.sg-offer-viewport-fullbleed #offerGrid>.sg-public-offer{width:100%!important;max-width:none!important;min-width:0!important;}
+#offers.sg-offer-viewport-fullbleed #offerGrid>.sg-public-offer>img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;}
+@media(max-width:600px){#offers.sg-offer-viewport-fullbleed{padding:10px 8px!important}#offers.sg-offer-viewport-fullbleed #offerGrid{gap:12px!important}}
+</style>
+</head>
 <body>
 
 <div class="deal-ribbon"><span>✦ SMART GEAR</span><span>সারা বাংলাদেশে ডেলিভারি</span><span>চট্টগ্রামে ৳৮০ · অন্যান্য জেলায় ৳১৫০</span></div>
@@ -41,7 +50,7 @@
 
 
 <section id="categories" class="category-section"><div class="section-heading"><div><span class="section-kicker">EXPLORE</span><h2>ক্যাটাগরি অনুযায়ী খুঁজুন</h2></div><span class="heading-note">আপনার পছন্দের পণ্য</span></div><div class="chips" id="categoryChips"><button type="button" data-cat="সব">সব পণ্য</button></div></section>
-<section id="offers" class="offer-section"><div class="section-heading"><div><span class="section-kicker">LIMITED TIME</span><h2 class="sg-rgb-offer-title" aria-label="বিশেষ আকর্ষণীয় অফার"><span class="rgb-word-one">বিশেষ</span> <span class="rgb-word-two">আকর্ষণীয়</span> <span class="rgb-word-three">অফার</span></h2></div><span class="heading-note">সুযোগ থাকতেই কিনুন</span></div><div id="offerGrid" class="grid"><p class="muted">অফার লোড হচ্ছে...</p></div></section>
+<section id="offers" class="offer-section sg-offer-viewport-fullbleed"><div class="section-heading"><div><span class="section-kicker">LIMITED TIME</span><h2 class="sg-rgb-offer-title" aria-label="বিশেষ আকর্ষণীয় অফার"><span class="rgb-word-one">বিশেষ</span> <span class="rgb-word-two">আকর্ষণীয়</span> <span class="rgb-word-three">অফার</span></h2></div><span class="heading-note">সুযোগ থাকতেই কিনুন</span></div><div id="offerGrid" class="grid"><p class="muted">অফার লোড হচ্ছে...</p></div></section>
 <section id="products"><div class="section-heading"><div><span class="section-kicker">HANDPICKED FOR YOU</span><h2>জনপ্রিয় পণ্য</h2></div><span class="heading-note">নতুন ও জনপ্রিয় কালেকশন</span></div><div id="productGrid" class="grid"><p class="muted">পণ্য লোড হচ্ছে...</p></div></section>
 <section id="contact" class="contact"><h2>যোগাযোগ করুন</h2><p class="contact-number">01854673321</p><div class="contact-links">
 <a class="contact-link dial" href="tel:+8801854673321" aria-label="Call SMART GEAR"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L16 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 5c0-1.1.9-2 2-2Z"/></svg></span><span>Call</span></a>
