@@ -443,4 +443,31 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{
 <script id="sg-tv-back-outside-iframe-script">
 (()=>{const back=document.getElementById('sgTvBackPublic');if(back&&back.parentElement!==document.body)document.body.appendChild(back);})();
 </script>
+<!-- Enforce bottom-left Back control position on the parent page. -->
+<script id="sg-tv-back-bottom-left-enforcer">
+(()=>{
+ const back=document.getElementById('sgTvBackPublic');
+ if(!back)return;
+ if(back.parentElement!==document.body)document.body.appendChild(back);
+ const apply=()=>{
+  const active=document.body.classList.contains('sg-torongo-fullscreen');
+  const set=(k,v)=>back.style.setProperty(k,v,'important');
+  if(!active){set('display','none');set('pointer-events','none');return;}
+  set('display','grid');set('position','fixed');set('top','auto');
+  set('right','auto');set('bottom','calc(env(safe-area-inset-bottom, 0px) + 12px)');
+  set('left','12px');set('inset','auto auto calc(env(safe-area-inset-bottom, 0px) + 12px) 12px');
+  set('transform','none');set('z-index','2147483647');
+  set('width','40px');set('height','40px');set('min-width','40px');set('min-height','40px');
+  set('max-width','40px');set('max-height','40px');set('margin','0');set('padding','0');
+  set('border-radius','50%');set('font-size','0');set('line-height','0');
+  set('align-items','center');set('justify-content','center');
+  set('visibility','visible');set('opacity','1');set('pointer-events','auto');
+  set('background','#073b50f2');set('border','1px solid #65e9db');set('color','#fff');
+  set('box-shadow','0 3px 14px #000b');
+ };
+ apply();
+ new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body></html>
