@@ -23,9 +23,7 @@
   <div id="sgPublicPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgPublicTab" hidden>
   <button type="button" class="sg-tv-back" id="sgTvBackPublic">← TV মেনুতে ফিরে যান</button>
   <section class="sg-torongo-shell" aria-label="TorongoPlus TV">
-    <div class="sg-torongo-head"><div><strong>📡 TORONGOPLUS TV</strong><small>TorongoPlus-এর নিজস্ব সাইট SMART GEAR-এর ভেতরে</small></div><a href="https://torongoplus.vercel.app/" target="_self" rel="noopener">সাইট খুলুন ↗</a></div>
     <iframe id="sgTorongoFrame" class="sg-torongo-frame" src="https://torongoplus.vercel.app/" title="TorongoPlus TV — SMART GEAR Public TV" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <p class="sg-torongo-note">যদি TorongoPlus নিজস্ব নিরাপত্তার কারণে অন্য সাইটের ভেতরে দেখানো বন্ধ রাখে, তাহলে এখানে ফাঁকা দেখা যেতে পারে। সে ক্ষেত্রে “সাইট খুলুন” চাপলে SMART GEAR-এর একই পেজে TorongoPlus খুলবে।</p>
   </section>
   <div class="sg-public-tv-intro"><strong>🌐 SMART GEAR PUBLIC TV</strong><span>ফ্রি পাবলিক স্ট্রিম · মোবাইল ডাটা ও যেকোনো Wi-Fi দিয়ে দেখুন</span></div>
   <div class="sg-public-howto"><b>▶️ দেখার সহজ নিয়ম</b><span>১) নিচের তালিকা থেকে চ্যানেল চাপুন</span><span>২) প্লেয়ারে Play চাপুন</span><span>৩) ফুলস্ক্রিন করতে ভিডিওর Fullscreen আইকন চাপুন</span></div>
@@ -314,6 +312,20 @@ body.sg-torongo-fullscreen #sgPublicPanel .sg-torongo-head,
 body.sg-torongo-fullscreen #sgPublicPanel .sg-torongo-note{display:none!important}
 body.sg-torongo-fullscreen #sgTorongoFrame{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important}
 body.sg-torongo-fullscreen #sgTvBackPublic{display:inline-flex!important;position:fixed!important;top:8px!important;left:8px!important;z-index:2147483647!important;max-width:calc(100vw - 16px)!important;margin:0!important;padding:7px 11px!important;font-size:12px!important;line-height:1.2!important;border:1px solid #65e9db!important;border-radius:999px!important;background:#073b50ee!important;color:#fff!important;box-shadow:0 3px 12px #0009!important}
+</style>
+
+
+<style id="sg-public-tv-final-layout">
+html,body{margin:0}
+body.sg-torongo-fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow:hidden!important;background:#000!important}
+body.sg-torongo-fullscreen>header,body.sg-torongo-fullscreen>nav{display:none!important}
+body.sg-torongo-fullscreen main{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important}
+body.sg-torongo-fullscreen .live-tv-page{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important}
+body.sg-torongo-fullscreen .live-tv-page>.section-heading,body.sg-torongo-fullscreen .live-tv-page>.sg-tv-mode-switch,body.sg-torongo-fullscreen #sgWifiPanel{display:none!important}
+body.sg-torongo-fullscreen #sgPublicPanel{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important}
+body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#000!important}
+body.sg-torongo-fullscreen #sgTorongoFrame{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important}
+body.sg-torongo-fullscreen #sgTvBackPublic{position:fixed!important;top:8px!important;left:8px!important;z-index:2147483647!important;margin:0!important;padding:6px 10px!important;font-size:12px!important;opacity:.9!important;background:#073b50e8!important;color:#fff!important;border:1px solid #65e9db!important;border-radius:999px!important}
 </style>
 
 </body></html>
