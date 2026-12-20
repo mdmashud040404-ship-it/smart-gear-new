@@ -934,3 +934,24 @@ body.sg-modal-open{overflow:hidden}
 .social-actions{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:0!important;width:100%;overflow:hidden}
 .social-actions .social-btn{flex:1 1 25%;min-width:0;width:25%;padding:6px 1px!important;margin:0!important;text-align:center;font-size:clamp(9px,2.5vw,11px)!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
 @media(max-width:360px){.social-actions .social-btn{font-size:9px!important;padding:5px 0!important}}
+
+
+/* Product detail: coupon and voucher cards */
+.sg-product-coupons{margin:16px 0 18px;padding:14px;border:1px solid #dcebe7;border-radius:16px;background:linear-gradient(145deg,#f4fffb,#f7f8ff)}
+.sg-product-coupon-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sg-product-coupon-heading strong{font-size:16px;color:#075f55}
+.sg-product-coupon-heading small{font-size:11px;color:#687386}
+.sg-product-coupon-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+.sg-product-coupon{min-width:0;padding:12px;border:1px dashed #12a58d;border-radius:13px;background:#fff;box-shadow:0 5px 15px #0b806012}
+.sg-product-coupon.is-voucher{border-color:#9b68dc;background:linear-gradient(145deg,#fff,#faf6ff)}
+.sg-coupon-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sg-coupon-kind{font-size:11px;font-weight:800;color:#087f70;background:#e3f7f0;padding:4px 8px;border-radius:20px}
+.is-voucher .sg-coupon-kind{color:#7041a8;background:#f0e6ff}
+.sg-coupon-top strong{font-size:16px;color:#142e49}
+.sg-coupon-delivery{margin:7px 0 0;font-size:12px;font-weight:750;color:#087f70}
+.sg-coupon-terms{font-size:11px;color:#687386;margin:7px 0}
+.sg-coupon-code-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px dashed #e3eaf0}
+.sg-coupon-code-row code{font-size:13px;font-weight:900;letter-spacing:1px;color:#142e49;overflow-wrap:anywhere}
+.sg-coupon-code-row button{padding:7px 10px;font-size:11px;white-space:nowrap;border-radius:8px}
+.sg-coupon-loading,.sg-coupon-empty{margin:0;color:#687386;font-size:12px}
+@media(max-width:480px){.sg-product-coupons{padding:11px}.sg-product-coupon-list{grid-template-columns:1fr}.sg-product-coupon-heading{display:block}.sg-product-coupon-heading small{display:block;margin-top:3px}}
