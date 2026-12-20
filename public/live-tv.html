@@ -423,4 +423,24 @@ html body.sg-live-tv-theme .sg-public-remote button{
 }
 html body.sg-live-tv-theme .sg-public-remote-note{display:none!important}
 </style>
+
+<!-- Robust TV back control: keep it outside the embedded iframe stacking context. -->
+<style id="sg-tv-back-outside-iframe">
+html body.sg-live-tv-theme #sgTvBackPublic{display:none!important;pointer-events:none!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
+ display:grid!important;position:fixed!important;inset:auto auto calc(env(safe-area-inset-bottom,0px) + 12px) 12px!important;
+ place-items:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+ max-width:40px!important;max-height:40px!important;margin:0!important;padding:0!important;transform:none!important;
+ border:1px solid #65e9db!important;border-radius:50%!important;background:#073b50f2!important;color:#fff!important;
+ box-shadow:0 3px 14px #000b!important;z-index:2147483647!important;opacity:1!important;visibility:visible!important;
+ pointer-events:auto!important;touch-action:manipulation!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{
+ display:block!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;
+ stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+</style>
+<script id="sg-tv-back-outside-iframe-script">
+(()=>{const back=document.getElementById('sgTvBackPublic');if(back&&back.parentElement!==document.body)document.body.appendChild(back);})();
+</script>
 </body></html>
