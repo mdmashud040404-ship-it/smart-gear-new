@@ -231,26 +231,25 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi{display:inline-fl
 </style>
 
 <style id="sg-wifi-back-rgb-3d">
-@keyframes sgBackRgbText{0%{background-position:0% 50%;filter:hue-rotate(0deg)}100%{background-position:300% 50%;filter:hue-rotate(360deg)}}
-@keyframes sgBackRgbGlow{0%,100%{box-shadow:0 7px 0 #07526a,0 10px 18px #000b,0 0 12px #00eaff,0 0 25px #00eaff66}50%{box-shadow:0 7px 0 #641b78,0 10px 18px #000b,0 0 16px #ff00d9,0 0 30px #ff00d966}}
-html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- min-width:104px!important;height:46px!important;padding:0 20px!important;
- border:2px solid transparent!important;border-radius:13px!important;
- background:linear-gradient(#061827,#061827) padding-box,linear-gradient(110deg,#00f0ff,#a000ff,#ff168d,#00ff9d,#00f0ff) border-box!important;
- color:transparent!important;background-size:auto,300% 300%!important;
- font-family:Arial,sans-serif!important;font-size:16px!important;font-weight:1000!important;
- letter-spacing:2px!important;-webkit-text-fill-color:transparent!important;
- background-image:linear-gradient(110deg,#00f0ff,#b000ff,#ff168d,#00ff9d,#00f0ff),linear-gradient(#061827,#061827)!important;
- background-origin:border-box!important;background-clip:text,border-box!important;
- -webkit-background-clip:text,border-box!important;
- text-shadow:0 1px 0 #fff8,0 2px 0 #00dfff,0 4px 0 #07526a,0 6px 8px #000!important;
- transform:perspective(450px) rotateX(9deg)!important;
- animation:sgBackRgbText 4s linear infinite,sgBackRgbGlow 2.4s ease-in-out infinite!important;
- transition:transform .2s ease,filter .2s ease!important;
+@keyframes sgBackRgbText3D{
+0%{color:#00f7ff;text-shadow:0 1px 0 #b9ffff,0 3px 0 #007c9b,0 5px 0 #00465c,0 7px 10px #000,0 0 12px #00f7ff}
+25%{color:#ff35d3;text-shadow:0 1px 0 #ffd5f5,0 3px 0 #a00082,0 5px 0 #550044,0 7px 10px #000,0 0 14px #ff35d3}
+50%{color:#a8ff00;text-shadow:0 1px 0 #efffc5,0 3px 0 #588900,0 5px 0 #294500,0 7px 10px #000,0 0 14px #a8ff00}
+75%{color:#ff9b00;text-shadow:0 1px 0 #ffe4b8,0 3px 0 #a75a00,0 5px 0 #613400,0 7px 10px #000,0 0 14px #ff9b00}
+100%{color:#00f7ff;text-shadow:0 1px 0 #b9ffff,0 3px 0 #007c9b,0 5px 0 #00465c,0 7px 10px #000,0 0 12px #00f7ff}
 }
-html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi:before{content:"‹"!important;display:inline-block!important;margin-right:9px!important;font-size:25px!important;font-weight:900!important;color:#00f0ff!important;-webkit-text-fill-color:#00f0ff!important;text-shadow:0 2px 0 #07526a,0 0 9px #00eaff!important}
-html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi:active{transform:perspective(450px) rotateX(0deg) translateY(4px)!important;filter:brightness(1.2)!important}
+@keyframes sgBackRgbBorder{0%{border-color:#00f7ff;box-shadow:0 6px 0 #07526a,0 10px 18px #000b,0 0 16px #00f7ff}33%{border-color:#ff35d3;box-shadow:0 6px 0 #641b78,0 10px 18px #000b,0 0 18px #ff35d3}66%{border-color:#a8ff00;box-shadow:0 6px 0 #426900,0 10px 18px #000b,0 0 18px #a8ff00}100%{border-color:#00f7ff;box-shadow:0 6px 0 #07526a,0 10px 18px #000b,0 0 16px #00f7ff}}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi{
+position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:12px!important;right:auto!important;z-index:2147483647!important;
+display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+align-items:center!important;justify-content:center!important;min-width:112px!important;height:48px!important;padding:0 20px!important;
+border:2px solid #00f7ff!important;border-radius:13px!important;background:#061827!important;
+color:#00f7ff!important;-webkit-text-fill-color:currentColor!important;
+font-family:Arial,sans-serif!important;font-size:17px!important;font-weight:1000!important;letter-spacing:2px!important;line-height:1!important;
+transform:perspective(500px) rotateX(8deg)!important;animation:sgBackRgbText3D 4s linear infinite,sgBackRgbBorder 2.8s linear infinite!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi:before{content:"‹"!important;display:inline-block!important;margin-right:9px!important;font-size:27px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi:active{transform:perspective(500px) rotateX(0deg) translateY(4px)!important}
 @media(prefers-reduced-motion:reduce){html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi{animation:none!important}}
 </style>
 
