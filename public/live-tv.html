@@ -885,25 +885,37 @@ html body.sg-live-tv-theme:not(.sg-wifi-tv-fullscreen) #sgWifiSpeedIndicator{dis
 </style>
 <script id="sg-wifi-controls-viewport-final-script">
 (()=>{
- const back=document.getElementById('sgTvBackWifi');
- const speed=document.getElementById('sgWifiSpeedIndicator');
- if(!back||!speed)return;
- // Keep both controls as direct body children so iframe/panel stacking cannot cover them.
- if(back.parentElement!==document.body)document.body.appendChild(back);
- if(speed.parentElement!==document.body)document.body.appendChild(speed);
- const apply=()=>{
-  const active=document.body.classList.contains('sg-wifi-tv-fullscreen');
-  const set=(el,k,v)=>el.style.setProperty(k,v,'important');
-  set(back,'display',active?'grid':'none');
-  set(back,'position','fixed');set(back,'top','calc(env(safe-area-inset-top, 0px) + 12px)');
-  set(back,'left','12px');set(back,'right','auto');set(back,'bottom','auto');set(back,'z-index','2147483647');
-  set(speed,'display',active?'flex':'none');
-  set(speed,'position','fixed');set(speed,'top','calc(env(safe-area-inset-top, 0px) + 12px)');
-  set(speed,'left','68px');set(speed,'right','12px');set(speed,'bottom','auto');set(speed,'z-index','2147483647');
+ const init=()=>{
+  const back=document.getElementById('sgTvBackWifi');
+  const speed=document.getElementById('sgWifiSpeedIndicator');
+  if(!back||!speed)return;
+  // Keep the controls above the TV iframe and style them independently of panel CSS.
+  if(back.parentElement!==document.body)document.body.appendChild(back);
+  if(speed.parentElement!==document.body)document.body.appendChild(speed);
+  const set=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,'important'));
+  set(back,{position:'fixed',top:'calc(env(safe-area-inset-top, 0px) + 12px)',left:'12px',right:'auto',bottom:'auto',display:'inline-flex',alignItems:'center',justifyContent:'center',width:'48px',height:'48px',minWidth:'48px',minHeight:'48px',padding:'0',margin:'0',boxSizing:'border-box',zIndex:'2147483647',visibility:'visible',opacity:'1',pointerEvents:'auto',border:'2px solid #55ffe5',borderRadius:'14px',background:'linear-gradient(145deg,#102d49,#061323)',color:'#55ffe5',boxShadow:'0 5px 18px #000b,0 0 16px #00e6c9aa'});
+  const svg=back.querySelector('svg');
+  if(svg)set(svg,{display:'block',width:'26px',height:'26px',fill:'none',stroke:'currentColor',strokeWidth:'2.5',strokeLinecap:'round',strokeLinejoin:'round'});
+  set(speed,{position:'fixed',top:'calc(env(safe-area-inset-top, 0px) + 12px)',left:'68px',right:'12px',bottom:'auto',display:'flex',alignItems:'center',gap:'9px',minHeight:'48px',maxWidth:'calc(100vw - 84px)',boxSizing:'border-box',padding:'6px 12px',zIndex:'2147483647',visibility:'visible',opacity:'1',pointerEvents:'none',border:'1px solid rgba(105,255,224,.8)',borderRadius:'14px',color:'#eaffff',background:'rgba(3,23,39,.96)',boxShadow:'0 5px 18px #0009,0 0 13px #00dfc855',fontFamily:'Arial,sans-serif'});
+  const icon=speed.querySelector('.sg-wifi-speed-icon');
+  if(icon)set(icon,{display:'grid',placeItems:'center',width:'28px',height:'28px',flex:'0 0 28px',borderRadius:'9px',background:'#087f70',color:'#fff',fontSize:'17px'});
+  const copy=speed.querySelector('.sg-wifi-speed-copy');
+  if(copy)set(copy,{display:'flex',flexDirection:'column',gap:'2px',minWidth:'0'});
+  const strong=speed.querySelector('strong');
+  if(strong)set(strong,{display:'block',fontSize:'11px',lineHeight:'1.2',color:'#8fffe9',whiteSpace:'nowrap'});
+  const small=speed.querySelector('small');
+  if(small)set(small,{display:'block',fontSize:'10px',lineHeight:'1.2',color:'#e8faff',whiteSpace:'nowrap'});
+  const apply=()=>{
+   const active=document.body.classList.contains('sg-wifi-tv-fullscreen');
+   back.style.setProperty('display',active?'inline-flex':'none','important');
+   speed.style.setProperty('display',active?'flex':'none','important');
+  };
+  apply();
+  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('pageshow',apply);
+  window.addEventListener('resize',apply);
  };
- apply();
- new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
- window.addEventListener('pageshow',apply);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 
