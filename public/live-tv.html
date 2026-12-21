@@ -671,120 +671,21 @@ body.sg-torongo-fullscreen #sgTvBackPublic{position:fixed!important;top:8px!impo
 </style>
 
 
-<style id="sg-public-back-button-bottom">
-/* Keep the Public TV back control at the bottom of the screen. */
-body.sg-torongo-fullscreen #sgTvBackPublic{
-  position:fixed!important;
-  top:auto!important;
-  bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
-  z-index:2147483647!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  min-height:30px!important;
-  padding:5px 9px!important;
-  font-size:10px!important;
-  line-height:1.1!important;
-  opacity:.96!important;
-}
-</style>
 
 
-<style id="sg-public-controls-final">
-/* SMART GEAR back icon: fixed at bottom-left, above the embedded TV. */
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
- position:fixed!important;top:auto!important;right:auto!important;
- bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;left:10px!important;
- transform:none!important;display:grid!important;place-items:center!important;
- width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;
- max-width:38px!important;max-height:38px!important;box-sizing:border-box!important;
- margin:0!important;padding:0!important;overflow:hidden!important;
- border-radius:50%!important;font-size:0!important;line-height:0!important;
- color:#fff!important;background:#073b50ee!important;border:1px solid #65e9db!important;
- box-shadow:0 3px 12px #0009!important;z-index:2147483647!important
-}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{
- display:block!important;width:19px!important;height:19px!important;
- fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;
- stroke-linecap:round!important;stroke-linejoin:round!important
-}
-</style>
+
+
 
 <!-- Robust TV back control: keep it outside the embedded iframe stacking context. -->
-<style id="sg-tv-back-outside-iframe">
-html body.sg-live-tv-theme #sgTvBackPublic{display:none!important;pointer-events:none!important}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
- display:grid!important;position:fixed!important;inset:auto auto calc(env(safe-area-inset-bottom,0px) + 12px) 12px!important;
- place-items:center!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
- max-width:40px!important;max-height:40px!important;margin:0!important;padding:0!important;transform:none!important;
- border:1px solid #65e9db!important;border-radius:50%!important;background:#073b50f2!important;color:#fff!important;
- box-shadow:0 3px 14px #000b!important;z-index:2147483647!important;opacity:1!important;visibility:visible!important;
- pointer-events:auto!important;touch-action:manipulation!important
-}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{
- display:block!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;
- stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important
-}
-</style>
-<script id="sg-tv-back-outside-iframe-script">
-(()=>{const back=document.getElementById('sgTvBackPublic');if(back&&back.parentElement!==document.body)document.body.appendChild(back);})();
-</script>
+
+
 <!-- Enforce bottom-left Back control position on the parent page. -->
-<script id="sg-tv-back-bottom-left-enforcer">
-(()=>{
- const back=document.getElementById('sgTvBackPublic');
- if(!back)return;
- if(back.parentElement!==document.body)document.body.appendChild(back);
- const apply=()=>{
-  const active=document.body.classList.contains('sg-torongo-fullscreen');
-  const set=(k,v)=>back.style.setProperty(k,v,'important');
-  if(!active){set('display','none');set('pointer-events','none');return;}
-  set('display','grid');set('position','fixed');set('top','auto');
-  set('right','auto');set('bottom','calc(env(safe-area-inset-bottom, 0px) + 12px)');
-  set('left','12px');set('inset','auto auto calc(env(safe-area-inset-bottom, 0px) + 12px) 12px');
-  set('transform','none');set('z-index','2147483647');
-  set('width','40px');set('height','40px');set('min-width','40px');set('min-height','40px');
-  set('max-width','40px');set('max-height','40px');set('margin','0');set('padding','0');
-  set('border-radius','50%');set('font-size','0');set('line-height','0');
-  set('align-items','center');set('justify-content','center');
-  set('visibility','visible');set('opacity','1');set('pointer-events','auto');
-  set('background','#073b50f2');set('border','1px solid #65e9db');set('color','#fff');
-  set('box-shadow','0 3px 14px #000b');
- };
- apply();
- new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
-})();
-</script>
+
 
 
 <!-- Final SMART GEAR Back button correction -->
-<style id="sg-back-button-final-correction">
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
- position:fixed!important;top:auto!important;right:auto!important;
- bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;
- left:12px!important;inset:auto auto calc(env(safe-area-inset-bottom,0px) + 12px) 12px!important;
- width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
- max-width:40px!important;max-height:40px!important;padding:0!important;margin:0!important;
- display:grid!important;place-items:center!important;transform:none!important;
- border-radius:50%!important;font-size:0!important;line-height:0!important;
- z-index:2147483647!important;pointer-events:auto!important;visibility:visible!important;
-}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{display:block!important;width:20px!important;height:20px!important}
-</style>
-<script id="sg-back-button-final-correction-script">
-(()=>{const b=document.getElementById('sgTvBackPublic');if(!b)return;
-if(b.parentElement!==document.body)document.body.appendChild(b);
-b.setAttribute('aria-label','SMART GEAR-এ ফিরে যান');b.title='Back';
-const apply=()=>{const on=document.body.classList.contains('sg-torongo-fullscreen');
-b.style.setProperty('display',on?'grid':'none','important');
-if(on){b.style.setProperty('position','fixed','important');b.style.setProperty('top','auto','important');b.style.setProperty('right','auto','important');b.style.setProperty('bottom','calc(env(safe-area-inset-bottom, 0px) + 12px)','important');b.style.setProperty('left','12px','important');b.style.setProperty('z-index','2147483647','important');}
-};
-apply();new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
-})();
-</script>
+
+
 
 
 
@@ -951,107 +852,98 @@ html body.sg-live-tv-theme:not(.sg-wifi-tv-fullscreen) #sgWifiSpeedIndicator{dis
 })();
 </script>
 
-<style id="sg-public-tv-remove-screen-edge-glow">
-html:has(body.sg-torongo-fullscreen),
-html:has(body.sg-torongo-fullscreen) body,
-body.sg-torongo-fullscreen,
-body.sg-torongo-fullscreen main,
-body.sg-torongo-fullscreen .live-tv-page,
-body.sg-torongo-fullscreen #sgPublicPanel,
-body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell,
-body.sg-torongo-fullscreen #sgTorongoFrame{
- outline:0!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;
-}
-body.sg-torongo-fullscreen:before,
-body.sg-torongo-fullscreen:after,
-body.sg-torongo-fullscreen main:before,
-body.sg-torongo-fullscreen main:after,
-body.sg-torongo-fullscreen .live-tv-page:before,
-body.sg-torongo-fullscreen .live-tv-page:after,
-body.sg-torongo-fullscreen #sgPublicPanel:before,
-body.sg-torongo-fullscreen #sgPublicPanel:after,
-body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell:before,
-body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell:after{
- content:none!important;display:none!important;border:0!important;outline:0!important;
- box-shadow:none!important;
-}
-</style>
 
-<style id="sg-public-tv-crop-embedded-edge">
-/* Clip the cyan rounded outline rendered by the embedded TorongoPlus page. */
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel,
-html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-shell{
- overflow:hidden!important;clip-path:inset(0)!important;
- border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
-}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
- position:absolute!important;inset:-18px!important;
- width:calc(100% + 36px)!important;height:calc(100% + 36px)!important;
- min-height:0!important;max-width:none!important;
- border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
-}
-</style>
+
+
 
 <!-- Removed conflicting Public TV top control bar; bottom 3D controls remain authoritative. -->
 
-<style id="sg-public-bottom-controls-3d">
-@keyframes sgPublicBackRgb3D{
- 0%,100%{border-color:#00f5ff;box-shadow:0 7px 0 #00566a,0 11px 22px #000c,0 0 20px #00f5ff}
- 25%{border-color:#ff35d3;box-shadow:0 7px 0 #68104f,0 11px 22px #000c,0 0 20px #ff35d3}
- 50%{border-color:#b5ff00;box-shadow:0 7px 0 #486600,0 11px 22px #000c,0 0 20px #b5ff00}
- 75%{border-color:#ff9d00;box-shadow:0 7px 0 #804600,0 11px 22px #000c,0 0 20px #ff9d00}
+
+
+
+
+
+<!-- Single authoritative Public TV controls and embedded-screen edge fix. WiFi TV is untouched. -->
+<style id="sg-public-tv-controls-authoritative">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;
+ box-shadow:none!important;overflow:hidden!important;background:#000!important;
 }
-@keyframes sgPublicSpeedPulse{0%,100%{filter:drop-shadow(0 0 3px #00f5ff);transform:translateY(0)}50%{filter:drop-shadow(0 0 9px #00f5ff);transform:translateY(-2px)}}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{
+ z-index:99991!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
+ position:absolute!important;inset:-16px!important;width:calc(100% + 32px)!important;
+ height:calc(100% + 32px)!important;min-height:0!important;max-width:none!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ outline:0!important;box-shadow:none!important;background:#000!important;
+}
 html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
  position:fixed!important;top:auto!important;left:16px!important;right:auto!important;
- bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;inset:auto auto calc(env(safe-area-inset-bottom,0px) + 16px) 16px!important;
- display:grid!important;place-items:center!important;width:58px!important;height:58px!important;
- min-width:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important;
- padding:0!important;margin:0!important;border:2px solid #00f5ff!important;border-radius:19px!important;
- color:#eaffff!important;background:linear-gradient(145deg,#12617a 0%,#092b49 48%,#041323 100%)!important;
- box-shadow:0 7px 0 #00566a,0 11px 22px #000c,0 0 20px #00f5ff!important;
- transform:perspective(650px) rotateX(10deg)!important;transform-style:preserve-3d!important;
- animation:sgPublicBackRgb3D 4s linear infinite!important;z-index:2147483647!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;
+ width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
+ max-width:58px!important;max-height:58px!important;box-sizing:border-box!important;
+ display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
+ border:2px solid #00f5ff!important;border-radius:0!important;
+ background:linear-gradient(145deg,#12617a,#092b49 48%,#041323)!important;
+ color:#eaffff!important;box-shadow:0 7px 0 #00566a,0 11px 22px #000c,0 0 20px #00f5ff!important;
+ transform:perspective(650px) rotateX(10deg)!important;
+ z-index:2147483647!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
 }
 html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic:before{content:none!important;display:none!important}
 html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{
  display:block!important;width:29px!important;height:29px!important;fill:none!important;
  stroke:currentColor!important;stroke-width:2.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
- filter:drop-shadow(0 2px 2px #0008)
 }
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic:active{transform:perspective(650px) rotateX(0deg) translateY(5px)!important}
 html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator{
  position:fixed!important;top:auto!important;left:88px!important;right:16px!important;
- bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;inset:auto 16px calc(env(safe-area-inset-bottom,0px) + 16px) 88px!important;
- display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;
- width:auto!important;max-width:none!important;height:58px!important;min-height:58px!important;max-height:58px!important;box-sizing:border-box!important;
- padding:7px 12px!important;border:1px solid #69ffe0!important;border-radius:16px!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;
+ display:flex!important;align-items:center!important;gap:10px!important;
+ width:auto!important;min-width:0!important;max-width:none!important;
+ height:58px!important;min-height:58px!important;max-height:58px!important;box-sizing:border-box!important;
+ margin:0!important;padding:7px 12px!important;border:1px solid #69ffe0!important;border-radius:16px!important;
  color:#eaffff!important;background:linear-gradient(145deg,rgba(5,47,65,.97),rgba(3,18,35,.98))!important;
  box-shadow:0 7px 0 #052d43,0 11px 22px #000b,0 0 16px #00dfc855!important;
- -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
  z-index:2147483647!important;pointer-events:none!important;overflow:hidden!important;
 }
 html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator .sg-wifi-speed-icon{
  display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;
  border-radius:10px!important;background:linear-gradient(145deg,#087f9b,#06364c)!important;
- color:#9ffff1!important;font-size:18px!important;animation:sgPublicSpeedPulse 2s ease-in-out infinite!important;
+ color:#9ffff1!important;font-size:18px!important;
 }
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator .sg-wifi-speed-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator strong{display:block!important;font-size:10px!important;line-height:1.15!important;color:#9ffff1!important;white-space:nowrap!important}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator small{display:block!important;font-size:12px!important;line-height:1.2!important;color:#fff!important;white-space:nowrap!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator .sg-wifi-speed-copy{
+ display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator strong{
+ display:block!important;font-size:10px!important;line-height:1.15!important;color:#9ffff1!important;white-space:nowrap!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator small{
+ display:block!important;font-size:12px!important;line-height:1.2!important;color:#fff!important;white-space:nowrap!important;
+}
+html body.sg-live-tv-theme:not(.sg-torongo-fullscreen) #sgTvBackPublic,
+html body.sg-live-tv-theme:not(.sg-torongo-fullscreen) #sgPublicSpeedIndicator{
+ display:none!important;pointer-events:none!important;
+}
 @media(max-width:380px){
- html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{left:12px!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important}
- html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator{left:76px!important;right:12px!important;height:54px!important;min-height:54px!important;max-height:54px!important;padding:6px 8px!important;gap:7px!important}
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
+  left:12px!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;
+  max-width:54px!important;max-height:54px!important;
+ }
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator{
+  left:76px!important;right:12px!important;height:54px!important;min-height:54px!important;max-height:54px!important;
+  padding:6px 8px!important;gap:7px!important;
+ }
  html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator strong{font-size:9px!important}
  html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator small{font-size:11px!important}
 }
 @media(prefers-reduced-motion:reduce){
- html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic,
- html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator .sg-wifi-speed-icon{animation:none!important}
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{transform:none!important}
 }
 </style>
-<script id="sg-public-bottom-controls-3d-script">
+<script id="sg-public-tv-controls-authoritative-script">
 (()=>{
  const init=()=>{
   const back=document.getElementById('sgTvBackPublic');
@@ -1065,8 +957,8 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator small{d
    speed.style.setProperty('display',active?'flex':'none','important');
    if(!active)return;
    const set=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,'important'));
-   set(back,{position:'fixed',top:'auto',left:'16px',right:'auto',bottom:'calc(env(safe-area-inset-bottom, 0px) + 16px)',inset:'auto auto calc(env(safe-area-inset-bottom, 0px) + 16px) 16px',width:'58px',height:'58px',minWidth:'58px',minHeight:'58px',maxWidth:'58px',maxHeight:'58px',padding:'0',margin:'0',border:'2px solid #00f5ff',borderRadius:'0px',background:'linear-gradient(145deg,#12617a 0%,#092b49 48%,#041323 100%)',color:'#eaffff',boxShadow:'0 7px 0 #00566a,0 11px 22px #000c,0 0 20px #00f5ff',transform:'perspective(650px) rotateX(10deg)',zIndex:'2147483647',visibility:'visible',opacity:'1',pointerEvents:'auto'});
-   set(speed,{position:'fixed',top:'auto',left:'88px',right:'16px',bottom:'calc(env(safe-area-inset-bottom, 0px) + 16px)',inset:'auto 16px calc(env(safe-area-inset-bottom, 0px) + 16px) 88px',width:'auto',maxWidth:'none',height:'58px',minHeight:'58px',maxHeight:'58px',boxSizing:'border-box',padding:'7px 12px',border:'1px solid #69ffe0',borderRadius:'16px',background:'linear-gradient(145deg,rgba(5,47,65,.97),rgba(3,18,35,.98))',color:'#eaffff',boxShadow:'0 7px 0 #052d43,0 11px 22px #000b,0 0 16px #00dfc855',zIndex:'2147483647',visibility:'visible',opacity:'1',pointerEvents:'none'});
+   set(back,{position:'fixed',top:'auto',left:'16px',right:'auto',bottom:'calc(env(safe-area-inset-bottom, 0px) + 16px)',width:'58px',height:'58px',minWidth:'58px',minHeight:'58px',maxWidth:'58px',maxHeight:'58px',padding:'0',margin:'0',boxSizing:'border-box',border:'2px solid #00f5ff',borderRadius:'0px',background:'linear-gradient(145deg,#12617a,#092b49 48%,#041323)',color:'#eaffff',boxShadow:'0 7px 0 #00566a,0 11px 22px #000c,0 0 20px #00f5ff',transform:'perspective(650px) rotateX(10deg)',zIndex:'2147483647',visibility:'visible',opacity:'1',pointerEvents:'auto'});
+   set(speed,{position:'fixed',top:'auto',left:'88px',right:'16px',bottom:'calc(env(safe-area-inset-bottom, 0px) + 16px)',height:'58px',minHeight:'58px',maxHeight:'58px',boxSizing:'border-box',padding:'7px 12px',border:'1px solid #69ffe0',borderRadius:'16px',background:'linear-gradient(145deg,rgba(5,47,65,.97),rgba(3,18,35,.98))',color:'#eaffff',zIndex:'2147483647',visibility:'visible',opacity:'1',pointerEvents:'none'});
   };
   apply();
   new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -1077,32 +969,5 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator small{d
 })();
 </script>
 
-<style id="sg-public-square-button-screen-edge-final">
-/* Final Public TV-only override: square back button and edge-to-edge video. */
-html body.sg-live-tv-theme.sg-torongo-fullscreen,
-html body.sg-live-tv-theme.sg-torongo-fullscreen main,
-html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-section,
-html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-page,
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel,
-html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-shell,
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
- border:0!important;outline:0!important;border-radius:0!important;
- box-shadow:none!important;
-}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
- background:#000!important;
-}
-html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
- width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
- max-width:58px!important;max-height:58px!important;box-sizing:border-box!important;
- border-radius:0!important;
-}
-@media(max-width:380px){
- html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
-  width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;
-  max-width:54px!important;max-height:54px!important;border-radius:0!important;
- }
-}
-</style>
 </body>
 </html>
