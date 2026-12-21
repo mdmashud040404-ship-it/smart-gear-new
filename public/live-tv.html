@@ -612,6 +612,49 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-tv-back#sgTvBackPublic{
  box-shadow:0 4px 18px #0008!important
 }
 
+
+/* Public TV: clean viewing layout — hide store navigation and unrelated page chrome only in Public TV mode. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen>header.top,
+html body.sg-live-tv-theme.sg-torongo-fullscreen>nav,
+html body.sg-live-tv-theme.sg-torongo-fullscreen main>.live-tv-section>.section-heading,
+html body.sg-live-tv-theme.sg-torongo-fullscreen main>.live-tv-section>.sg-tv-mode-switch{
+ display:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen main,
+html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-section,
+html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-page,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+ width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:#000!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+ min-height:100vh!important;min-height:100dvh!important;padding:54px 10px 14px!important;
+ overflow-y:auto!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-public-tv-intro{
+ display:block!important;margin:0 0 10px!important;padding:8px 4px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#fff!important;text-align:center!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-public-tv-intro strong{
+ display:block!important;color:#62ffe4!important;font-size:clamp(19px,4vw,27px)!important;
+ font-weight:950!important;letter-spacing:.5px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-tools,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-disclaimer,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-howto{
+ display:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-player{
+ margin:0 auto 12px!important;padding:8px!important;width:100%!important;max-width:1200px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicVideo{
+ width:100%!important;max-height:none!important;aspect-ratio:16/9!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels{
+ width:100%!important;max-width:1200px!important;margin:12px auto 0!important;
+}
+
 </style>
 
 
