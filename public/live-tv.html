@@ -377,7 +377,7 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
   <div class="sg-public-tv-intro"><strong>📶 SMART GEAR WIFI TV · IP TV</strong><span>আপনার WiFi নেটওয়ার্কের IP TV চ্যানেল</span></div>
   <section class="sg-local-tv-card" aria-label="SMART GEAR channel list">
     <div class="sg-local-tv-head"><span class="sg-local-tv-icon">📺</span><div><strong>SMART GEAR LIVE TV CHANNEL LIST</strong><small>নির্দিষ্ট Wi-Fi নেটওয়ার্কে সংযুক্ত থাকলে চ্যানেল তালিকা দেখুন</small></div><a href="http://172.19.17.28/" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খুলুন ↗</a></div>
-    <iframe class="sg-local-tv-frame" src="http://172.19.17.28/" title="SMART GEAR Live Channel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    <iframe class="sg-local-tv-frame" data-src="http://172.19.17.28/" title="SMART GEAR Live Channel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
     <p class="sg-local-tv-note">এই তালিকা দেখতে সংশ্লিষ্ট Wi-Fi নেটওয়ার্কে সংযুক্ত থাকতে হবে। HTTPS নিরাপত্তার কারণে ব্রাউজার তালিকাটি এমবেড করতে না পারলে “নতুন ট্যাবে খুলুন” চাপুন।</p>
   </section>
   </div>
@@ -385,7 +385,7 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
   <button type="button" class="sg-tv-back" id="sgTvBackPublic" aria-label="টিভি মেনুতে ফিরে যান" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button>
   <div id="sgPublicSpeedIndicator" class="sg-wifi-speed-indicator" role="status" aria-live="polite" title="লাইভ ইন্টারনেট ডাউনলোড স্পিড"><span class="sg-wifi-speed-icon" aria-hidden="true">◉</span><span class="sg-wifi-speed-copy"><strong id="sgPublicSpeedLabel">নেটওয়ার্ক দেখা হচ্ছে</strong><small id="sgPublicSpeedValue">স্পিড তথ্য লোড হচ্ছে</small></span></div>
   <section class="sg-torongo-shell" aria-label="SMART GEAR Public TV">
-    <iframe id="sgTorongoFrame" class="sg-torongo-frame" src="https://torongoplus.vercel.app/" title="SMART GEAR Public TV" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="sgTorongoFrame" class="sg-torongo-frame" data-src="https://torongoplus.vercel.app/" title="SMART GEAR Public TV" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </section>
   <div class="sg-public-tv-intro"><strong>🌐 SMART GEAR PUBLIC TV</strong><span>ফ্রি পাবলিক স্ট্রিম · মোবাইল ডাটা ও যেকোনো Wi-Fi দিয়ে দেখুন</span></div>
   <div class="sg-public-howto"><b>▶️ দেখার সহজ নিয়ম</b><span>১) নিচের তালিকা থেকে চ্যানেল চাপুন</span><span>২) প্লেয়ারে Play চাপুন</span><span>৩) ফুলস্ক্রিন করতে ভিডিওর Fullscreen আইকন চাপুন</span></div>
@@ -519,7 +519,7 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
 @media(max-width:520px){.sg-tv-mode-switch{gap:8px}.sg-tv-mode-btn{min-height:68px;padding:9px 7px;font-size:13px;border-radius:13px}}
 </style>
 <script id="sg-tv-mode-switch">
-(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';wifiPanel.classList.toggle('sg-wifi-fullscreen',which==='wifi');document.body.classList.toggle('sg-wifi-tv-fullscreen',which==='wifi');document.body.classList.toggle('sg-torongo-fullscreen',which==='public');wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));if(which==='wifi'){requestAnimationFrame(()=>document.getElementById('sgWifiPanel')?.scrollTo(0,0));}if(which==='public'){requestAnimationFrame(()=>document.getElementById('sgTorongoFrame')?.focus({preventScroll:true}));}}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
+(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function loadFrame(frame){if(frame&&!frame.getAttribute('src')){const url=frame.dataset.src;if(url)frame.setAttribute('src',url);}}function unloadFrame(frame){if(frame&&frame.hasAttribute('src')){frame.dataset.src=frame.getAttribute('src');frame.removeAttribute('src');}}function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';wifiPanel.classList.toggle('sg-wifi-fullscreen',which==='wifi');document.body.classList.toggle('sg-wifi-tv-fullscreen',which==='wifi');document.body.classList.toggle('sg-torongo-fullscreen',which==='public');wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));if(which==='wifi'){unloadFrame(document.getElementById('sgTorongoFrame'));loadFrame(document.querySelector('.sg-local-tv-frame'));requestAnimationFrame(()=>document.getElementById('sgWifiPanel')?.scrollTo(0,0));}else if(which==='public'){unloadFrame(document.querySelector('.sg-local-tv-frame'));loadFrame(document.getElementById('sgTorongoFrame'));requestAnimationFrame(()=>document.getElementById('sgTorongoFrame')?.focus({preventScroll:true}));}else{unloadFrame(document.querySelector('.sg-local-tv-frame'));unloadFrame(document.getElementById('sgTorongoFrame'));}}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
 </script>
 
 
@@ -1091,5 +1091,57 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
  border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
 }
 </style>
-</style
+
+<style id="sg-public-controls-one-row-final">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{
+ position:fixed!important;left:14px!important;right:14px!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;top:auto!important;
+ display:flex!important;align-items:stretch!important;gap:10px!important;
+ height:56px!important;z-index:2147483647!important;box-sizing:border-box!important;
+ pointer-events:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{
+ position:relative!important;inset:auto!important;flex:0 0 56px!important;
+ width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;
+ max-width:56px!important;max-height:56px!important;margin:0!important;padding:0!important;
+ transform:perspective(600px) rotateX(8deg)!important;pointer-events:auto!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{
+ position:relative!important;inset:auto!important;flex:1 1 0!important;
+ width:auto!important;min-width:0!important;max-width:none!important;
+ height:56px!important;min-height:56px!important;max-height:56px!important;
+ margin:0!important;box-sizing:border-box!important;pointer-events:none!important;
+}
+@media(max-width:380px){
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{left:9px!important;right:9px!important;gap:8px!important;height:52px!important}
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{flex-basis:52px!important;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important}
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{height:52px!important;min-height:52px!important;max-height:52px!important}
+}
+</style>
+<script id="sg-public-controls-one-row-final-script">
+(()=>{
+ const init=()=>{
+  const back=document.getElementById('sgTvBackPublic'),speed=document.getElementById('sgPublicSpeedIndicator');
+  if(!back||!speed||document.getElementById('sgPublicControlsBar'))return;
+  const bar=document.createElement('div');bar.id='sgPublicControlsBar';
+  document.body.appendChild(bar);bar.append(back,speed);
+  const apply=()=>{
+   const active=document.body.classList.contains('sg-torongo-fullscreen');
+   bar.style.setProperty('display',active?'flex':'none','important');
+   if(active){
+    bar.style.setProperty('position','fixed','important');
+    bar.style.setProperty('left','14px','important');bar.style.setProperty('right','14px','important');
+    bar.style.setProperty('bottom','calc(env(safe-area-inset-bottom, 0px) + 14px)','important');
+    bar.style.setProperty('top','auto','important');bar.style.setProperty('height','56px','important');
+    bar.style.setProperty('align-items','stretch','important');bar.style.setProperty('gap','10px','important');
+    bar.style.setProperty('z-index','2147483647','important');bar.style.setProperty('pointer-events','none','important');
+   }
+  };
+  apply();new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',apply);window.addEventListener('pageshow',apply);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body></html>
