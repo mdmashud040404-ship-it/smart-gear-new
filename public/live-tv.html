@@ -1077,5 +1077,18 @@ body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell:after{
  content:none!important;display:none!important;border:0!important;outline:0!important;
  box-shadow:none!important;
 }
+
+<style id="sg-public-tv-crop-embedded-edge">
+/* Crop the thin cyan rounded edge coming from the embedded TorongoPlus page. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-shell{
+ overflow:hidden!important;clip-path:inset(0)!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
+ position:absolute!important;inset:-5px!important;
+ width:calc(100% + 10px)!important;height:calc(100% + 10px)!important;
+ min-height:0!important;max-width:none!important;
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+}
+</style>
 </style>
 </body></html>
