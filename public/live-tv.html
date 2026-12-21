@@ -375,7 +375,7 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
     <video id="sgPublicVideo" controls playsinline preload="none" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Crect width='1280' height='720' fill='%23031322'/%3E%3Ctext x='50%25' y='48%25' fill='%2355ffe0' font-size='64' text-anchor='middle' font-family='Arial'%3ESMART GEAR%3C/text%3E%3Ctext x='50%25' y='60%25' fill='white' font-size='34' text-anchor='middle' font-family='Arial'%3EPUBLIC TV%3C/text%3E%3C/svg%3E"></video>
     <p id="sgPublicStatus" role="status">একটি চ্যানেল বেছে নিন। প্রথমবার চালু হতে কয়েক সেকেন্ড লাগতে পারে।</p>
   </div>
-  <div class="sg-public-tools"><input id="sgPublicSearch" type="search" placeholder="🔎 চ্যানেলের নাম লিখে খুঁজুন..." aria-label="চ্যানেল খুঁজুন"><select id="sgPublicFilter" aria-label="ক্যাটাগরি"><option value="all">সব চ্যানেল</option><option value="news">সংবাদ</option><option value="entertainment">বিনোদন</option><option value="sports">খেলাধুলা</option><option value="music">গান</option><option value="other">অন্যান্য</option><option value="international">আন্তর্জাতিক</option><option value="documentary">ডকুমেন্টারি</option></select></div>
+  <div class="sg-public-tools"><input id="sgPublicSearch" type="search" placeholder="🔎 চ্যানেলের নাম লিখে খুঁজুন..." aria-label="চ্যানেল খুঁজুন"><select id="sgPublicFilter" aria-label="ক্যাটাগরি"><option value="all">সব চ্যানেল</option><option value="news">সংবাদ</option><option value="entertainment">বিনোদন</option><option value="sports">খেলাধুলা</option><option value="music">গান</option><option value="other">অন্যান্য</option><option value="international">আন্তর্জাতিক</option><option value="documentary">ডকুমেন্টারি</option><option value="kids">শিশুদের</option></select></div>
   <div class="sg-public-channel-grid" id="sgPublicChannels">
     <button type="button" class="sg-public-channel" data-name="Ananda TV" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8">📺 <span>Ananda TV</span></button>
     <button type="button" class="sg-public-channel" data-name="ATN Bangla" data-group="entertainment" data-url="https://tvsen5.aynaott.com/atnbangla/index.m3u8">📺 <span>ATN Bangla</span></button>
@@ -428,7 +428,7 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
     <button type="button" class="sg-public-channel" data-name="BTV Chattogram Official" data-group="other" data-url="https://www.btvlive.gov.bd/channel/BTV-Chattogram">🇧🇩 <span>BTV Chattogram</span></button>
     <button type="button" class="sg-public-channel" data-name="Sangsad TV Official" data-group="other" data-url="https://www.btvlive.gov.bd/channel/Sangsad-Television">🇧🇩 <span>Sangsad TV</span></button>
       <button type="button" class="sg-public-channel" data-name="Gazi TV" data-group="sports" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8">🏏 <span>Gazi TV</span></button>
-    <button type="button" class="sg-public-channel" data-name="Duronto TV" data-group="entertainment" data-url="https://tvsen6.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.m3u8">🧒 <span>Duronto TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Duronto TV" data-group="kids" data-url="https://tvsen6.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.m3u8">🧒 <span>Duronto TV</span></button>
     <button type="button" class="sg-public-channel" data-name="Deshi TV" data-group="entertainment" data-url="https://deshitv.deshitv24.net/live/myStream/playlist.m3u8">🇧🇩 <span>Deshi TV</span></button>
     <button type="button" class="sg-public-channel" data-name="NTV" data-group="entertainment" data-url="https://tvsen5.aynaott.com/xV4jEKf3D9zc/index.m3u8">📺 <span>NTV</span></button>
 </div>
@@ -1006,9 +1006,11 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
  const sources=[
   'us','uk','in','ca','au','pk','de','fr','jp','kr','br'
  ].map(code=>'https://iptv-org.github.io/iptv/countries/'+code+'.m3u');
+ sources.push('https://iptv-org.github.io/iptv/categories/kids.m3u');
  const existing=new Set([...grid.querySelectorAll('.sg-public-channel')].map(x=>(x.dataset.name||'').toLowerCase()));
  const category=(s)=>{
   const v=(s||'').toLowerCase();
+  if(/kids|child|cartoon|animation|family/.test(v))return 'kids';
   if(/news|business/.test(v))return 'news';
   if(/sport/.test(v))return 'sports';
   if(/music/.test(v))return 'music';
@@ -1151,6 +1153,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
  <button type="button" data-category="music">গান <span>0</span></button>
  <button type="button" data-category="international">আন্তর্জাতিক <span>0</span></button>
  <button type="button" data-category="documentary">ডকুমেন্টারি <span>0</span></button>
+ <button type="button" data-category="kids">🧒 শিশুদের <span>0</span></button>
  <button type="button" data-category="other">অন্যান্য <span>0</span></button>
 </div>
 <script id="sg-public-tv-category-system">
