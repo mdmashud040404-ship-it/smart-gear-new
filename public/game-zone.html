@@ -44,7 +44,7 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.gam
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
- const oldChoose=choose, oldStart=$('#start').onclick, threeGames=['runner3d','space3d','ball3d'];
+ const oldChoose=choose, oldStart=$('#start').onclick, oldPause=$('#pause').onclick, threeGames=['runner3d','space3d','ball3d'];
  let renderer,scene,camera,clock,player,road,obstacles=[],stars=[],anim=0,active=false,lane=0,score3=0,speed=1,mode='runner3d',moveX=0;
  const host=$('#threeStage');
  const titles={runner3d:'🏃 3D Neon Runner',space3d:'🚀 3D Space Pilot',ball3d:'⚽ 3D Ball Rush'};
@@ -53,7 +53,7 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.gam
   if(!renderer){
    scene=new THREE.Scene();scene.background=new THREE.Color(0x06152c);scene.fog=new THREE.Fog(0x06152c,18,75);
    camera=new THREE.PerspectiveCamera(65,1,.1,120);camera.position.set(0,5,10);
-   renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;host.appendChild(renderer.domElement);
+   renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';host.appendChild(renderer.domElement);
    scene.add(new THREE.HemisphereLight(0x9edcff,0x17203d,1.5));
    const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-4,9,7);light.castShadow=true;scene.add(light);
    const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0x0b2442,roughness:.8}));floor.rotation.x=-Math.PI/2;floor.position.y=-.55;floor.position.z=-30;floor.receiveShadow=true;scene.add(floor);
@@ -95,7 +95,7 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.gam
  function enhancedChoose(g){if(!threeGames.includes(g)){active=false;oldChoose(g);host.classList.add('hidden');return;}stop();game=g;document.querySelectorAll('.pick').forEach(b=>b.classList.toggle('active',b.dataset.game===g));$('#gameTitle').textContent=titles[g];showStage('snake');host.classList.remove('hidden');$('#board').classList.add('hidden');['memory','ttt','grid2048'].forEach(id=>$('#'+id).classList.add('hidden'));$('#controls').classList.remove('hidden');$('#pause').classList.remove('hidden');$('#hint').textContent='3D গেম প্রস্তুত হচ্ছে…';start3d();}
  choose=enhancedChoose;
  $('#start').onclick=()=>{if(threeGames.includes(game)){start3d();return;}oldStart()};
- $('#pause').addEventListener('click',()=>{if(threeGames.includes(game)){active=!active;if(active){clock.getDelta();$('#pause').textContent='Ⅱ বিরতি';let resume=()=>{if(!active)return;anim=requestAnimationFrame(resume);renderer.render(scene,camera)};resume()}else{cancelAnimationFrame(anim);$('#pause').textContent='▶ চালু'} }});
+ $('#pause').onclick=()=>{if(!threeGames.includes(game)){oldPause();return;}active=!active;if(active){clock.getDelta();$('#pause').textContent='Ⅱ বিরতি';let resume=()=>{if(!active)return;anim=requestAnimationFrame(resume);renderer.render(scene,camera)};resume();}else{cancelAnimationFrame(anim);$('#pause').textContent='▶ চালু';}};
  document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{if(!threeGames.includes(game))return;const d=b.dataset.dir;if(d==='left')lane=Math.max(-1,lane-1),moveX=Math.max(-3,moveX-1.1);if(d==='right')lane=Math.min(1,lane+1),moveX=Math.min(3,moveX+1.1);if(d==='up')moveX=0;}));
  document.addEventListener('keydown',e=>{if(!threeGames.includes(game))return;if(e.key==='ArrowLeft'||e.key==='a')lane=Math.max(-1,lane-1),moveX=Math.max(-3,moveX-1.1);if(e.key==='ArrowRight'||e.key==='d')lane=Math.min(1,lane+1),moveX=Math.min(3,moveX+1.1);});
  host.addEventListener('touchstart',e=>{host.dataset.touchx=e.touches[0].clientX},{passive:true});host.addEventListener('touchend',e=>{if(!threeGames.includes(game))return;let dx=e.changedTouches[0].clientX-Number(host.dataset.touchx||0);if(Math.abs(dx)>20){if(dx<0)lane=Math.max(-1,lane-1),moveX=Math.max(-3,moveX-1.1);else lane=Math.min(1,lane+1),moveX=Math.min(3,moveX+1.1);}},{passive:true});
