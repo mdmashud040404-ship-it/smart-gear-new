@@ -16,7 +16,9 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ProgressBar progress;
 
-    private static final String HOME = "https://smart-gear-new.vercel.app/";
+    private static final String HOME = BuildConfig.ADMIN_ONLY
+        ? "https://smart-gear-new.vercel.app/admin.html"
+        : "https://smart-gear-new.vercel.app/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,9 +48,6 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                String host = request.getUrl().getHost();
-                if (host != null && (host.equals("smart-gear-new.vercel.app") ||
-                    host.endsWith(".vercel.app"))) return false;
                 return false;
             }
 
