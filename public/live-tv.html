@@ -813,41 +813,56 @@ apply();new MutationObserver(apply).observe(document.body,{attributes:true,attri
  const icon=document.querySelector('#sgWifiSpeedIndicator .sg-wifi-speed-icon');
  const panel=document.getElementById('sgWifiPanel');
  if(!label||!value||!panel)return;
- let previous=null,busy=false,timer=null,lastTrend='';
+ let previous=null,busy=false,timer=null,activeLast=false;
  const active=()=>!panel.hidden&&document.body.classList.contains('sg-wifi-tv-fullscreen');
- const setOffline=()=>{label.textContent='ইন্টারনেট সংযোগ নেই';value.textContent='Offline';if(icon)icon.textContent='×';};
+ const setOffline=()=>{
+  label.textContent='ইন্টারনেট ডাউনলোড স্পিড';
+  value.textContent='ইন্টারনেট সংযোগ নেই';
+  if(icon)icon.textContent='×';
+ };
  async function measure(){
-  if(busy||!active())return;
+  if(busy||!active()||document.hidden)return;
   if(navigator.onLine===false){setOffline();return;}
   busy=true;
   const began=performance.now();
   try{
-   const response=await fetch('https://speed.cloudflare.com/__down?bytes=65536&t='+Date.now(),{cache:'no-store',mode:'cors'});
+   const response=await fetch('https://speed.cloudflare.com/__down?bytes=1000000&t='+Date.now(),{cache:'no-store',mode:'cors'});
    if(!response.ok)throw new Error('Speed test unavailable');
    const data=await response.arrayBuffer();
-   const elapsed=Math.max((performance.now()-began)/1000,0.05);
+   const elapsed=(performance.now()-began)/1000;
+   if(!data.byteLength||elapsed<=0)throw new Error('Invalid speed sample');
    const mbps=(data.byteLength*8)/(elapsed*1000000);
    const trend=previous===null?'•':mbps>previous*1.08?'▲':mbps<previous*0.92?'▼':'→';
-   lastTrend=trend;
-   label.textContent='LIVE DOWNLOAD SPEED';
-   value.textContent=mbps.toFixed(2)+' Mbps  '+trend+'  · মাপা স্পিড';
+   label.textContent='ইন্টারনেট ডাউনলোড স্পিড';
+   value.textContent=mbps.toFixed(2)+' Mbps  '+trend+' · লাইভ মাপ';
    if(icon)icon.textContent=trend;
    previous=mbps;
   }catch(e){
-   const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-   const down=conn&&Number.isFinite(Number(conn.downlink))?Number(conn.downlink):null;
-   label.textContent=navigator.onLine===false?'ইন্টারনেট সংযোগ নেই':'লাইভ স্পিড পরীক্ষা হচ্ছে';
-   value.textContent=down!==null?'আনুমানিক '+down.toFixed(1)+' Mbps · পুনরায় চেষ্টা হচ্ছে':'স্পিড পরীক্ষা করা যাচ্ছে না · পুনরায় চেষ্টা হচ্ছে';
+   label.textContent='ইন্টারনেট ডাউনলোড স্পিড';
+   value.textContent=navigator.onLine===false?'ইন্টারনেট সংযোগ নেই':'এই মুহূর্তে স্পিড মাপা যাচ্ছে না';
    if(icon)icon.textContent='◉';
   }finally{busy=false;}
  }
- function schedule(){if(timer)clearInterval(timer);measure();timer=setInterval(measure,5000);}
- schedule();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active())measure();});
- window.addEventListener('online',measure);
+ function stop(){
+  if(timer){clearInterval(timer);timer=null;}
+  activeLast=false;
+ }
+ function start(){
+  if(timer)return;
+  activeLast=true;
+  measure();
+  timer=setInterval(measure,8000);
+ }
+ function sync(){
+  if(active()&&!document.hidden)start();
+  else stop();
+ }
+ sync();
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('online',()=>{if(active())measure();});
  window.addEventListener('offline',setOffline);
- new MutationObserver(()=>{if(active())measure();}).observe(panel,{attributes:true,attributeFilter:['hidden','class']});
- new MutationObserver(()=>{if(active())measure();}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['hidden','class']});
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 
