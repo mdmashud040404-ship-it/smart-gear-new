@@ -54,11 +54,12 @@ document.getElementById(ownerMode?'login':'customerLogin')?.addEventListener('cl
 document.getElementById(ownerMode?'signup':'customerSignup')?.addEventListener('click',()=>act('signup'));
 document.getElementById('forgot')?.addEventListener('click',async()=>{
  if(!client){show('Supabase সেটআপ পাওয়া যায়নি।');return}
- if(!ownerMode){show('এই সুবিধাটি শুধু Owner-এর জন্য।');return}
- const email=document.getElementById('email')?.value.trim()||'';
- if(!email){show('আগে Owner ইমেইল লিখুন।');return}
+ const email=(ownerMode?document.getElementById('email')?.value:document.getElementById('customerEmail')?.value)?.trim()||'';
+ if(!email){show('আগে আপনার Gmail / ইমেইল লিখুন।');return}
  try{
-  const r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/update-password.html'});
+  const recoveryUrl=new URL('/update-password.html',location.origin);
+  if(ownerMode)recoveryUrl.searchParams.set('owner','1');
+  const r=await client.auth.resetPasswordForEmail(email,{redirectTo:recoveryUrl.toString()});
   if(r.error){const detail=String(r.error.message||'').toLowerCase();show(detail.includes('rate limit')||detail.includes('email rate')?'ইমেইল পাঠানোর সীমা শেষ হয়েছে। কিছুক্ষণ অপেক্ষা করুন।':'রিকভারি ইমেইল পাঠানো যায়নি: '+r.error.message)}
   else show('পাসওয়ার্ড পরিবর্তনের নিরাপদ লিংক পাঠানো হয়েছে। Inbox ও Spam দেখুন।');
  }catch(e){show('রিকভারি ইমেইল পাঠাতে সমস্যা হয়েছে।')}
