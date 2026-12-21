@@ -1018,7 +1018,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
   if(/movie|entertainment|series|show/.test(v))return 'entertainment';
   return 'international';
  };
- const parse=(playlist)=>{
+ const parse=(playlist,sourceUrl='')=>{
   const lines=playlist.split(/\r?\n/);let meta='';let added=0;
   for(const raw of lines){
    const line=raw.trim();
@@ -1029,9 +1029,11 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
    if(!/^https:\/\//i.test(url)||! /\.(m3u8?|mp4)(\?|$)/i.test(url)||!name||existing.has(name.toLowerCase()))continue;
    if(/\b(adult|xxx|18\+)\b/i.test(name))continue;
    const groupMatch=info.match(/group-title="([^"]+)"/i);
+   const isKidsSource=/\/categories\/kids\.m3u(?:$|\?)/i.test(sourceUrl);
    const button=document.createElement('button');
    button.type='button';button.className='sg-public-channel';
-   button.dataset.name=name;button.dataset.group=category(groupMatch?.[1]||'');
+   button.dataset.name=name;
+   button.dataset.group=isKidsSource?'kids':category((groupMatch?.[1]||'')+' '+name);
    button.dataset.url=url;button.textContent='🌐 ';
    const span=document.createElement('span');span.textContent=name;button.appendChild(span);
    grid.appendChild(button);existing.add(name.toLowerCase());added++;
@@ -1047,11 +1049,11 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
    try{
     const response=await fetch(url,{cache:'no-store',signal:controller.signal});
     if(!response.ok)throw new Error('HTTP '+response.status);
-    return await response.text();
+    return {url,playlist:await response.text()};
    }finally{clearTimeout(timer);}
   }));
   results.forEach(result=>{
-   if(result.status==='fulfilled'){ok++;total+=parse(result.value);}
+   if(result.status==='fulfilled'){ok++;total+=parse(result.value.playlist,result.value.url);}
   });
   if(search)search.dispatchEvent(new Event('input',{bubbles:true}));
   if(status)status.textContent=total
