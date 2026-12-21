@@ -427,6 +427,11 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
     <button type="button" class="sg-public-channel" data-name="BTV News Official" data-group="news" data-url="https://www.btvlive.gov.bd/channel/BTV-News">🇧🇩 <span>BTV News Official</span></button>
     <button type="button" class="sg-public-channel" data-name="BTV Chattogram Official" data-group="other" data-url="https://www.btvlive.gov.bd/channel/BTV-Chattogram">🇧🇩 <span>BTV Chattogram</span></button>
     <button type="button" class="sg-public-channel" data-name="Sangsad TV Official" data-group="other" data-url="https://www.btvlive.gov.bd/channel/Sangsad-Television">🇧🇩 <span>Sangsad TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Deshi TV" data-group="entertainment" data-url="https://deshitv.deshitv24.net/live/myStream/playlist.m3u8">🇧🇩 <span>Deshi TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Duronto TV" data-group="entertainment" data-url="https://tvsen6.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.m3u8">🧒 <span>Duronto TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Gazi TV" data-group="sports" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/gazibdz.stream/live-orgin/gazibdz.stream/playlist.m3u8">🏏 <span>Gazi TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="NTV" data-group="entertainment" data-url="https://tvsen5.aynaott.com/xV4jEKf3D9zc/index.m3u8">📺 <span>NTV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Rajdhani TV" data-group="news" data-url="https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8">📰 <span>Rajdhani TV</span></button>
   </div>
   <p class="sg-public-disclaimer">এই প্লেয়ার প্রকাশ্যে তালিকাভুক্ত ফ্রি স্ট্রিম ও কিছু সম্প্রচারকের অফিসিয়াল লাইভ পেজ ব্যবহার করে; SMART GEAR ভিডিও হোস্ট করে না। স্ট্রিম বন্ধ, অঞ্চল-সীমাবদ্ধ বা এমবেডে বাধা থাকলে নাও চলতে পারে। BTV-এর অফিসিয়াল পেজ নতুন ট্যাবে খুলবে। <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener noreferrer">IPTV তালিকার উৎস</a> · <a href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener noreferrer">Free-TV তালিকার উৎস</a> · <a href="https://www.btvlive.gov.bd/" target="_blank" rel="noopener noreferrer">BTV অফিসিয়াল</a></p>
   </div>
@@ -2190,55 +2195,49 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
 </style>
 
 
-<!-- SMART GEAR PUBLIC TV: category quick filters (additive; existing controls retained) -->
+<!-- SMART GEAR PUBLIC TV: category quick filters -->
 <style id="sg-public-tv-category-system">
-#sgPublicCategoryChips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:2px 0}
-#sgPublicCategoryChips button{border:1px solid #328c91;border-radius:999px;padding:8px 13px;background:#092b43;color:#eafffb;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer}
-#sgPublicCategoryChips button.active{background:linear-gradient(120deg,#087f86,#3155a0);border-color:#8affeb;color:#fff;box-shadow:0 0 0 2px #43e8d044}
+#sgPublicCategoryChips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 12px!important;padding:8px 2px!important;min-height:36px!important;visibility:visible!important;opacity:1!important}
+#sgPublicCategoryChips button{display:inline-flex!important;align-items:center!important;border:1px solid #328c91!important;border-radius:999px!important;padding:8px 13px!important;background:#092b43!important;color:#eafffb!important;font-family:inherit!important;font-size:12px!important;font-weight:700!important;line-height:1.2!important;cursor:pointer!important}
+#sgPublicCategoryChips button.active{background:linear-gradient(120deg,#087f86,#3155a0)!important;border-color:#8affeb!important;color:#fff!important}
 #sgPublicCategoryChips button span{opacity:.8;margin-left:4px}
 </style>
+<div id="sgPublicCategoryChips" role="group" aria-label="চ্যানেলের ক্যাটাগরি">
+ <button type="button" data-category="all">সব চ্যানেল <span>0</span></button>
+ <button type="button" data-category="news">সংবাদ <span>0</span></button>
+ <button type="button" data-category="entertainment">বিনোদন <span>0</span></button>
+ <button type="button" data-category="sports">খেলাধুলা <span>0</span></button>
+ <button type="button" data-category="music">গান <span>0</span></button>
+ <button type="button" data-category="international">আন্তর্জাতিক <span>0</span></button>
+ <button type="button" data-category="documentary">ডকুমেন্টারি <span>0</span></button>
+ <button type="button" data-category="other">অন্যান্য <span>0</span></button>
+</div>
 <script id="sg-public-tv-category-system">
 (()=>{
  const grid=document.getElementById('sgPublicChannels');
  const select=document.getElementById('sgPublicFilter');
  const search=document.getElementById('sgPublicSearch');
- if(!grid||!select||!search)return;
- const options=[
-  ['all','সব চ্যানেল'],['news','সংবাদ'],['entertainment','বিনোদন'],
-  ['sports','খেলাধুলা'],['music','গান'],['international','আন্তর্জাতিক'],
-  ['documentary','ডকুমেন্টারি'],['other','অন্যান্য']
- ];
- const bar=document.createElement('div');
- bar.id='sgPublicCategoryChips';
- bar.setAttribute('aria-label','চ্যানেলের ক্যাটাগরি');
- bar.setAttribute('role','group');
- grid.parentNode.insertBefore(bar,grid);
- const buttons=new Map();
- options.forEach(([value,label])=>{
-  const b=document.createElement('button');
-  b.type='button';b.dataset.category=value;
-  b.innerHTML=label+' <span>0</span>';
-  b.addEventListener('click',()=>{
-   select.value=value;
-   select.dispatchEvent(new Event('change',{bubbles:true}));
-   setActive(value);
-  });
-  bar.appendChild(b);buttons.set(value,b);
- });
+ const bar=document.getElementById('sgPublicCategoryChips');
+ if(!grid||!select||!search||!bar)return;
+ const buttons=[...bar.querySelectorAll('button[data-category]')];
  function setActive(value){
-  buttons.forEach((b,k)=>{b.classList.toggle('active',k===value);b.setAttribute('aria-pressed',k===value?'true':'false');});
+  buttons.forEach(b=>{const active=b.dataset.category===value;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});
  }
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  select.value=b.dataset.category;
+  select.dispatchEvent(new Event('change',{bubbles:true}));
+  setActive(b.dataset.category);
+ }));
  function refreshCounts(){
   const cards=[...grid.querySelectorAll('.sg-public-channel')];
   const counts={all:cards.length};
   cards.forEach(card=>{const key=card.dataset.group||'other';counts[key]=(counts[key]||0)+1;});
-  buttons.forEach((b,k)=>{const n=b.querySelector('span');if(n)n.textContent=counts[k]||0;});
+  buttons.forEach(b=>{const n=b.querySelector('span');if(n)n.textContent=counts[b.dataset.category]||0;});
   setActive(select.value||'all');
  }
  select.addEventListener('change',()=>setActive(select.value));
  search.addEventListener('input',refreshCounts);
- const observer=new MutationObserver(refreshCounts);
- observer.observe(grid,{childList:true});
+ new MutationObserver(refreshCounts).observe(grid,{childList:true});
  refreshCounts();
 })();
 </script>
