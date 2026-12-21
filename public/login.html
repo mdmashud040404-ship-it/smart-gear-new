@@ -19,6 +19,7 @@
         <h1 id="loginTitle">আপনার অ্যাকাউন্টে লগইন করুন</h1>
         <p>সহজে ও নিরাপদে কেনাকাটা চালিয়ে যেতে লগইন করুন।</p>
       </div>
+      <div id="ownerRecoveryInfo" class="login-message" hidden>SMART GEAR Owner Recovery: নিজের Owner অ্যাকাউন্টের ইমেইল দিয়ে লগইন করুন। পাসওয়ার্ড মনে না থাকলে ইমেইল ঘরে ঠিকানা লিখে নিচের “Owner Recovery” বাটনে চাপুন। ইমেইলে আসা নিরাপদ লিংক দিয়ে প্রবেশাধিকার পুনরুদ্ধার করুন।
 
       <div class="auth-providers">
         <button id="googleLogin" type="button" class="auth-google"><span class="provider-symbol">G</span><span>Google দিয়ে চালিয়ে যান</span></button>
@@ -47,7 +48,7 @@
         <input id="password" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
         <button id="login" type="button">লগইন</button>
         <button id="signup" type="button" class="email-secondary">নতুন অ্যাকাউন্ট তৈরি</button>
-        <button id="forgot" type="button" class="email-link">পাসওয়ার্ড ভুলে গেছেন?</button>
+        <button id="forgot" type="button" class="email-link">Owner Recovery / পাসওয়ার্ড ভুলে গেছেন?</button>
       </details>
 
       <p id="msg" class="login-message muted" role="status" aria-live="polite"></p>
@@ -57,6 +58,14 @@
   </main>
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js"></script>
+  <script>
+  if(new URLSearchParams(location.search).get('owner')==='1'){
+    document.getElementById('ownerRecoveryInfo').hidden=false;
+    document.getElementById('loginTitle').textContent='SMART GEAR Owner Access';
+    document.querySelector('.login-welcome p').textContent='Owner হিসেবে নিরাপদে প্রবেশ করুন অথবা Owner Recovery ব্যবহার করুন।';
+    document.querySelector('.email-login').open=true;
+  }
+</script>
+<script src="auth.js"></script>
 </body>
 </html>
