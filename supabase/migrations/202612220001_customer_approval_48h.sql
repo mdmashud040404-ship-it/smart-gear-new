@@ -1,7 +1,7 @@
 -- SMART GEAR customer approval workflow
 -- Existing accounts remain approved; newly created accounts start pending.
 alter table public.profiles
-  add column if not exists approval_status text not null default 'pending',
+  add column if not exists approval_status text not null default 'approved',
   add column if not exists approved_at timestamptz,
   add column if not exists rejected_at timestamptz;
 
@@ -27,6 +27,13 @@ drop policy if exists "Customers can view their own profile" on public.customer_
 create policy "Customers can view their own profile"
 on public.customer_profiles for select to authenticated
 using (auth.uid()=user_id);
+
+-- Backfill IDs for existing approved customers only; never replace an existing ID.
+insert into public.customer_profiles(user_id,customer_id)
+select p.id,'SG-'||lpad(nextval('public.customer_id_seq')::text,6,'0')
+from public.profiles p
+left join public.customer_profiles cp on cp.user_id=p.id
+where p.role='customer' and p.approval_status='approved' and cp.user_id is null;
 
 -- Stop assigning a customer ID automatically at signup.
 drop trigger if exists on_auth_user_created_customer_profile on auth.users;
