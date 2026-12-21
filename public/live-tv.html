@@ -2219,6 +2219,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
  const search=document.getElementById('sgPublicSearch');
  const bar=document.getElementById('sgPublicCategoryChips');
  if(!grid||!select||!search||!bar)return;
+ grid.parentNode.insertBefore(bar,grid);
  const buttons=[...bar.querySelectorAll('button[data-category]')];
  function setActive(value){
   buttons.forEach(b=>{const active=b.dataset.category===value;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});
