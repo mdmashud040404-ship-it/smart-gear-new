@@ -1184,5 +1184,14 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
 })();
 </script>
 
+<style id="sg-live-tv-menu-visibility-fix">
+/* Keep the two TV mode choices visible on the landing screen. */
+html body.sg-live-tv-theme .sg-tv-mode-switch:not([hidden]){
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+</style>
+
 </body>
 </html>
