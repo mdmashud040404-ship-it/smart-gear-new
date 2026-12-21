@@ -1051,4 +1051,31 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator small{d
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="sg-public-tv-remove-screen-edge-glow">
+html:has(body.sg-torongo-fullscreen),
+html:has(body.sg-torongo-fullscreen) body,
+body.sg-torongo-fullscreen,
+body.sg-torongo-fullscreen main,
+body.sg-torongo-fullscreen .live-tv-page,
+body.sg-torongo-fullscreen #sgPublicPanel,
+body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell,
+body.sg-torongo-fullscreen #sgTorongoFrame{
+ outline:0!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;
+}
+body.sg-torongo-fullscreen:before,
+body.sg-torongo-fullscreen:after,
+body.sg-torongo-fullscreen main:before,
+body.sg-torongo-fullscreen main:after,
+body.sg-torongo-fullscreen .live-tv-page:before,
+body.sg-torongo-fullscreen .live-tv-page:after,
+body.sg-torongo-fullscreen #sgPublicPanel:before,
+body.sg-torongo-fullscreen #sgPublicPanel:after,
+body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell:before,
+body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell:after{
+ content:none!important;display:none!important;border:0!important;outline:0!important;
+ box-shadow:none!important;
+}
+</style>
 </body></html>
