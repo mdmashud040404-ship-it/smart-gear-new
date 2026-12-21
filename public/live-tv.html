@@ -365,6 +365,10 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
   <div id="sgPublicPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgPublicTab" hidden>
   <button type="button" class="sg-tv-back" id="sgTvBackPublic" aria-label="টিভি মেনুতে ফিরে যান" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button>
   <div id="sgPublicSpeedIndicator" class="sg-wifi-speed-indicator" role="status" aria-live="polite" title="লাইভ ইন্টারনেট ডাউনলোড স্পিড"><span class="sg-wifi-speed-icon" aria-hidden="true">◉</span><span class="sg-wifi-speed-copy"><strong id="sgPublicSpeedLabel">নেটওয়ার্ক দেখা হচ্ছে</strong><small id="sgPublicSpeedValue">স্পিড তথ্য লোড হচ্ছে</small></span></div>
+  <section class="sg-torongo-shell" id="sgTorongoShell" aria-label="TorongoPlus TV">
+   <div class="sg-torongo-head"><div><strong>TORONGOPLUS TV</strong><small>TorongoPlus-এর মূল টিভি স্ক্রিন</small></div><a href="https://torongoplus.vercel.app/" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খুলুন ↗</a></div>
+   <iframe id="sgTorongoFrame" class="sg-torongo-frame" data-src="https://torongoplus.vercel.app/" title="TorongoPlus TV" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </section>
   <div class="sg-public-tv-intro" style="margin:14px 0 16px;text-align:center"><strong>🌐 SMART GEAR PUBLIC TV</strong></div>
   <div class="sg-public-player">
     <div class="sg-public-player-head"><span class="sg-live-dot"></span><strong id="sgPublicNow">চ্যানেল নির্বাচন করুন</strong><a id="sgPublicOpen" href="https://iptv-org.github.io/iptv/countries/bd.m3u" target="_blank" rel="noopener noreferrer">স্ট্রিম লিংক ↗</a></div>
@@ -976,6 +980,16 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-tv-in
 <style id="sg-live-tv-hide-extra-site-menu">
 /* Keep the TV screen clear in Live TV, WiFi TV, and Public TV modes. */
 html body.sg-live-tv-theme>nav[aria-label="প্রধান মেনু"]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;}
+</style>
+
+<style id="sg-public-tv-torongo-and-free-channels-layout">
+/* TorongoPlus stays first; the free IP player and channel list remain below it. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:14px 10px 100px!important;box-sizing:border-box!important;background:#050d1d!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{position:relative!important;inset:auto!important;z-index:1!important;width:100%!important;height:auto!important;margin:0 auto 14px!important;padding:10px!important;overflow:visible!important;border:1px solid #43dcca!important;border-radius:16px!important;background:linear-gradient(145deg,#08233c,#075b61)!important;box-shadow:0 10px 25px #0006!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:clamp(320px,58vh,620px)!important;min-height:320px!important;max-width:none!important;margin:0!important;padding:0!important;border:1px solid #5ce9d5!important;border-radius:10px!important;background:#000!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-public-tv-intro{margin:8px auto 10px!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-player{margin:0 auto 12px!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels{padding-bottom:20px!important;}
 </style>
 
 </body>
