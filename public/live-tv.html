@@ -1109,7 +1109,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
    const line=raw.trim();
    if(line.startsWith('#EXTINF')){meta=line;continue;}
    if(!line||line.startsWith('#')||!meta)continue;
-   const url=line;const info=meta;meta='';
+   let url;try{url=new URL(line,sourceUrl||location.href).href;}catch(_){url=line;}const info=meta;meta='';
    const name=(info.split(',').pop()||'').trim().replace(/\s*\([^)]*\)\s*$/,'');
    if(!/^https:\/\//i.test(url)||! /\.(m3u8?|mp4)(\?|$)/i.test(url)||!name||existing.has(name.toLowerCase()))continue;
    if(/\b(adult|xxx|18\+)\b/i.test(name))continue;
