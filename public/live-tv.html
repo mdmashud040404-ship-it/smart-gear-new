@@ -1080,13 +1080,15 @@ body.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell:after{
 </style>
 
 <style id="sg-public-tv-crop-embedded-edge">
-/* Crop the thin cyan rounded edge coming from the embedded TorongoPlus page. */
+/* Clip the cyan rounded outline rendered by the embedded TorongoPlus page. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel,
 html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-shell{
  overflow:hidden!important;clip-path:inset(0)!important;
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
 }
 html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
- position:absolute!important;inset:-5px!important;
- width:calc(100% + 10px)!important;height:calc(100% + 10px)!important;
+ position:absolute!important;inset:-12px!important;
+ width:calc(100% + 24px)!important;height:calc(100% + 24px)!important;
  min-height:0!important;max-width:none!important;
  border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
 }
