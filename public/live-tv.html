@@ -1034,3 +1034,40 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
  html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{height:600px!important;min-height:600px!important}
 }
 </style>
+
+
+<style id="sg-torongo-exact-footer-crop">
+/* Public TV only: keep the TorongoPlus video and channel controls, crop the footer/empty space below them. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{
+  overflow:hidden!important;
+  padding:10px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell .sg-torongo-head{
+  display:flex!important;
+  visibility:visible!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell .sg-torongo-head strong{
+  font-size:0!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell .sg-torongo-head strong:after{
+  content:"SMART GEAR IP TV";
+  font-size:20px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell .sg-torongo-head a{
+  display:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
+  display:block!important;
+  width:100%!important;
+  height:350px!important;
+  min-height:350px!important;
+  max-height:350px!important;
+  border:1px solid #5ce9d5!important;
+  border-radius:10px!important;
+}
+@media(min-width:700px){
+  html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
+    height:390px!important;min-height:390px!important;max-height:390px!important;
+  }
+}
+</style>
