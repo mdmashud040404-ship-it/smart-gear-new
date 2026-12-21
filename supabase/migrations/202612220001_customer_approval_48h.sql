@@ -13,6 +13,21 @@ alter table public.profiles add constraint profiles_approval_status_check
 update public.profiles set approval_status='approved'
 where created_at < now() and approval_status='pending';
 
+-- Ensure the permanent-ID store exists even if the older optional SQL was never run.
+create sequence if not exists public.customer_id_seq start with 100001;
+create table if not exists public.customer_profiles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  customer_id text not null unique,
+  created_at timestamptz not null default now()
+);
+alter table public.customer_profiles enable row level security;
+revoke all on public.customer_profiles from anon, public;
+grant select on public.customer_profiles to authenticated;
+drop policy if exists "Customers can view their own profile" on public.customer_profiles;
+create policy "Customers can view their own profile"
+on public.customer_profiles for select to authenticated
+using (auth.uid()=user_id);
+
 -- Stop assigning a customer ID automatically at signup.
 drop trigger if exists on_auth_user_created_customer_profile on auth.users;
 
