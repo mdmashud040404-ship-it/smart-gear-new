@@ -1164,10 +1164,10 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
   const put=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,'important'));
   const apply=()=>{
    const active=document.body.classList.contains('sg-torongo-fullscreen');
-   put(bar,{display:active?'flex':'none',position:'fixed',left:'12px',right:'12px',top:'auto',bottom:'calc(env(safe-area-inset-bottom, 0px) + 12px)',height:'58px',alignItems:'stretch',gap:'10px',zIndex:'2147483647',boxSizing:'border-box',pointerEvents:'none'});
-   const size='58px';
-   put(back,{display:active?'grid':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'0 0 '+size,width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,margin:'0',padding:'0',boxSizing:'border-box',alignItems:'center',justifyContent:'center',pointerEvents:'auto',alignSelf:'stretch',transform:'none'});
-   put(speed,{display:active?'flex':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'1 1 0',width:'auto',minWidth:'0',maxWidth:'none',height:size,minHeight:size,maxHeight:size,margin:'0',boxSizing:'border-box',pointerEvents:'none'});
+   put(bar,{display:active?'flex':'none',position:'fixed',left:'8px',right:'8px',top:'8px',bottom:'auto',height:'176px',minHeight:'176px',maxHeight:'176px',alignItems:'flex-start',gap:'10px',padding:'10px',background:'linear-gradient(145deg,rgba(2,20,34,.995),rgba(3,38,54,.995))',border:'0',borderRadius:'0',boxShadow:'none',zIndex:'2147483647',boxSizing:'border-box',pointerEvents:'auto',overflow:'hidden'});
+   const size='88px';
+   put(back,{display:active?'grid':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'0 0 '+size,width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,margin:'0',padding:'0',boxSizing:'border-box',alignItems:'center',justifyContent:'center',pointerEvents:'auto',alignSelf:'flex-start',transform:'none'});
+   put(speed,{display:active?'flex':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'1 1 0',width:'auto',minWidth:'0',maxWidth:'none',height:size,minHeight:size,maxHeight:size,margin:'0',boxSizing:'border-box',pointerEvents:'auto',alignSelf:'flex-start'});
   };
   apply();
   new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -1219,29 +1219,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackP
  border-radius:12px!important;transform:none!important;
 }
 </style>
-<script id="sg-back-match-speed-size-script">
-(()=>{
- const init=()=>{
-  const back=document.getElementById('sgTvBackPublic');
-  const speed=document.getElementById('sgPublicSpeedIndicator');
-  const bar=document.getElementById('sgPublicControlsBar');
-  if(!back||!speed||!bar)return;
-  const apply=()=>{
-   if(!document.body.classList.contains('sg-torongo-fullscreen'))return;
-   const h=Math.round(speed.getBoundingClientRect().height);
-   if(!h)return;
-   const size=h+'px';
-   for(const [k,v] of Object.entries({width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,flex:'0 0 '+size,alignSelf:'stretch',transform:'none',boxSizing:'border-box'}))back.style.setProperty(k,v,'important');
-   bar.style.setProperty('height',size,'important');
-  };
-  apply();
-  if('ResizeObserver' in window)new ResizeObserver(apply).observe(speed);
-  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
-  window.addEventListener('resize',apply);window.addEventListener('pageshow',apply);
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
+
 
 
 <style id="sg-back-sync-speed-indicator-v2">
@@ -1257,33 +1235,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackP
  width:24px!important;height:24px!important;stroke:#9ffff1!important;
 }
 </style>
-<script id="sg-back-sync-speed-indicator-v2-script">
-(()=>{
- const init=()=>{
-  const back=document.getElementById('sgTvBackPublic');
-  const speed=document.getElementById('sgPublicSpeedIndicator');
-  const bar=document.getElementById('sgPublicControlsBar');
-  if(!back||!speed||!bar)return;
-  const apply=()=>{
-   if(!document.body.classList.contains('sg-torongo-fullscreen'))return;
-   const h=Math.round(speed.getBoundingClientRect().height);
-   if(!h)return;
-   const size=h+'px';
-   for(const [k,v] of Object.entries({width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,flex:'0 0 '+size,alignSelf:'stretch',boxSizing:'border-box'}))back.style.setProperty(k,v,'important');
-   bar.style.setProperty('height',size,'important');
-   const cs=getComputedStyle(speed);
-   for(const [k,v] of Object.entries({border:cs.border,borderRadius:cs.borderRadius,background:cs.background,boxShadow:cs.boxShadow,color:cs.color}))back.style.setProperty(k,v,'important');
-   back.style.setProperty('display','grid','important');
-   back.style.setProperty('place-items','center','important');
-  };
-  apply();
-  if('ResizeObserver' in window){new ResizeObserver(apply).observe(speed);}
-  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
-  window.addEventListener('resize',apply);window.addEventListener('pageshow',apply);
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
+
 
 
 <!-- Unified single control housing: Back and speed indicator live inside one shared box. -->
@@ -1429,7 +1381,6 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
  html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator small{font-size:14px!important}
 }
 </style>
-</body></html>
 
 <!-- Screenshot-measured top cover: keep Back left and speed right; opaque housing masks the unrelated install banner. -->
 <style id="sg-public-controls-screenshot-cover-final">
@@ -1480,3 +1431,5 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
  }
 }
 </style>
+</body>
+</html>
