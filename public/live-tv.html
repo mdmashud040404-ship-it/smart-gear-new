@@ -1021,11 +1021,11 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
   for(const line of lines){
    if(line.startsWith('#EXTINF')){meta=line;continue;}
    if(!line||line.startsWith('#')||!meta)continue;
-   const url=line.trim();const name=(meta.split(',').pop()||'').trim().replace(/\s*\([^)]*\)\s*$/,'');
+   const url=line.trim();const info=meta;const name=(info.split(',').pop()||'').trim().replace(/\s*\([^)]*\)\s*$/,'');
    meta='';
    if(!/^https:\/\//i.test(url)||!/\.m3u8?(\?|$)/i.test(url)||!name||existing.has(name.toLowerCase()))continue;
    if(/\b(adult|xxx|18\+)\b/i.test(name))continue;
-   const groupMatch=meta.match(/group-title="([^"]+)"/i);
+   const groupMatch=info.match(/group-title="([^"]+)"/i);
    const group=category(groupMatch?.[1]||'');
    const button=document.createElement('button');
    button.type='button';button.className='sg-public-channel';
