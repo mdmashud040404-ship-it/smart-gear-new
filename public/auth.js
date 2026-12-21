@@ -27,10 +27,11 @@ async function act(kind){
  const password=(ownerMode?document.getElementById('password')?.value:document.getElementById('customerPassword')?.value)||'';
  if(!email||password.length<8){show('সঠিক ইমেইল ও কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।');return}
  try{
-  const r=kind==='login'?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/login.html'+(ownerMode?'?owner=1&next=admin.html':'')}});
+  const signupOptions=ownerMode?{emailRedirectTo:location.origin+'/login.html?owner=1&next=admin.html'}:{};
+  const r=kind==='login'?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:signupOptions});
   if(r.error){show(r.error.message);return}
   if(kind==='signup'){
-   show('অ্যাকাউন্ট তৈরির অনুরোধ জমা হয়েছে। ইমেইল যাচাইয়ের লিংক এলে সেটি খুলুন। এরপর ৪৮ ঘণ্টার মধ্যে অস্থায়ীভাবে অর্ডার করতে পারবেন। Admin অনুমোদন করলে Customer ID পাবেন।');
+   show(r.data.session?'অ্যাকাউন্ট তৈরি হয়েছে। Admin অনুমোদনের অপেক্ষায় আছে। অনুমোদনের আগে ৪৮ ঘণ্টার মধ্যে অর্ডার করতে পারবেন; Admin অনুমোদন করলে Customer ID পাবেন।':'অ্যাকাউন্ট তৈরির অনুরোধ জমা হয়েছে। Supabase Auth-এ Confirm email বন্ধ থাকলে কোনো ভেরিফিকেশন ইমেইল ছাড়াই লগইন চালু হবে। Admin অনুমোদন করলে Customer ID পাবেন।');
    if(r.data.session)await customerRoute(r.data.session);
    return;
   }
