@@ -23,24 +23,9 @@
 
       <div class="auth-providers">
         <button id="googleLogin" type="button" class="auth-google"><span class="provider-symbol">G</span><span>Google দিয়ে চালিয়ে যান</span></button>
-        <button id="facebookLogin" type="button" class="auth-facebook"><span class="provider-symbol">f</span><span>Facebook দিয়ে চালিয়ে যান</span></button>
       </div>
 
-      <div class="auth-divider"><span>অথবা WhatsApp নম্বর দিয়ে</span></div>
-
-      <div class="phone-login">
-        <label for="phone">WhatsApp নম্বর</label>
-        <input id="phone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
-        <button id="sendOtp" type="button">WhatsApp-এ OTP পাঠান</button>
-      </div>
-
-      <div id="otpBox" class="otp-box" hidden>
-        <label for="otp">৬ সংখ্যার OTP</label>
-        <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="৬ সংখ্যার কোড লিখুন">
-        <button id="verifyOtp" type="button">OTP যাচাই করে লগইন</button>
-      </div>
-
-      <details class="email-login">
+      <details class="email-login" id="ownerEmailLogin" hidden>
         <summary>ইমেইল ও পাসওয়ার্ড দিয়ে লগইন</summary>
         <label for="email">ইমেইল</label>
         <input id="email" type="email" placeholder="আপনার ইমেইল" autocomplete="email">
@@ -63,7 +48,9 @@
     document.getElementById('ownerRecoveryInfo').hidden=false;
     document.getElementById('loginTitle').textContent='SMART GEAR Owner Access';
     document.querySelector('.login-welcome p').textContent='Owner হিসেবে নিরাপদে প্রবেশ করুন অথবা Owner Recovery ব্যবহার করুন।';
-    document.querySelector('.email-login').open=true;
+    const ownerEmailLogin=document.getElementById('ownerEmailLogin');
+    ownerEmailLogin.hidden=false;
+    ownerEmailLogin.open=true;
   }
 </script>
 <script src="auth.js"></script>
