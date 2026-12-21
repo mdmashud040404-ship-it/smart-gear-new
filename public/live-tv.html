@@ -994,3 +994,43 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
 
 </body>
 </html>
+
+<!-- Final Public TV embed visibility override -->
+<style id="sg-public-tv-embed-final-fix">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+  display:block!important;position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  padding:14px 10px 110px!important;box-sizing:border-box!important;
+  background:#050d1d!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;inset:auto!important;z-index:5!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  max-width:1200px!important;margin:0 auto 14px!important;padding:10px!important;
+  overflow:visible!important;transform:none!important;box-sizing:border-box!important;
+  border:1px solid #43dcca!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#08233c,#075b61)!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell .sg-torongo-head{
+  display:flex!important;position:relative!important;inset:auto!important;
+  visibility:visible!important;opacity:1!important;margin:0 0 10px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;inset:auto!important;z-index:1!important;
+  width:100%!important;height:clamp(360px,68vh,760px)!important;
+  min-height:360px!important;max-width:none!important;margin:0!important;
+  border:1px solid #5ce9d5!important;border-radius:10px!important;
+  background:#000!important;transform:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-public-tv-intro,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-player,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels{
+  position:relative!important;z-index:1!important;
+}
+@media(max-width:520px){
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{height:68vh!important;min-height:320px!important}
+}
+</style>
