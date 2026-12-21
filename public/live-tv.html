@@ -1144,4 +1144,35 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
 })();
 </script>
 
+
+<style id="sg-public-controls-hard-fix">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;top:auto!important;display:flex!important;align-items:stretch!important;gap:10px!important;height:58px!important;z-index:2147483647!important;box-sizing:border-box!important;pointer-events:none!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{position:relative!important;inset:auto!important;flex:0 0 58px!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important;margin:0!important;pointer-events:auto!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{position:relative!important;inset:auto!important;flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0!important;box-sizing:border-box!important;pointer-events:none!important}
+@media(max-width:380px){html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{left:8px!important;right:8px!important;gap:8px!important;height:52px!important}html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{flex-basis:52px!important;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important}html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{height:52px!important;min-height:52px!important;max-height:52px!important}}
+</style>
+<script id="sg-public-controls-hard-fix-script">
+(()=>{
+ const init=()=>{
+  const back=document.getElementById('sgTvBackPublic'),speed=document.getElementById('sgPublicSpeedIndicator');
+  let bar=document.getElementById('sgPublicControlsBar');
+  if(!back||!speed)return;
+  if(!bar){bar=document.createElement('div');bar.id='sgPublicControlsBar';document.body.appendChild(bar);}
+  if(back.parentElement!==bar||speed.parentElement!==bar)bar.append(back,speed);
+  const put=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,'important'));
+  const apply=()=>{
+   const active=document.body.classList.contains('sg-torongo-fullscreen');
+   put(bar,{display:active?'flex':'none',position:'fixed',left:'12px',right:'12px',top:'auto',bottom:'calc(env(safe-area-inset-bottom, 0px) + 12px)',height:innerWidth<=380?'52px':'58px',alignItems:'stretch',gap:innerWidth<=380?'8px':'10px',zIndex:'2147483647',boxSizing:'border-box',pointerEvents:'none'});
+   const size=innerWidth<=380?'52px':'58px';
+   put(back,{display:active?'grid':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'0 0 '+size,width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,margin:'0',padding:'0',boxSizing:'border-box',alignItems:'center',justifyContent:'center',pointerEvents:'auto',transform:'perspective(650px) rotateX(10deg)'});
+   put(speed,{display:active?'flex':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'1 1 0',width:'auto',minWidth:'0',maxWidth:'none',height:size,minHeight:size,maxHeight:size,margin:'0',boxSizing:'border-box',pointerEvents:'none'});
+  };
+  apply();
+  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',apply);window.addEventListener('pageshow',apply);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body></html>
