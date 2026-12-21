@@ -539,7 +539,92 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script id="sg-public-tv-player">
-(()=>{const video=document.getElementById('sgPublicVideo'),now=document.getElementById('sgPublicNow'),open=document.getElementById('sgPublicOpen'),status=document.getElementById('sgPublicStatus'),search=document.getElementById('sgPublicSearch'),filter=document.getElementById('sgPublicFilter'),getCards=()=>[...document.querySelectorAll('.sg-public-channel')],cards=getCards();if(!video||!cards.length)return;let hls=null;function play(card){const url=card.dataset.url;getCards().forEach(x=>x.classList.toggle('active',x===card));now.textContent=card.dataset.name;open.href=url;status.textContent='চ্যানেল লোড হচ্ছে…';if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();if(!/\.(m3u8|m3u)(\?|$)/i.test(url)){window.open(url,'_blank','noopener,noreferrer');status.textContent='সম্প্রচারকের অফিসিয়াল পেজ নতুন ট্যাবে খোলা হয়েছে।';return;}if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().then(()=>status.textContent='চ্যানেল চলছে।').catch(()=>status.textContent='Play চাপুন। না চললে “স্ট্রিম লিংক” খুলে দেখুন।');}else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().then(()=>status.textContent='চ্যানেল চলছে।').catch(()=>status.textContent='Play চাপুন।'));hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)status.textContent='এই স্ট্রিমটি এখন চালানো যাচ্ছে না। অন্য চ্যানেল বেছে নিন অথবা “স্ট্রিম লিংক” খুলুন।';});}else{status.textContent='এই ব্রাউজারে HLS সমর্থন নেই। স্ট্রিম লিংক খুলে দেখুন।';}}document.getElementById('sgPublicChannels').addEventListener('click',e=>{const card=e.target.closest('.sg-public-channel');if(card)play(card)});function apply(){const q=(search.value||'').trim().toLowerCase(),g=filter.value;getCards().forEach(card=>{const matchName=card.dataset.name.toLowerCase().includes(q),matchGroup=g==='all'||card.dataset.group===g;card.hidden=!(matchName&&matchGroup);});}search.addEventListener('input',apply);filter.addEventListener('change',apply);document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>{if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();});})();
+(()=> {
+ const video=document.getElementById('sgPublicVideo');
+ const now=document.getElementById('sgPublicNow');
+ const open=document.getElementById('sgPublicOpen');
+ const status=document.getElementById('sgPublicStatus');
+ const search=document.getElementById('sgPublicSearch');
+ const filter=document.getElementById('sgPublicFilter');
+ const grid=document.getElementById('sgPublicChannels');
+ const getCards=()=>[...document.querySelectorAll('.sg-public-channel')];
+ if(!video||!grid)return;
+ let hls=null,playToken=0;
+ const setStatus=message=>{if(status)status.textContent=message;};
+ const isHls=url=>/\.(m3u8?|m3u)(?:[?#]|$)/i.test(url);
+ const isMedia=url=>/\.(mp4|m4v|webm|ogg)(?:[?#]|$)/i.test(url);
+ function stopCurrent(){
+  if(hls){hls.destroy();hls=null;}
+  video.pause();video.removeAttribute('src');video.load();
+ }
+ function play(card){
+  const url=card.dataset.url;
+  const token=++playToken;
+  getCards().forEach(x=>x.classList.toggle('active',x===card));
+  if(now)now.textContent=card.dataset.name||'লাইভ চ্যানেল';
+  if(open)open.href=url;
+  setStatus('চ্যানেল লোড হচ্ছে…');
+  stopCurrent();
+  if(!isHls(url)&&!isMedia(url)){
+   window.open(url,'_blank','noopener,noreferrer');
+   setStatus('এই চ্যানেলটি ভিডিও স্ট্রিম নয়; সম্প্রচারকের পেজ নতুন ট্যাবে খোলা হয়েছে।');
+   return;
+  }
+  const onPlaying=()=>{if(token===playToken)setStatus('চ্যানেল চলছে।');};
+  const onWaiting=()=>{if(token===playToken)setStatus('ভিডিও বাফার হচ্ছে…');};
+  const onVideoError=()=>{
+   if(token!==playToken)return;
+   const code=video.error?.code;
+   const reason=code===2?'নেটওয়ার্ক/সার্ভার সংযোগে সমস্যা':code===3?'ভিডিও ফরম্যাট বা কোডেক সমর্থিত নয়':code===4?'স্ট্রিম লিংক অনুপলব্ধ বা ব্রাউজারে ব্লক':'ভিডিও চালানো যাচ্ছে না';
+   setStatus(reason+'। অন্য চ্যানেল চেষ্টা করুন অথবা “স্ট্রিম লিংক” খুলুন।');
+  };
+  video.addEventListener('playing',onPlaying,{once:true});
+  video.addEventListener('waiting',onWaiting);
+  video.addEventListener('error',onVideoError,{once:true});
+  if(isMedia(url)){
+   video.src=url;
+   video.load();
+   video.play().catch(()=>{if(token===playToken)setStatus('ভিডিও লোড হয়েছে; Play চাপুন। না চললে স্ট্রিমটি অনুপলব্ধ হতে পারে।');});
+   return;
+  }
+  if(video.canPlayType('application/vnd.apple.mpegurl')){
+   video.src=url;
+   video.load();
+   video.play().catch(()=>{if(token===playToken)setStatus('Play চাপুন। না চললে “স্ট্রিম লিংক” খুলে দেখুন।');});
+   return;
+  }
+  if(window.Hls&&Hls.isSupported()){
+   hls=new Hls({enableWorker:true,lowLatencyMode:false,backBufferLength:30,manifestLoadingTimeOut:15000,levelLoadingTimeOut:15000,fragLoadingTimeOut:20000});
+   let networkRetries=0,mediaRetries=0;
+   hls.loadSource(url);hls.attachMedia(video);
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+    if(token!==playToken)return;
+    video.play().catch(()=>setStatus('স্ট্রিম প্রস্তুত। ভিডিও চালাতে Play চাপুন।'));
+   });
+   hls.on(Hls.Events.ERROR,(_,data)=>{
+    if(token!==playToken||!data.fatal)return;
+    if(data.type===Hls.ErrorTypes.NETWORK_ERROR&&networkRetries<1){networkRetries++;setStatus('সংযোগ আবার চেষ্টা হচ্ছে…');hls.startLoad();return;}
+    if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&mediaRetries<1){mediaRetries++;setStatus('ভিডিও ফরম্যাট পুনরুদ্ধার করা হচ্ছে…');hls.recoverMediaError();return;}
+    setStatus(data.type===Hls.ErrorTypes.NETWORK_ERROR?'স্ট্রিম সার্ভার থেকে ডেটা পাওয়া যাচ্ছে না (লিংক বন্ধ, CORS বা অঞ্চল-সীমাবদ্ধতা হতে পারে)।':'এই স্ট্রিমটি ব্রাউজারের সঙ্গে সামঞ্জস্যপূর্ণ নয়। “স্ট্রিম লিংক” খুলে দেখুন।');
+    hls.destroy();hls=null;
+   });
+   return;
+  }
+  setStatus('এই ব্রাউজারে HLS সমর্থন নেই। “স্ট্রিম লিংক” খুলে দেখুন।');
+ }
+ grid.addEventListener('click',e=>{const card=e.target.closest('.sg-public-channel');if(card)play(card);});
+ function apply(){
+  const q=(search?.value||'').trim().toLowerCase(),g=filter?.value||'all';
+  getCards().forEach(card=>{
+   const matchName=(card.dataset.name||'').toLowerCase().includes(q);
+   const matchGroup=g==='all'||card.dataset.group===g;
+   card.hidden=!(matchName&&matchGroup);
+  });
+ }
+ search?.addEventListener('input',apply);
+ filter?.addEventListener('change',apply);
+ document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>{playToken++;stopCurrent();setStatus('একটি চ্যানেল বেছে নিন।');});
+})();
 </script>
 
 
