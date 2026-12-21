@@ -1134,3 +1134,57 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
   }
 }
 </style>
+
+
+<!-- SMART GEAR PUBLIC TV: category quick filters (additive; existing controls retained) -->
+<style id="sg-public-tv-category-system">
+#sgPublicCategoryChips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:2px 0}
+#sgPublicCategoryChips button{border:1px solid #328c91;border-radius:999px;padding:8px 13px;background:#092b43;color:#eafffb;font:700 12px/1.2 inherit;cursor:pointer}
+#sgPublicCategoryChips button.active{background:linear-gradient(120deg,#087f86,#3155a0);border-color:#8affeb;color:#fff;box-shadow:0 0 0 2px #43e8d044}
+#sgPublicCategoryChips button span{opacity:.8;margin-left:4px}
+</style>
+<script id="sg-public-tv-category-system">
+(()=>{
+ const grid=document.getElementById('sgPublicChannels');
+ const select=document.getElementById('sgPublicFilter');
+ const search=document.getElementById('sgPublicSearch');
+ if(!grid||!select||!search)return;
+ const options=[
+  ['all','সব চ্যানেল'],['news','সংবাদ'],['entertainment','বিনোদন'],
+  ['sports','খেলাধুলা'],['music','গান'],['international','আন্তর্জাতিক'],
+  ['documentary','ডকুমেন্টারি'],['other','অন্যান্য']
+ ];
+ const bar=document.createElement('div');
+ bar.id='sgPublicCategoryChips';
+ bar.setAttribute('aria-label','চ্যানেলের ক্যাটাগরি');
+ bar.setAttribute('role','group');
+ select.parentNode.insertBefore(bar,grid);
+ const buttons=new Map();
+ options.forEach(([value,label])=>{
+  const b=document.createElement('button');
+  b.type='button';b.dataset.category=value;
+  b.innerHTML=label+' <span>0</span>';
+  b.addEventListener('click',()=>{
+   select.value=value;
+   select.dispatchEvent(new Event('change',{bubbles:true}));
+   setActive(value);
+  });
+  bar.appendChild(b);buttons.set(value,b);
+ });
+ function setActive(value){
+  buttons.forEach((b,k)=>{b.classList.toggle('active',k===value);b.setAttribute('aria-pressed',k===value?'true':'false');});
+ }
+ function refreshCounts(){
+  const cards=[...grid.querySelectorAll('.sg-public-channel')];
+  const counts={all:cards.length};
+  cards.forEach(card=>{const key=card.dataset.group||'other';counts[key]=(counts[key]||0)+1;});
+  buttons.forEach((b,k)=>{const n=b.querySelector('span');if(n)n.textContent=counts[k]||0;});
+  setActive(select.value||'all');
+ }
+ select.addEventListener('change',()=>setActive(select.value));
+ search.addEventListener('input',refreshCounts);
+ const observer=new MutationObserver(refreshCounts);
+ observer.observe(grid,{childList:true});
+ refreshCounts();
+})();
+</script>
