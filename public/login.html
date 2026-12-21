@@ -21,19 +21,19 @@
       </div>
       <div id="ownerRecoveryInfo" class="login-message" hidden>SMART GEAR Owner Recovery: নিজের Owner অ্যাকাউন্টের ইমেইল দিয়ে লগইন করুন। পাসওয়ার্ড মনে না থাকলে ইমেইল ঘরে ঠিকানা লিখে নিচের “Owner Recovery” বাটনে চাপুন। ইমেইলে আসা নিরাপদ লিংক দিয়ে প্রবেশাধিকার পুনরুদ্ধার করুন।</div>
 
-      <div class="auth-providers">
-        <button id="googleLogin" type="button" class="auth-google"><span class="provider-symbol">G</span><span>Google দিয়ে চালিয়ে যান</span></button>
-      </div>
-
-      <section class="email-login" id="customerEmailLogin">
+      <section id="customerEmailLogin" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important" class="customer-signup-panel">
         <h2>Gmail / ইমেইল দিয়ে অ্যাকাউন্ট</h2>
         <label for="customerEmail">ইমেইল</label>
         <input id="customerEmail" type="email" placeholder="আপনার Gmail" autocomplete="email">
         <label for="customerPassword">নিজের পাসওয়ার্ড</label>
-        <input id="customerPassword" type="password" placeholder="কমপক্ষে ৮ অক্ষর" autocomplete="current-password">
+        <input id="customerPassword" type="password" placeholder="কমপক্ষে ৮ অক্ষর" autocomplete="new-password">
         <button id="customerLogin" type="button">লগইন</button>
         <button id="customerSignup" type="button" class="email-secondary">নতুন অ্যাকাউন্ট তৈরি</button>
       </section>
+
+      <div class="auth-providers">
+        <button id="googleLogin" type="button" class="auth-google"><span class="provider-symbol">G</span><span>Google দিয়ে চালিয়ে যান</span></button>
+      </div>
 
       <details class="email-login" id="ownerEmailLogin" hidden>
         <summary>ইমেইল ও পাসওয়ার্ড দিয়ে লগইন</summary>
