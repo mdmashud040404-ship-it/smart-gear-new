@@ -1430,3 +1430,53 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
 }
 </style>
 </body></html>
+
+<!-- Screenshot-measured top cover: keep Back left and speed right; opaque housing masks the unrelated install banner. -->
+<style id="sg-public-controls-screenshot-cover-final">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{
+ position:fixed!important;top:8px!important;bottom:auto!important;
+ left:8px!important;right:8px!important;
+ height:176px!important;min-height:176px!important;max-height:176px!important;
+ display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;
+ gap:10px!important;padding:10px!important;box-sizing:border-box!important;
+ border:0!important;border-radius:0!important;
+ background:linear-gradient(145deg,rgba(2,20,34,.995),rgba(3,38,54,.995))!important;
+ box-shadow:none!important;
+ z-index:2147483647!important;pointer-events:auto!important;overflow:hidden!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{
+ position:relative!important;inset:auto!important;flex:0 0 88px!important;
+ width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
+ max-width:88px!important;max-height:88px!important;align-self:flex-start!important;
+ margin:0!important;padding:0!important;border-radius:16px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic svg{
+ width:36px!important;height:36px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{
+ position:relative!important;inset:auto!important;flex:1 1 auto!important;
+ width:auto!important;min-width:0!important;max-width:none!important;
+ height:88px!important;min-height:88px!important;max-height:88px!important;
+ align-self:flex-start!important;margin:0!important;padding:8px 10px!important;
+ box-sizing:border-box!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator .sg-wifi-speed-icon{
+ flex:0 0 38px!important;width:38px!important;height:38px!important;font-size:21px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator strong,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator small{font-size:14px!important}
+@media(min-width:481px){
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{
+  height:190px!important;min-height:190px!important;max-height:190px!important;
+  left:12px!important;right:12px!important;padding:12px!important;gap:14px!important;
+ }
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{
+  flex-basis:104px!important;width:104px!important;height:104px!important;min-width:104px!important;min-height:104px!important;
+  max-width:104px!important;max-height:104px!important;border-radius:20px!important;
+ }
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic svg{width:42px!important;height:42px!important}
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{
+  height:104px!important;min-height:104px!important;max-height:104px!important;padding:12px 20px!important;
+ }
+}
+</style>
