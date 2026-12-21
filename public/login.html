@@ -25,6 +25,16 @@
         <button id="googleLogin" type="button" class="auth-google"><span class="provider-symbol">G</span><span>Google দিয়ে চালিয়ে যান</span></button>
       </div>
 
+      <section class="email-login" id="customerEmailLogin">
+        <h2>Gmail / ইমেইল দিয়ে অ্যাকাউন্ট</h2>
+        <label for="customerEmail">ইমেইল</label>
+        <input id="customerEmail" type="email" placeholder="আপনার Gmail" autocomplete="email">
+        <label for="customerPassword">নিজের পাসওয়ার্ড</label>
+        <input id="customerPassword" type="password" placeholder="কমপক্ষে ৮ অক্ষর" autocomplete="current-password">
+        <button id="customerLogin" type="button">লগইন</button>
+        <button id="customerSignup" type="button" class="email-secondary">নতুন অ্যাকাউন্ট তৈরি</button>
+      </section>
+
       <details class="email-login" id="ownerEmailLogin" hidden>
         <summary>ইমেইল ও পাসওয়ার্ড দিয়ে লগইন</summary>
         <label for="email">ইমেইল</label>
@@ -45,6 +55,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
   if(new URLSearchParams(location.search).get('owner')==='1'){
+    document.getElementById('customerEmailLogin').hidden=true;
     document.getElementById('ownerRecoveryInfo').hidden=false;
     document.getElementById('loginTitle').textContent='SMART GEAR Owner Access';
     document.querySelector('.login-welcome p').textContent='Owner হিসেবে নিরাপদে প্রবেশ করুন অথবা Owner Recovery ব্যবহার করুন।';
