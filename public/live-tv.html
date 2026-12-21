@@ -1056,6 +1056,1064 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
 </script>
 </body>
 </html>
+<!doctype html>
+<html lang="bn">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087f70"><meta name="description" content="SMART GEAR — অফিসিয়াল লাইভ টিভি চ্যানেল"><title>SMART GEAR LIVE TV</title><link rel="stylesheet" href="style.css"><style>.live-tv-nav-link{display:inline-flex!important;align-items:center;gap:6px;padding:8px 15px!important;margin:3px;border-radius:999px;background:linear-gradient(120deg,#075985,#0e9f8a)!important;color:#fff!important;font-weight:900!important;box-shadow:0 4px 14px #087f7040}.live-tv-nav-link:hover{filter:brightness(1.12);transform:translateY(-1px)}</style><style id="sg-tv-premium-3d-menu">
+/* Full-viewport entertainment backdrop */
+html,body.sg-live-tv-theme{min-height:100%;background:#041322!important}
+body.sg-live-tv-theme{
+ min-height:100vh;min-height:100svh;
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(0,224,190,.22),transparent 36%),
+  radial-gradient(ellipse at 88% 78%,rgba(24,111,255,.23),transparent 38%),
+  linear-gradient(135deg,#020817 0%,#06233a 48%,#061326 100%)!important;
+ background-attachment:fixed!important;
+}
+body.sg-live-tv-theme main{width:100%!important;max-width:none!important;min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);box-sizing:border-box}
+body.sg-live-tv-theme .live-tv-page{
+ width:100%!important;max-width:none!important;min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);
+ margin:0!important;padding:clamp(16px,3vw,38px)!important;box-sizing:border-box;
+ background:transparent!important;
+}
+body.sg-live-tv-theme .section-heading{max-width:1240px;margin:0 auto 22px!important;color:#f3fffe}
+body.sg-live-tv-theme .section-heading h2{color:#f5ffff!important;text-shadow:0 3px 18px #00d9c455}
+body.sg-live-tv-theme .heading-note{color:#b9d9e8!important}
+/* Two dimensional-looking, animated 3D glass tiles */
+body.sg-live-tv-theme .sg-tv-mode-switch{
+ width:100%!important;max-width:1120px!important;margin:24px auto!important;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(14px,2.5vw,26px)!important;
+ perspective:1100px;
+}
+body.sg-live-tv-theme .sg-tv-mode-btn{
+ position:relative!important;isolation:isolate;overflow:hidden;
+ display:flex!important;align-items:center!important;gap:clamp(12px,2vw,22px)!important;
+ min-height:clamp(126px,18vw,176px)!important;padding:clamp(17px,3vw,30px)!important;
+ border:1px solid rgba(133,255,239,.52)!important;border-radius:24px!important;
+ color:#f4ffff!important;text-align:left!important;
+ background:linear-gradient(145deg,rgba(17,87,111,.96),rgba(5,27,55,.98) 58%,rgba(4,17,38,.98))!important;
+ box-shadow:inset 0 1px 1px #ffffff35,inset 0 -8px 18px #00101e88,0 14px 28px #0008,0 0 25px #00d8c51c!important;
+ transform:translateY(0) rotateX(0deg);transform-style:preserve-3d;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,filter .35s!important;
+ cursor:pointer;
+}
+body.sg-live-tv-theme .sg-tv-mode-btn:before{
+ content:"";position:absolute;inset:-55% -20%;z-index:-1;pointer-events:none;
+ background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.15) 49%,transparent 60%);
+ transform:translateX(-55%) rotate(8deg);transition:transform .7s ease;
+}
+body.sg-live-tv-theme .sg-tv-mode-btn:after{
+ content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+ background:radial-gradient(circle at 18% 8%,rgba(89,255,232,.2),transparent 42%);
+}
+body.sg-live-tv-theme .sg-tv-mode-btn:hover,
+body.sg-live-tv-theme .sg-tv-mode-btn:focus-visible{
+ transform:translateY(-8px) rotateX(4deg) scale(1.015)!important;
+ border-color:#79fff0!important;filter:brightness(1.12);
+ box-shadow:inset 0 1px 1px #ffffff55,0 22px 38px #0009,0 0 32px #00e6cf55!important;
+}
+body.sg-live-tv-theme .sg-tv-mode-btn:hover:before{transform:translateX(55%) rotate(8deg)}
+body.sg-live-tv-theme .sg-tv-mode-btn:active{transform:translateY(1px) scale(.985)!important}
+body.sg-live-tv-theme .sg-tv-mode-btn.active{
+ border-color:#8ffff0!important;
+ background:linear-gradient(145deg,rgba(5,137,129,.98),rgba(5,57,83,.98) 60%,rgba(3,26,50,.99))!important;
+ box-shadow:inset 0 1px 1px #ffffff55,0 15px 32px #0009,0 0 34px #00e6c94a!important;
+}
+body.sg-live-tv-theme .sg-mode-icon{
+ flex:0 0 clamp(64px,9vw,90px)!important;width:clamp(64px,9vw,90px)!important;height:clamp(64px,9vw,90px)!important;
+ display:grid!important;place-items:center!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#1d7890,#07354e 58%,#031b31)!important;
+ border:1px solid #91fff0a8!important;
+ box-shadow:inset 0 2px 3px #ffffff55,inset 0 -8px 14px #00101caa,0 9px 16px #0009,0 0 20px #00e4d344!important;
+ transform:translateZ(24px);animation:sgIconFloat 3.8s ease-in-out infinite;
+}
+body.sg-live-tv-theme .sg-mode-public .sg-mode-icon{animation-delay:-1.9s;background:linear-gradient(145deg,#376fb0,#17365e 58%,#091b39)!important}
+body.sg-live-tv-theme .sg-mode-icon svg{
+ width:68%!important;height:68%!important;fill:none!important;stroke:#d8fffb!important;stroke-width:2.2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+ filter:drop-shadow(0 2px 3px #00fff0aa);
+}
+body.sg-live-tv-theme .sg-mode-copy{display:flex!important;flex:1;min-width:0;flex-direction:column;gap:8px;transform:translateZ(18px)}
+body.sg-live-tv-theme .sg-mode-copy strong{font-size:clamp(14px,2vw,21px)!important;line-height:1.2;color:#fff!important;letter-spacing:.035em;text-shadow:0 2px 9px #0008}
+body.sg-live-tv-theme .sg-mode-copy small{font-size:clamp(11px,1.5vw,14px)!important;color:#bdebe9!important}
+body.sg-live-tv-theme .sg-mode-arrow{
+ flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;
+ color:#eaffff;background:#ffffff18;border:1px solid #c4fff477;font-size:18px;
+ box-shadow:0 4px 10px #0006;transform:translateZ(20px);
+}
+@keyframes sgIconFloat{0%,100%{transform:translateY(0) translateZ(24px) rotateY(-5deg)}50%{transform:translateY(-7px) translateZ(24px) rotateY(5deg)}}
+@media(max-width:640px){
+ body.sg-live-tv-theme .sg-tv-mode-switch{grid-template-columns:1fr!important;max-width:540px!important;margin:18px auto!important}
+ body.sg-live-tv-theme .sg-tv-mode-btn{min-height:116px!important;border-radius:20px!important}
+ body.sg-live-tv-theme .live-tv-page{padding:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.sg-live-tv-theme .sg-tv-mode-btn,body.sg-live-tv-theme .sg-mode-icon{animation:none!important;transition:none!important}
+}
+</style>
+
+<style id="sg-tv-fullscreen-finish">
+/* Make the backdrop visibly continuous behind the site header and navigation. */
+html,body.sg-live-tv-theme{width:100%;overflow-x:hidden}
+body.sg-live-tv-theme .top{
+ background:rgba(2,13,29,.78)!important;color:#f4ffff!important;
+ border-bottom:1px solid rgba(130,255,239,.16)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.22)!important;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+body.sg-live-tv-theme .top .brand,
+body.sg-live-tv-theme .top a:not(.brand){color:#eaffff!important}
+body.sg-live-tv-theme nav{
+ background:rgba(3,20,39,.72)!important;
+ border-top:1px solid rgba(130,255,239,.12)!important;
+ border-bottom:1px solid rgba(130,255,239,.14)!important;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+body.sg-live-tv-theme nav a{color:#d9f5f5!important}
+body.sg-live-tv-theme nav a:hover{color:#75fff0!important}
+body.sg-live-tv-theme main{
+ padding:0!important;margin:0!important;width:100%!important;max-width:none!important;
+ min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);
+}
+body.sg-live-tv-theme .live-tv-page{
+ display:block;width:100%!important;max-width:none!important;
+ min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);
+ margin:0!important;border-radius:0!important;
+}
+@media(max-width:640px){
+ body.sg-live-tv-theme .top{padding:10px 12px!important;gap:10px!important}
+ body.sg-live-tv-theme .top .brand{font-size:19px!important}
+ body.sg-live-tv-theme nav{gap:16px!important;padding:10px 14px!important}
+ body.sg-live-tv-theme main,body.sg-live-tv-theme .live-tv-page{
+  min-height:calc(100svh - 100px);
+ }
+}
+</style>
+
+<style id="sg-wifi-tv-fullscreen-fix">
+/* Keep both TV choices visible and make Wi-Fi TV a true full-screen view. */
+html body.sg-live-tv-theme .sg-tv-mode-switch{display:grid!important;visibility:visible!important;opacity:1!important}
+html body.sg-live-tv-theme .sg-tv-mode-switch:not([hidden]){display:grid!important}
+html body.sg-live-tv-theme .sg-tv-mode-btn{display:flex!important;visibility:visible!important;opacity:1!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ display:block!important;overflow:auto!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:10px!important;box-sizing:border-box!important;
+ background:linear-gradient(145deg,#031323,#064b50)!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-tv-back{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:10px!important;z-index:2147483001!important;
+ display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+ padding:0!important;border-radius:50%!important;font-size:0!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-public-tv-intro{margin:52px 0 8px!important;padding:8px 12px!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-card{
+ display:flex!important;flex-direction:column!important;min-height:calc(100dvh - 145px)!important;
+ margin:0!important;padding:8px!important;border-radius:12px!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head{margin:0 0 7px!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head>div{min-width:0!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-frame{
+ flex:1 1 auto!important;width:100%!important;height:calc(100dvh - 235px)!important;min-height:300px!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-note{font-size:10px!important;margin:5px 0 0!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen{overflow:hidden!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen>header,
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen>nav{display:none!important}
+</style>
+
+<style id="sg-wifi-tv-bigger-premium-back">
+/* Larger Wi-Fi TV viewing area and a polished Back control. */
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen{padding:6px!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-tv-back#sgTvBackWifi{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:10px!important;right:auto!important;
+ z-index:2147483647!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;height:44px!important;min-height:44px!important;max-width:calc(100vw - 20px)!important;
+ margin:0!important;padding:0 17px 0 13px!important;overflow:visible!important;
+ border:1px solid rgba(160,255,239,.9)!important;border-radius:999px!important;
+ background:linear-gradient(135deg,#0bd6b1 0%,#087f9b 52%,#254fa4 100%)!important;
+ color:#fff!important;font-size:13px!important;font-weight:900!important;line-height:1!important;letter-spacing:.1px!important;
+ box-shadow:0 5px 18px #0009,inset 0 1px 0 #ffffff80,0 0 18px #19e6d455!important;
+ text-shadow:0 1px 3px #002b38!important;backdrop-filter:blur(10px)!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-tv-back#sgTvBackWifi:before{
+ content:"‹";display:inline-grid;place-items:center;width:25px;height:25px;margin-right:8px;
+ border-radius:50%;background:#ffffff25;border:1px solid #ffffff65;font-size:25px;font-weight:500;line-height:20px;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-public-tv-intro{
+ margin:0 0 6px!important;padding:7px 10px 7px 165px!important;min-height:42px!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-card{
+ min-height:calc(100dvh - 64px)!important;height:calc(100dvh - 64px)!important;
+ margin:0!important;padding:5px!important;box-sizing:border-box!important;gap:4px!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head{margin:0 0 4px!important;padding:2px 4px!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-frame{
+ flex:1 1 auto!important;width:100%!important;height:calc(100dvh - 145px)!important;min-height:0!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-note{font-size:9px!important;margin:2px 0 0!important}
+@media(max-width:520px){
+ html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-public-tv-intro{padding:7px 8px 7px 145px!important;font-size:11px!important}
+ html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-tv-back#sgTvBackWifi{height:40px!important;min-height:40px!important;padding:0 12px 0 9px!important;font-size:11px!important}
+ html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head small{display:none!important}
+}
+</style>
+
+<style id="sg-wifi-tv-initial-screen-hard-fix">
+/* Render Wi-Fi TV fullscreen from the initial HTML, even before JavaScript starts. */
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen{overflow:hidden!important;background:#031323!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen>header,html body.sg-live-tv-theme.sg-wifi-tv-fullscreen>nav{display:none!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen main,html body.sg-live-tv-theme.sg-wifi-tv-fullscreen .live-tv-page{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#031323!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen .live-tv-page>.section-heading,html body.sg-live-tv-theme.sg-wifi-tv-fullscreen .live-tv-page>.sg-tv-mode-switch{display:none!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow:auto!important;z-index:2147483000!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+</style>
+
+<style id="sg-wifi-back-rgb-3d">
+@keyframes sgBackRgbText3D{
+0%{color:#00f7ff;text-shadow:0 1px 0 #b9ffff,0 3px 0 #007c9b,0 5px 0 #00465c,0 7px 10px #000,0 0 12px #00f7ff}
+25%{color:#ff35d3;text-shadow:0 1px 0 #ffd5f5,0 3px 0 #a00082,0 5px 0 #550044,0 7px 10px #000,0 0 14px #ff35d3}
+50%{color:#a8ff00;text-shadow:0 1px 0 #efffc5,0 3px 0 #588900,0 5px 0 #294500,0 7px 10px #000,0 0 14px #a8ff00}
+75%{color:#ff9b00;text-shadow:0 1px 0 #ffe4b8,0 3px 0 #a75a00,0 5px 0 #613400,0 7px 10px #000,0 0 14px #ff9b00}
+100%{color:#00f7ff;text-shadow:0 1px 0 #b9ffff,0 3px 0 #007c9b,0 5px 0 #00465c,0 7px 10px #000,0 0 12px #00f7ff}
+}
+@keyframes sgBackRgbBorder{0%{border-color:#00f7ff;box-shadow:0 6px 0 #07526a,0 10px 18px #000b,0 0 16px #00f7ff}33%{border-color:#ff35d3;box-shadow:0 6px 0 #641b78,0 10px 18px #000b,0 0 18px #ff35d3}66%{border-color:#a8ff00;box-shadow:0 6px 0 #426900,0 10px 18px #000b,0 0 18px #a8ff00}100%{border-color:#00f7ff;box-shadow:0 6px 0 #07526a,0 10px 18px #000b,0 0 16px #00f7ff}}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi{
+position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:12px!important;right:auto!important;z-index:2147483647!important;
+display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+align-items:center!important;justify-content:center!important;min-width:112px!important;height:48px!important;padding:0 20px!important;
+border:2px solid #00f7ff!important;border-radius:13px!important;background:#061827!important;
+color:#00f7ff!important;-webkit-text-fill-color:currentColor!important;
+font-family:Arial,sans-serif!important;font-size:17px!important;font-weight:1000!important;letter-spacing:2px!important;line-height:1!important;
+transform:perspective(500px) rotateX(8deg)!important;animation:sgBackRgbText3D 4s linear infinite,sgBackRgbBorder 2.8s linear infinite!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi:before{content:"‹"!important;display:inline-block!important;margin-right:9px!important;font-size:27px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi:active{transform:perspective(500px) rotateX(0deg) translateY(4px)!important}
+@media(prefers-reduced-motion:reduce){html body.sg-live-tv-theme #sgWifiPanel #sgTvBackWifi{animation:none!important}}
+</style>
+
+
+<style id="sg-wifi-back-rgb-3d-final-override">
+@keyframes sgWifiBackFinalRgb{
+ 0%,100%{color:#00f5ff;border-color:#00f5ff;box-shadow:0 7px 0 #006078,0 11px 22px #000c,0 0 22px #00f5ff;text-shadow:0 2px 0 #007d91,0 4px 0 #004653,0 7px 8px #000,0 0 13px #00f5ff}
+ 25%{color:#ff35d3;border-color:#ff35d3;box-shadow:0 7px 0 #78005d,0 11px 22px #000c,0 0 22px #ff35d3;text-shadow:0 2px 0 #9d006e,0 4px 0 #57003d,0 7px 8px #000,0 0 13px #ff35d3}
+ 50%{color:#b5ff00;border-color:#b5ff00;box-shadow:0 7px 0 #4d7200,0 11px 22px #000c,0 0 22px #b5ff00;text-shadow:0 2px 0 #648900,0 4px 0 #354900,0 7px 8px #000,0 0 13px #b5ff00}
+ 75%{color:#ff9d00;border-color:#ff9d00;box-shadow:0 7px 0 #8a4600,0 11px 22px #000c,0 0 22px #ff9d00;text-shadow:0 2px 0 #a65a00,0 4px 0 #623300,0 7px 8px #000,0 0 13px #ff9d00}
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel.sg-wifi-fullscreen button.sg-tv-back#sgTvBackWifi{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 16px)!important;left:16px!important;right:auto!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ width:132px!important;min-width:132px!important;height:54px!important;min-height:54px!important;
+ padding:0 18px!important;margin:0!important;overflow:visible!important;box-sizing:border-box!important;
+ border:3px solid #00f5ff!important;border-radius:15px!important;
+ background:linear-gradient(145deg,#142b43 0%,#06101e 55%,#183b55 100%)!important;
+ font-family:Arial,sans-serif!important;font-size:18px!important;font-weight:1000!important;
+ letter-spacing:3px!important;line-height:1!important;color:#00f5ff!important;
+ -webkit-text-fill-color:currentColor!important;
+ transform:perspective(650px) rotateX(13deg) translateZ(0)!important;
+ transform-style:preserve-3d!important;animation:sgWifiBackFinalRgb 3.2s linear infinite!important;
+ z-index:2147483647!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel.sg-wifi-fullscreen button.sg-tv-back#sgTvBackWifi:before{
+ content:"‹"!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:28px!important;height:28px!important;margin:0!important;border:1px solid currentColor!important;
+ border-radius:50%!important;background:#ffffff18!important;font-size:29px!important;font-weight:500!important;
+ line-height:20px!important;color:inherit!important;-webkit-text-fill:currentColor!important;
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel.sg-wifi-fullscreen button.sg-tv-back#sgTvBackWifi:active{
+ transform:perspective(650px) rotateX(0deg) translateY(5px)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel.sg-wifi-fullscreen button.sg-tv-back#sgTvBackWifi{animation:none!important}
+}
+</style>
+
+
+<style id="sg-wifi-true-edge-to-edge-fullscreen">
+html,body.sg-live-tv-theme{width:100%!important;min-height:100%!important;margin:0!important;padding:0!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen{height:100%!important;overflow:hidden!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;
+ border:0!important;border-radius:0!important;z-index:2147483000!important;box-sizing:border-box!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-card{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-head,
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-note,
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-public-tv-intro{display:none!important}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen .sg-local-tv-frame{
+ position:absolute!important;inset:0!important;display:block!important;width:100vw!important;height:100%!important;
+ min-height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+}
+html body.sg-live-tv-theme #sgWifiPanel.sg-wifi-fullscreen button.sg-tv-back#sgTvBackWifi{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:12px!important;
+ z-index:2147483647!important;
+}
+</style>
+
+ 
+<style id="sg-wifi-speed-indicator-final">
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel #sgTvBackWifi{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:12px!important;right:auto!important;
+ z-index:2147483647!important;display:grid!important;place-items:center!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;padding:0!important;margin:0!important;
+ border:1px solid #7df9e8!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#0b5261,#07182c)!important;color:#eaffff!important;
+ box-shadow:0 5px 18px #000b,0 0 14px #00e6c966!important;
+ font-size:0!important;line-height:0!important;transform:none!important;
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel #sgTvBackWifi:before{content:none!important;display:none!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiPanel #sgTvBackWifi svg{
+ display:block!important;width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;
+ stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:68px!important;right:auto!important;
+ z-index:2147483647!important;display:flex!important;align-items:center!important;gap:9px!important;
+ min-height:46px!important;max-width:calc(100vw - 84px)!important;box-sizing:border-box!important;
+ padding:6px 13px!important;border:1px solid rgba(105,255,224,.72)!important;border-radius:14px!important;
+ color:#eaffff!important;background:rgba(3,23,39,.91)!important;
+ box-shadow:0 5px 18px #0009,0 0 13px #00dfc833!important;
+ -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+ font-family:Arial,sans-serif!important;pointer-events:none!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-icon{
+ display:grid!important;place-items:center!important;width:28px!important;height:28px!important;flex:0 0 28px!important;
+ border-radius:9px!important;background:#087f70!important;color:#fff!important;font-size:17px!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-copy{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator strong{font-size:11px!important;line-height:1.2!important;color:#8fffe9!important;white-space:nowrap!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{font-size:10px!important;line-height:1.2!important;color:#e8faff!important;white-space:nowrap!important}
+@media(max-width:380px){
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator{left:64px!important;padding:5px 8px!important;gap:6px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-icon{width:24px!important;height:24px!important;flex-basis:24px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator strong{font-size:10px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{font-size:9px!important}
+}
+</style>
+
+</head>
+<body class="sg-live-tv-theme sg-wifi-tv-fullscreen">
+<header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
+<nav aria-label="প্রধান মেনু"><a href="/">সব পণ্য</a><a href="/#categories">ক্যাটাগরি</a><a class="live-tv-nav-link" href="/live-tv.html" aria-current="page">📺 LIVE TV</a><a href="/orders.html">আমার অর্ডার</a><a href="/account.html">আমার অ্যাকাউন্ট</a></nav>
+<main>
+<section class="live-tv-section live-tv-page">
+  <div class="section-heading"><div><span class="section-kicker">SMART GEAR ENTERTAINMENT</span><h2>📺 SMART GEAR LIVE TV</h2></div><span class="heading-note">পছন্দের টিভি বেছে দেখুন</span></div>
+  <div class="sg-tv-mode-switch" hidden role="tablist" aria-label="টিভি নির্বাচন">
+    <button type="button" class="sg-tv-mode-btn active sg-mode-wifi" id="sgWifiTab" role="tab" aria-selected="true" aria-controls="sgWifiPanel"><span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="26" rx="4"/><path d="M17 42h14M24 36v6M14 19c5-5 15-5 20 0M18 23c3-3 9-3 12 0M22 27c1-1 3-1 4 0"/><circle cx="24" cy="30" r="1.5"/></svg></span><span class="sg-mode-copy"><strong>SMART GEAR WIFI TV</strong><small>নিজস্ব Wi-Fi নেটওয়ার্ক</small></span><span class="sg-mode-arrow">↗</span></button>
+    <button type="button" class="sg-tv-mode-btn sg-mode-public" id="sgPublicTab" role="tab" aria-selected="false" aria-controls="sgPublicPanel"><span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 9 12 9 18s-3 12-9 18M24 6c-6 6-9 12-9 18s3 12 9 18M10 14h28M10 34h28"/></svg></span><span class="sg-mode-copy"><strong>SMART GEAR PUBLIC TV</strong><small>ফ্রি পাবলিক লাইভ চ্যানেল</small></span><span class="sg-mode-arrow">↗</span></button>
+  </div>
+  <div id="sgWifiPanel" class="sg-tv-mode-panel sg-wifi-fullscreen" role="tabpanel" aria-labelledby="sgWifiTab">
+  <button type="button" class="sg-tv-back" id="sgTvBackWifi" aria-label="Back" title="Back to SMART GEAR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button>
+  <div id="sgWifiSpeedIndicator" class="sg-wifi-speed-indicator" role="status" aria-live="polite" title="Browser network estimate">
+    <span class="sg-wifi-speed-icon" aria-hidden="true">◉</span>
+    <span class="sg-wifi-speed-copy"><strong id="sgWifiSpeedLabel">নেটওয়ার্ক দেখা হচ্ছে</strong><small id="sgWifiSpeedValue">স্পিড তথ্য লোড হচ্ছে</small></span>
+  </div>
+  <div class="sg-public-tv-intro"><strong>📶 SMART GEAR WIFI TV · IP TV</strong><span>আপনার WiFi নেটওয়ার্কের IP TV চ্যানেল</span></div>
+  <section class="sg-local-tv-card" aria-label="SMART GEAR channel list">
+    <div class="sg-local-tv-head"><span class="sg-local-tv-icon">📺</span><div><strong>SMART GEAR LIVE TV CHANNEL LIST</strong><small>নির্দিষ্ট Wi-Fi নেটওয়ার্কে সংযুক্ত থাকলে চ্যানেল তালিকা দেখুন</small></div><a href="http://172.19.17.28/" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খুলুন ↗</a></div>
+    <iframe class="sg-local-tv-frame" data-src="http://172.19.17.28/" title="SMART GEAR Live Channel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    <p class="sg-local-tv-note">এই তালিকা দেখতে সংশ্লিষ্ট Wi-Fi নেটওয়ার্কে সংযুক্ত থাকতে হবে। HTTPS নিরাপত্তার কারণে ব্রাউজার তালিকাটি এমবেড করতে না পারলে “নতুন ট্যাবে খুলুন” চাপুন।</p>
+  </section>
+  </div>
+  <div id="sgPublicPanel" class="sg-tv-mode-panel" role="tabpanel" aria-labelledby="sgPublicTab" hidden>
+  <button type="button" class="sg-tv-back" id="sgTvBackPublic" aria-label="টিভি মেনুতে ফিরে যান" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button>
+  <div id="sgPublicSpeedIndicator" class="sg-wifi-speed-indicator" role="status" aria-live="polite" title="লাইভ ইন্টারনেট ডাউনলোড স্পিড"><span class="sg-wifi-speed-icon" aria-hidden="true">◉</span><span class="sg-wifi-speed-copy"><strong id="sgPublicSpeedLabel">নেটওয়ার্ক দেখা হচ্ছে</strong><small id="sgPublicSpeedValue">স্পিড তথ্য লোড হচ্ছে</small></span></div>
+  <section class="sg-torongo-shell" id="sgTorongoShell" aria-label="TorongoPlus TV">
+   <div class="sg-torongo-head"><div><strong>SMART GEAR IP TV</strong></div></div>
+   <iframe id="sgTorongoFrame" class="sg-torongo-frame" data-src="https://torongoplus.vercel.app/" title="TorongoPlus TV" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </section>
+  <div class="sg-public-tv-intro" style="margin:14px 0 16px;text-align:center"><strong>🌐 SMART GEAR PUBLIC TV</strong></div>
+  <div class="sg-public-player">
+    <div class="sg-public-player-head"><span class="sg-live-dot"></span><strong id="sgPublicNow">চ্যানেল নির্বাচন করুন</strong><a id="sgPublicOpen" href="https://iptv-org.github.io/iptv/countries/bd.m3u" target="_blank" rel="noopener noreferrer">স্ট্রিম লিংক ↗</a></div>
+    <video id="sgPublicVideo" controls playsinline preload="none" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Crect width='1280' height='720' fill='%23031322'/%3E%3Ctext x='50%25' y='48%25' fill='%2355ffe0' font-size='64' text-anchor='middle' font-family='Arial'%3ESMART GEAR%3C/text%3E%3Ctext x='50%25' y='60%25' fill='white' font-size='34' text-anchor='middle' font-family='Arial'%3EPUBLIC TV%3C/text%3E%3C/svg%3E"></video>
+    <p id="sgPublicStatus" role="status">একটি চ্যানেল বেছে নিন। প্রথমবার চালু হতে কয়েক সেকেন্ড লাগতে পারে।</p>
+  </div>
+  <div class="sg-public-tools"><input id="sgPublicSearch" type="search" placeholder="🔎 চ্যানেলের নাম লিখে খুঁজুন..." aria-label="চ্যানেল খুঁজুন"><select id="sgPublicFilter" aria-label="ক্যাটাগরি"><option value="all">সব চ্যানেল</option><option value="news">সংবাদ</option><option value="entertainment">বিনোদন</option><option value="sports">খেলাধুলা</option><option value="music">গান</option><option value="other">অন্যান্য</option><option value="international">আন্তর্জাতিক</option><option value="documentary">ডকুমেন্টারি</option></select></div>
+  <div class="sg-public-channel-grid" id="sgPublicChannels">
+    <button type="button" class="sg-public-channel" data-name="Ananda TV" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/anandatv.stream/live-orgin/anandatv.stream/playlist.m3u8">📺 <span>Ananda TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="ATN Bangla" data-group="entertainment" data-url="https://tvsen5.aynaott.com/atnbangla/index.m3u8">📺 <span>ATN Bangla</span></button>
+    <button type="button" class="sg-public-channel" data-name="Bangla Vision" data-group="entertainment" data-url="https://tvsen5.aynaott.com/banglavision/index.m3u8">📺 <span>Bangla Vision</span></button>
+    <button type="button" class="sg-public-channel" data-name="Boishakhi TV" data-group="entertainment" data-url="https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8">🌸 <span>Boishakhi TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Channel S Bangladesh" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/channels.stream/live-orgin/channels.stream/playlist.m3u8">🎭 <span>Channel S</span></button>
+    <button type="button" class="sg-public-channel" data-name="Ekhon TV" data-group="news" data-url="https://tplay.live/out/bangladesh/ekhontv.index.m3u8">📰 <span>Ekhon TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Ekushey TV" data-group="news" data-url="https://ekusheyserver.com/etvlivesn.m3u8">📰 <span>Ekushey TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Green TV" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/greentv.stream/live-orgin/greentv.stream/playlist.m3u8">📺 <span>Green TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Maasranga TV" data-group="entertainment" data-url="https://tvsen5.aynaott.com/maasrangatv/index.m3u8">🦜 <span>Maasranga TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="My TV Bangladesh" data-group="entertainment" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/mytv-up-off.stream/live-orgin/mytv-up-off.stream/playlist.m3u8">📺 <span>My TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="NAN TV" data-group="news" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/nantv.stream/live-orgin/nantv.stream/playlist.m3u8">📰 <span>NAN TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Nexus TV" data-group="entertainment" data-url="https://tvsen6.aynaott.com/Epm7WrFa/index.m3u8">📺 <span>Nexus TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="NTV Bangladesh" data-group="entertainment" data-url="https://tvsen5.aynaott.com/xV4jEKf3D9zc/index.m3u8">📺 <span>NTV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Rajdhani TV" data-group="entertainment" data-url="https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8">📺 <span>Rajdhani TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="RTV Bangladesh" data-group="entertainment" data-url="https://app24.jagobd.com.bd/c3VydmVyX8RpbEU9Mi8xNy8yMFDEEHGcfRgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcEdsEfeDeKiNkVN3PTOmdFseWRtaW51aiPhnPTI2/rtv-sg.stream/index.m3u8">📺 <span>RTV</span></button>
+    <button type="button" class="sg-public-channel" data-name="T Sports" data-group="sports" data-url="https://tvsen5.aynaott.com/TnMn5kZz8aLm/index.m3u8">🏏 <span>T Sports</span></button>
+    <button type="button" class="sg-public-channel" data-name="ATN Music" data-group="music" data-url="https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/atnmusic.stream/playlist.m3u8">🎵 <span>ATN Music</span></button>
+    <button type="button" class="sg-public-channel" data-name="Madani Channel Bangla" data-group="other" data-url="https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8">📡 <span>Madani Channel</span></button>
+    <button type="button" class="sg-public-channel" data-name="Vokta TV" data-group="other" data-url="https://vokta.raytahost.com/live/voktatv/index.m3u8">📺 <span>Vokta TV</span></button>
+
+    <button type="button" class="sg-public-channel" data-name="Al Jazeera English" data-group="news" data-url="https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8">🌍 <span>Al Jazeera English</span></button>
+    <button type="button" class="sg-public-channel" data-name="DW English" data-group="news" data-url="https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8">📰 <span>DW English</span></button>
+    <button type="button" class="sg-public-channel" data-name="CGTN English" data-group="news" data-url="https://news.cgtn.com/resource/live/english/cgtn-news.m3u8">📰 <span>CGTN English</span></button>
+    <button type="button" class="sg-public-channel" data-name="BBC News" data-group="news" data-url="https://vs-hls-push-uk.live.fastly.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/iptv_hd_abr_v1.m3u8">📰 <span>BBC News</span></button>
+    <button type="button" class="sg-public-channel" data-name="Reuters TV" data-group="news" data-url="https://reuters-reutersnow-1-eu.rakuten.wurl.tv/playlist.m3u8">📰 <span>Reuters TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="NBC News NOW" data-group="news" data-url="https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001">📰 <span>NBC News NOW</span></button>
+    <button type="button" class="sg-public-channel" data-name="Sky News Arabia" data-group="news" data-url="https://stream.skynewsarabia.com/hls/sna.m3u8">📰 <span>Sky News Arabia</span></button>
+    <button type="button" class="sg-public-channel" data-name="NHK World Japan" data-group="international" data-url="https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8">🌏 <span>NHK World Japan</span></button>
+    <button type="button" class="sg-public-channel" data-name="Arirang World" data-group="international" data-url="http://amdlive.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/chunklist_b2256000_sleng.m3u8">🌏 <span>Arirang World</span></button>
+    <button type="button" class="sg-public-channel" data-name="Dubai TV" data-group="international" data-url="https://dmisxthvll.cdn.mgmlcdn.com/dubaitvht/smil:dubaitv.stream.smil/playlist.m3u8">📺 <span>Dubai TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Abu Dhabi TV" data-group="international" data-url="http://admdn2.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/chunklist.m3u8">📺 <span>Abu Dhabi TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Ajman TV" data-group="international" data-url="https://cdn1.logichost.in/ajmantv/live/playlist.m3u8">📺 <span>Ajman TV</span></button>
+    <button type="button" class="sg-public-channel" data-name="Al Jazeera Mubasher" data-group="international" data-url="https://live-hls-web-ajm.getaj.net/AJM/index.m3u8">🌍 <span>Al Jazeera Mubasher</span></button>
+    <button type="button" class="sg-public-channel" data-name="Al Jazeera 2" data-group="international" data-url="https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8">🌍 <span>Al Jazeera 2</span></button>
+    <button type="button" class="sg-public-channel" data-name="Abu Dhabi Sports 1" data-group="sports" data-url="https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/index.m3u8">🏅 <span>Abu Dhabi Sports 1</span></button>
+    <button type="button" class="sg-public-channel" data-name="Abu Dhabi Sports 2" data-group="sports" data-url="https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8">🏅 <span>Abu Dhabi Sports 2</span></button>
+    <button type="button" class="sg-public-channel" data-name="Al Jazeera Documentary" data-group="documentary" data-url="https://live-hls-web-ajd.getaj.net/AJD/index.m3u8">🎬 <span>Al Jazeera Documentary</span></button>
+    <button type="button" class="sg-public-channel" data-name="ZDFinfo" data-group="documentary" data-url="https://zdf-hls-17.akamaized.net/hls/live/2016500/de/veryhigh/master.m3u8">🎬 <span>ZDFinfo</span></button>
+    <button type="button" class="sg-public-channel" data-name="ZDFneo" data-group="entertainment" data-url="https://zdf-hls-16.akamaized.net/hls/live/2016499/de/veryhigh/master.m3u8">📺 <span>ZDFneo</span></button>
+    <button type="button" class="sg-public-channel" data-name="Tagesschau24" data-group="news" data-url="https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8">📰 <span>Tagesschau24</span></button>
+    <button type="button" class="sg-public-channel" data-name="BR Nord" data-group="international" data-url="https://mcdn.br.de/br/fs/bfs_nord/hls/de/master.m3u8">📺 <span>BR Nord</span></button>
+    <button type="button" class="sg-public-channel" data-name="HR Fernsehen" data-group="international" data-url="https://hrhlsde.akamaized.net/hls/live/2024526/hrhlsde/master.m3u8">📺 <span>HR Fernsehen</span></button>
+    <button type="button" class="sg-public-channel" data-name="MDR Sachsen" data-group="international" data-url="https://mdrtvsnhls.akamaized.net/hls/live/2016928/mdrtvsn/master.m3u8">📺 <span>MDR Sachsen</span></button>
+    <button type="button" class="sg-public-channel" data-name="NDR Hamburg" data-group="international" data-url="https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_hh/master.m3u8">📺 <span>NDR Hamburg</span></button>
+    <button type="button" class="sg-public-channel" data-name="RBB Berlin" data-group="international" data-url="https://rbb-hls-berlin.akamaized.net/hls/live/2017824/rbb_berlin/master.m3u8">📺 <span>RBB Berlin</span></button>
+    <button type="button" class="sg-public-channel" data-name="NASA TV Media" data-group="other" data-url="https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8">🚀 <span>NASA TV Media</span></button>
+    <button type="button" class="sg-public-channel" data-name="BTV Official" data-group="other" data-url="https://www.btvlive.gov.bd/channel/BTV">🇧🇩 <span>BTV Official</span></button>
+    <button type="button" class="sg-public-channel" data-name="BTV News Official" data-group="news" data-url="https://www.btvlive.gov.bd/channel/BTV-News">🇧🇩 <span>BTV News Official</span></button>
+    <button type="button" class="sg-public-channel" data-name="BTV Chattogram Official" data-group="other" data-url="https://www.btvlive.gov.bd/channel/BTV-Chattogram">🇧🇩 <span>BTV Chattogram</span></button>
+    <button type="button" class="sg-public-channel" data-name="Sangsad TV Official" data-group="other" data-url="https://www.btvlive.gov.bd/channel/Sangsad-Television">🇧🇩 <span>Sangsad TV</span></button>
+  </div>
+  <p class="sg-public-disclaimer">এই প্লেয়ার প্রকাশ্যে তালিকাভুক্ত ফ্রি স্ট্রিম ও কিছু সম্প্রচারকের অফিসিয়াল লাইভ পেজ ব্যবহার করে; SMART GEAR ভিডিও হোস্ট করে না। স্ট্রিম বন্ধ, অঞ্চল-সীমাবদ্ধ বা এমবেডে বাধা থাকলে নাও চলতে পারে। BTV-এর অফিসিয়াল পেজ নতুন ট্যাবে খুলবে। <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener noreferrer">IPTV তালিকার উৎস</a> · <a href="https://github.com/Free-TV/IPTV" target="_blank" rel="noopener noreferrer">Free-TV তালিকার উৎস</a> · <a href="https://www.btvlive.gov.bd/" target="_blank" rel="noopener noreferrer">BTV অফিসিয়াল</a></p>
+  </div>
+</section>
+</main>
+
+<style>
+.sg-tv-player-wrap{margin:18px 0 20px;padding:12px;border-radius:18px;background:#041526;border:1px solid #ffffff2b;box-shadow:0 12px 30px #00101e45}
+.sg-tv-player-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#fff;padding:5px 4px 12px}
+.sg-tv-player-head strong{flex:1;font-size:15px}
+.sg-tv-player-head a{color:#a9f2df;font-size:12px;font-weight:800;text-decoration:none}
+.sg-live-dot{width:9px;height:9px;border-radius:50%;background:#ff394f;box-shadow:0 0 10px #ff394f;display:inline-block}
+#sgTvFrame{display:block;width:100%;aspect-ratio:16/9;min-height:220px;border:0;border-radius:12px;background:#000}
+.sg-tv-hint{margin:10px 4px 2px;color:#c6dedb;font-size:12px;line-height:1.5}
+.sg-tv-category{margin:20px 0 12px;color:#ff7898;font-size:20px;font-weight:900}.sg-tv-channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sg-tv-channel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border:1px solid #ffffff35;border-radius:13px;background:#ffffff12;color:#fff!important;font-weight:800;cursor:pointer;transition:.2s}
+.sg-tv-channel:hover,.sg-tv-channel.active{background:linear-gradient(120deg,#0b7890,#0c9b78);border-color:#7cf2d1;box-shadow:0 6px 18px #00101e35}
+@media(max-width:520px){.sg-tv-channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sgTvFrame{min-height:190px}}
+
+.sg-local-tv-card{margin:16px 0 22px;padding:14px;border:1px solid #25c9a080;border-radius:17px;background:linear-gradient(115deg,#062b45,#087f70);color:#fff;box-shadow:0 10px 24px #062b4530}
+.sg-local-tv-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sg-local-tv-head>div{display:grid;gap:4px;flex:1}.sg-local-tv-head strong{font-weight:950}.sg-local-tv-head small,.sg-local-tv-note{color:#d8fff5;font-size:12px}
+.sg-local-tv-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#ffffff20;font-size:26px}
+.sg-local-tv-card a{padding:9px 13px;border-radius:999px;background:#ffdf00;color:#152b3b!important;font-size:12px;font-weight:900;text-decoration:none}
+.sg-local-tv-frame{display:block;width:100%;height:clamp(300px,62vw,620px);border:0;border-radius:12px;background:#000}
+.sg-local-tv-note{margin:10px 2px 0;line-height:1.5}
+
+/* SMART GEAR Live TV refresh — all original channels and local IP remain unchanged */
+.live-tv-page{padding:clamp(16px,3vw,30px)!important;border:1px solid #d9ebe7;background:linear-gradient(145deg,#f8fffd,#edf7f5 48%,#f5f8ff)!important;color:#172b3a!important;box-shadow:0 18px 45px #0c665214!important}
+.live-tv-page .section-heading{align-items:center;margin-bottom:20px}
+.live-tv-page .section-heading h2{margin:3px 0 0;font-size:clamp(28px,5vw,42px);background:none!important;color:#075f55!important;-webkit-text-fill-color:#075f55!important;animation:none!important}
+.live-tv-page .section-kicker{color:#0b8a76!important;font-weight:900;letter-spacing:2px}
+.live-tv-page .heading-note{background:#e0f5ef;border:1px solid #c5e9de;color:#086c5d!important}
+.sg-local-tv-card{padding:clamp(12px,2.5vw,20px);border:1px solid #bce8dc;background:linear-gradient(135deg,#06384b,#087f70 72%,#13a58b);box-shadow:0 14px 32px #075d5030}
+.sg-local-tv-icon{background:#ffffff24;border:1px solid #ffffff35;box-shadow:inset 0 1px 0 #ffffff55,0 8px 18px #001c3030}
+.sg-local-tv-head strong{font-size:clamp(15px,2.2vw,19px);letter-spacing:.4px}
+.sg-local-tv-head small{line-height:1.5}
+.sg-local-tv-card a{background:#fff;color:#076b5d!important;box-shadow:0 4px 12px #001b2530;transition:transform .2s,box-shadow .2s}
+.sg-local-tv-card a:hover{transform:translateY(-2px);box-shadow:0 7px 16px #001b2540}
+.sg-local-tv-frame{height:clamp(260px,58vw,600px);border:2px solid #ffffff55;box-shadow:0 8px 22px #00192350}
+.sg-local-tv-note{line-height:1.65}
+.sg-tv-player-wrap{padding:clamp(12px,2.5vw,20px);border:1px solid #173b4b;border-radius:20px;background:linear-gradient(145deg,#071b2e,#0b3443);box-shadow:0 14px 32px #102d3c22}
+.sg-tv-player-head{padding:5px 3px 13px}
+.sg-tv-player-head strong{font-size:clamp(14px,2vw,17px)}
+#sgTvFrame{min-height:220px;border:1px solid #ffffff25;box-shadow:0 8px 22px #0007}
+.sg-tv-hint{line-height:1.65}
+.sg-tv-category{display:flex;align-items:center;gap:9px;margin:27px 0 13px;padding-bottom:9px;border-bottom:1px solid #d2e8e1;color:#075f55!important;font-size:clamp(17px,2.5vw,21px)}
+.sg-tv-channel-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.sg-tv-channel{position:relative;overflow:hidden;min-height:64px;padding:12px 10px;border:1px solid #d8e9e4;border-radius:15px;background:linear-gradient(145deg,#fff,#f4fbf8);color:#183c43!important;box-shadow:0 5px 13px #123d3510,inset 0 1px 0 #fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.sg-tv-channel:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#0ba98b,#168bd2);opacity:.55}
+.sg-tv-channel:hover,.sg-tv-channel.active{transform:translateY(-3px);border-color:#0da88c;background:linear-gradient(135deg,#e5faf2,#e9f5ff);color:#075f55!important;box-shadow:0 10px 20px #087f7020}
+.sg-tv-channel.active{outline:2px solid #0c9e83;outline-offset:1px}
+@media(max-width:520px){.live-tv-page{padding:13px!important;border-radius:18px!important}.sg-local-tv-head{align-items:flex-start}.sg-local-tv-head>div{min-width:calc(100% - 64px)}.sg-local-tv-head>a{margin-left:60px}.sg-local-tv-frame{height:330px}.sg-tv-channel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-tv-channel{min-height:58px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sg-tv-channel,.sg-local-tv-card a{transition:none!important}}
+
+</style>
+<script>
+(()=>{const frame=document.getElementById('sgTvFrame'),name=document.getElementById('sgTvNow'),open=document.getElementById('sgTvOpen');document.querySelectorAll('.sg-tv-channel').forEach(btn=>btn.addEventListener('click',()=>{const url=btn.dataset.url;name.textContent=btn.dataset.name;open.href=url;document.querySelectorAll('.sg-tv-channel').forEach(b=>b.classList.toggle('active',b===btn));if(btn.dataset.open==='external'){window.open(url,'_blank','noopener,noreferrer');return;}frame.src=url;}));})();
+</script><footer>© SMART GEAR · আপনার বিশ্বস্ত অনলাইন স্টোর</footer>
+<!-- SMART GEAR LIVE TV FINAL OVERRIDE 2026-12-20 -->
+<style id="sg-tv-two-mode-layout">
+.sg-tv-mode-switch[hidden]{display:none!important}
+.sg-tv-back{display:inline-flex;align-items:center;margin:0 0 14px;padding:10px 15px;border:1px solid #2ac9ad;border-radius:999px;background:#082d43;color:#eafffb;font-weight:900;cursor:pointer}
+.sg-tv-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+.sg-tv-mode-btn{min-height:62px;padding:12px 14px;border:1px solid #28cdb0;border-radius:16px;background:linear-gradient(135deg,#092b43,#0b4651);color:#eafffb;font-size:clamp(14px,2vw,18px);font-weight:950;cursor:pointer;box-shadow:0 8px 20px #00101e30;transition:.2s}
+.sg-tv-mode-btn.active{background:linear-gradient(120deg,#087f86,#087d69);border-color:#76ffe4;box-shadow:0 0 0 2px #45e6c655,0 10px 24px #00101e45;color:#fff}
+.sg-tv-mode-btn:focus-visible{outline:3px solid #ffe36b;outline-offset:3px}
+.sg-tv-mode-panel[hidden]{display:none!important}
+.sg-public-tv-intro{display:flex;flex-direction:column;gap:5px;margin:0 0 14px;padding:15px 17px;border:1px solid #26d7b477;border-radius:16px;background:linear-gradient(110deg,#062c43,#087d70);color:#fff}
+.sg-public-tv-intro strong{font-size:18px;font-weight:950;letter-spacing:.4px}
+.sg-public-tv-intro span{font-size:12px;color:#d7fff6}
+@media(max-width:520px){.sg-tv-mode-switch{gap:8px}.sg-tv-mode-btn{min-height:68px;padding:9px 7px;font-size:13px;border-radius:13px}}
+</style>
+<script id="sg-tv-mode-switch">
+(()=>{const menu=document.querySelector('.sg-tv-mode-switch'),wifiTab=document.getElementById('sgWifiTab'),publicTab=document.getElementById('sgPublicTab'),wifiPanel=document.getElementById('sgWifiPanel'),publicPanel=document.getElementById('sgPublicPanel');if(!menu||!wifiTab||!publicTab||!wifiPanel||!publicPanel)return;function loadFrame(frame){if(frame&&!frame.getAttribute('src')){const url=frame.dataset.src;if(url)frame.setAttribute('src',url);}}function unloadFrame(frame){if(frame&&frame.hasAttribute('src')){frame.dataset.src=frame.getAttribute('src');frame.removeAttribute('src');}}function show(which){menu.hidden=!!which;wifiPanel.hidden=which!=='wifi';publicPanel.hidden=which!=='public';wifiPanel.classList.toggle('sg-wifi-fullscreen',which==='wifi');document.body.classList.toggle('sg-wifi-tv-fullscreen',which==='wifi');document.body.classList.toggle('sg-torongo-fullscreen',which==='public');wifiTab.classList.toggle('active',which==='wifi');publicTab.classList.toggle('active',which==='public');wifiTab.setAttribute('aria-selected',String(which==='wifi'));publicTab.setAttribute('aria-selected',String(which==='public'));if(which==='wifi'){unloadFrame(document.getElementById('sgTorongoFrame'));loadFrame(document.querySelector('.sg-local-tv-frame'));requestAnimationFrame(()=>document.getElementById('sgWifiPanel')?.scrollTo(0,0));}else if(which==='public'){unloadFrame(document.querySelector('.sg-local-tv-frame'));loadFrame(document.getElementById('sgTorongoFrame'));requestAnimationFrame(()=>document.getElementById('sgTorongoFrame')?.focus({preventScroll:true}));}else{unloadFrame(document.querySelector('.sg-local-tv-frame'));unloadFrame(document.getElementById('sgTorongoFrame'));}}wifiTab.addEventListener('click',()=>show('wifi'));publicTab.addEventListener('click',()=>show('public'));document.getElementById('sgTvBackWifi')?.addEventListener('click',()=>show(''));document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>show(''));show('');})();
+</script>
+
+
+<style id="sg-torongo-embed-style">
+.sg-torongo-shell{margin:14px 0 20px;padding:13px;border:1px solid #43dcca;border-radius:18px;background:linear-gradient(145deg,#08233c,#075b61);box-shadow:0 14px 32px #0006;color:#fff}
+.sg-torongo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sg-torongo-head>div{display:grid;gap:4px}.sg-torongo-head strong{font-size:17px;font-weight:950;letter-spacing:.4px}.sg-torongo-head small,.sg-torongo-note{color:#c8e8e9;font-size:12px;line-height:1.55}
+.sg-torongo-head a{padding:9px 13px;border-radius:999px;background:#d9fff4;color:#064c4a!important;font-size:12px;font-weight:900;text-decoration:none}
+.sg-torongo-frame{display:block;width:100%;height:clamp(520px,78vh,850px);border:1px solid #5ce9d5;border-radius:12px;background:#fff}
+.sg-torongo-note{margin:9px 2px 0}
+@media(max-width:520px){.sg-torongo-shell{padding:9px}.sg-torongo-frame{height:75vh;min-height:480px}}
+</style>
+<style id="sg-public-tv-player-style">
+.sg-public-howto{display:grid;gap:5px;margin:12px 0;padding:13px 15px;border-radius:14px;background:#0b3545;border:1px solid #2bcbb0;color:#eafffb;font-size:13px}
+.sg-public-howto b{font-size:15px;color:#73ffe1;margin-bottom:3px}
+.sg-public-player{padding:12px;border-radius:18px;background:linear-gradient(145deg,#03101e,#092e40);border:1px solid #20cdb077;box-shadow:0 14px 32px #0005}
+.sg-public-player-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#fff;padding:4px 3px 12px}
+.sg-public-player-head strong{flex:1;font-size:15px}
+.sg-public-player-head a{color:#9ff5e2;font-size:12px;font-weight:800}
+#sgPublicVideo{display:block;width:100%;aspect-ratio:16/9;max-height:68vh;background:#000;border:1px solid #ffffff25;border-radius:12px}
+#sgPublicStatus{margin:9px 3px 1px;color:#c8e9e3;font-size:12px;line-height:1.5}
+.sg-public-tools{display:grid;grid-template-columns:1fr 180px;gap:9px;margin:15px 0 12px}
+.sg-public-tools input,.sg-public-tools select{width:100%;min-width:0;padding:12px;border-radius:12px;border:1px solid #2b8b81;background:#06263b;color:#fff;font:inherit}
+.sg-public-tools input::placeholder{color:#b5d8d2}
+.sg-public-channel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.sg-public-channel{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:55px;padding:11px;border:1px solid #2c7180;border-radius:13px;background:linear-gradient(145deg,#0c3046,#102c48);color:#eafffb;font-weight:850;cursor:pointer;text-align:left}
+.sg-public-channel:hover,.sg-public-channel.active{background:linear-gradient(120deg,#087f86,#087d69);border-color:#69ffe2;box-shadow:0 7px 18px #00101e55}
+.sg-public-channel[hidden]{display:none!important}
+.sg-public-disclaimer{margin:13px 2px 2px;color:#c8e9e3;font-size:11px;line-height:1.6}
+.sg-public-disclaimer a{color:#77f5de}
+@media(max-width:520px){.sg-public-tools{grid-template-columns:1fr}.sg-public-channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-public-channel{font-size:12px;min-height:53px;padding:9px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script id="sg-public-tv-player">
+(()=>{const video=document.getElementById('sgPublicVideo'),now=document.getElementById('sgPublicNow'),open=document.getElementById('sgPublicOpen'),status=document.getElementById('sgPublicStatus'),search=document.getElementById('sgPublicSearch'),filter=document.getElementById('sgPublicFilter'),getCards=()=>[...document.querySelectorAll('.sg-public-channel')],cards=getCards();if(!video||!cards.length)return;let hls=null;function play(card){const url=card.dataset.url;getCards().forEach(x=>x.classList.toggle('active',x===card));now.textContent=card.dataset.name;open.href=url;status.textContent='চ্যানেল লোড হচ্ছে…';if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();if(!/\.(m3u8|m3u)(\?|$)/i.test(url)){window.open(url,'_blank','noopener,noreferrer');status.textContent='সম্প্রচারকের অফিসিয়াল পেজ নতুন ট্যাবে খোলা হয়েছে।';return;}if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().then(()=>status.textContent='চ্যানেল চলছে।').catch(()=>status.textContent='Play চাপুন। না চললে “স্ট্রিম লিংক” খুলে দেখুন।');}else if(window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().then(()=>status.textContent='চ্যানেল চলছে।').catch(()=>status.textContent='Play চাপুন।'));hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)status.textContent='এই স্ট্রিমটি এখন চালানো যাচ্ছে না। অন্য চ্যানেল বেছে নিন অথবা “স্ট্রিম লিংক” খুলুন।';});}else{status.textContent='এই ব্রাউজারে HLS সমর্থন নেই। স্ট্রিম লিংক খুলে দেখুন।';}}document.getElementById('sgPublicChannels').addEventListener('click',e=>{const card=e.target.closest('.sg-public-channel');if(card)play(card)});function apply(){const q=(search.value||'').trim().toLowerCase(),g=filter.value;getCards().forEach(card=>{const matchName=card.dataset.name.toLowerCase().includes(q),matchGroup=g==='all'||card.dataset.group===g;card.hidden=!(matchName&&matchGroup);});}search.addEventListener('input',apply);filter.addEventListener('change',apply);document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>{if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute('src');video.load();});})();
+</script>
+
+
+
+<style id="sg-live-tv-visual-refresh-20261220-v2">
+/* High-priority final theme for the complete Live TV page. */
+html,html:has(body.sg-live-tv-theme){min-height:100%;background:#050d1d!important}
+html body.sg-live-tv-theme{
+ min-height:100vh!important;margin:0!important;color:#f4fbff!important;
+ background:radial-gradient(ellipse at 8% 5%,rgba(0,229,190,.34),transparent 32%),radial-gradient(ellipse at 92% 12%,rgba(91,104,255,.34),transparent 35%),linear-gradient(135deg,#030918 0%,#082b45 52%,#111633 100%)!important;
+ background-attachment:fixed!important
+}
+html body.sg-live-tv-theme .live-tv-section{background:transparent!important}
+html body.sg-live-tv-theme .live-tv-page{
+ color:#f4fbff!important;background:linear-gradient(145deg,rgba(5,20,43,.98),rgba(5,53,66,.98) 55%,rgba(17,24,62,.98))!important;
+ border:1px solid #43dcca!important;border-radius:25px!important;box-shadow:0 24px 70px #0009,inset 0 1px #ffffff22!important
+}
+html body.sg-live-tv-theme .section-heading h2{
+ color:#62ffe4!important;-webkit-text-fill-color:#62ffe4!important;
+ text-shadow:0 0 14px #13d8c4,0 0 30px #277cff99!important;animation:sgTvTitlePulse 3s ease-in-out infinite alternate!important
+}
+html body.sg-live-tv-theme .section-kicker{color:#67ffe5!important}
+html body.sg-live-tv-theme .heading-note{color:#eaffff!important;background:#103c55!important;border:1px solid #43dcca!important}
+html body.sg-live-tv-theme .sg-tv-mode-switch{gap:16px!important}
+html body.sg-live-tv-theme .sg-tv-mode-btn{
+ display:flex!important;align-items:center!important;gap:16px!important;min-height:118px!important;padding:17px!important;
+ color:#fff!important;text-align:left!important;background:linear-gradient(135deg,#102847 0%,#075663 60%,#182d5a 100%)!important;
+ border:2px solid #38cdbf!important;border-radius:20px!important;box-shadow:0 12px 30px #0007!important
+}
+html body.sg-live-tv-theme .sg-tv-mode-btn:hover,html body.sg-live-tv-theme .sg-tv-mode-btn.active{
+ background:linear-gradient(120deg,#087f86,#087d69 55%,#3155a0)!important;border-color:#a0ffec!important;transform:translateY(-2px)!important;box-shadow:0 0 0 3px #43e8d044,0 16px 35px #0008!important
+}
+html body.sg-live-tv-theme .sg-mode-icon{
+ width:70px!important;height:70px!important;min-width:70px!important;flex:0 0 70px!important;display:grid!important;place-items:center!important;
+ border-radius:19px!important;background:linear-gradient(145deg,#11d6ad,#08749f)!important;border:2px solid #d7fff5!important;box-shadow:0 8px 22px #0008!important
+}
+html body.sg-live-tv-theme .sg-mode-public .sg-mode-icon{background:linear-gradient(145deg,#579bff,#633bd0)!important}
+html body.sg-live-tv-theme .sg-mode-icon svg{display:block!important;width:42px!important;height:42px!important;fill:none!important;stroke:#fff!important;stroke-width:2.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body.sg-live-tv-theme .sg-mode-copy strong{color:#fff!important;font-size:17px!important;font-weight:950!important}
+html body.sg-live-tv-theme .sg-mode-copy small{color:#c8f2f0!important}
+html body.sg-live-tv-theme .sg-mode-arrow{color:#8affeb!important}
+html body.sg-live-tv-theme .sg-public-tv-intro,html body.sg-live-tv-theme .sg-local-tv-card{color:#fff!important;background:linear-gradient(120deg,#082b49,#087f78 58%,#2454a1)!important;border:1px solid #55e9d4!important}
+html body.sg-live-tv-theme .sg-public-howto,html body.sg-live-tv-theme .sg-public-player{color:#efffff!important;background:linear-gradient(145deg,#0b2943,#0b4652)!important;border:1px solid #3ccbbd!important}
+html body.sg-live-tv-theme .sg-public-channel{color:#efffff!important;background:linear-gradient(145deg,#102b49,#124b59)!important;border:1px solid #317f91!important}
+html body.sg-live-tv-theme .sg-public-channel:hover,html body.sg-live-tv-theme .sg-public-channel.active{color:#fff!important;background:linear-gradient(120deg,#087f86,#3155a0)!important;border-color:#8affeb!important}
+html body.sg-live-tv-theme .sg-public-tools input,html body.sg-live-tv-theme .sg-public-tools select{background:#0b2943!important;color:#fff!important;border:1px solid #3b9c9a!important}
+html body.sg-live-tv-theme .sg-public-tools input::placeholder,html body.sg-live-tv-theme #sgPublicStatus,html body.sg-live-tv-theme .sg-public-disclaimer,html body.sg-live-tv-theme .sg-local-tv-note{color:#c8e8e9!important}
+html body.sg-live-tv-theme .sg-public-disclaimer a,html body.sg-live-tv-theme .sg-local-tv-head a{color:#80ffe8!important}
+html body.sg-live-tv-theme .sg-tv-back{background:linear-gradient(120deg,#087f86,#3155a0)!important;color:#fff!important;border-color:#65e9db!important}
+html body.sg-live-tv-theme footer{background:#050d20!important;color:#d8f8f4!important}
+@keyframes sgTvTitlePulse{from{filter:drop-shadow(0 0 3px #13d8c4)}to{filter:drop-shadow(0 0 13px #4e91ff)}}
+@media(max-width:520px){html body.sg-live-tv-theme .sg-tv-mode-switch{grid-template-columns:1fr!important;gap:12px!important}html body.sg-live-tv-theme .sg-tv-mode-btn{min-height:94px!important;padding:13px!important}html body.sg-live-tv-theme .sg-mode-icon{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}html body.sg-live-tv-theme .sg-mode-icon svg{width:35px!important;height:35px!important}}
+@media(prefers-reduced-motion:reduce){html body.sg-live-tv-theme .section-heading h2{animation:none!important}}
+
+/* PUBLIC TV: TorongoPlus uses the full available screen */
+html body.sg-live-tv-theme.sg-torongo-fullscreen{overflow:hidden!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-shell{
+ position:fixed!important;inset:0!important;z-index:9998!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;background:#000!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-frame{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-height:100vh!important;border:0!important;border-radius:0!important;background:#000!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-head{
+ position:absolute!important;z-index:2!important;top:10px!important;right:10px!important;
+ margin:0!important;padding:8px 10px!important;border-radius:12px!important;
+ background:#061b2ddd!important;backdrop-filter:blur(8px)!important
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-head small,
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-torongo-note{display:none!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .sg-tv-back#sgTvBackPublic{
+ position:fixed!important;z-index:10000!important;top:10px!important;left:10px!important;
+ margin:0!important;background:#073b50ee!important;border:1px solid #65e9db!important;
+ box-shadow:0 4px 18px #0008!important
+}
+
+
+/* Public TV: clean viewing layout — hide store navigation and unrelated page chrome only in Public TV mode. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen>header.top,
+html body.sg-live-tv-theme.sg-torongo-fullscreen>nav,
+html body.sg-live-tv-theme.sg-torongo-fullscreen main>.live-tv-section>.section-heading,
+html body.sg-live-tv-theme.sg-torongo-fullscreen main>.live-tv-section>.sg-tv-mode-switch{
+ display:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen main,
+html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-section,
+html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-page,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+ width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:#000!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+ min-height:100vh!important;min-height:100dvh!important;padding:54px 10px 14px!important;
+ overflow-y:auto!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-public-tv-intro{
+ display:block!important;margin:0 0 10px!important;padding:8px 4px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#fff!important;text-align:center!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-public-tv-intro strong{
+ display:block!important;color:#62ffe4!important;font-size:clamp(19px,4vw,27px)!important;
+ font-weight:950!important;letter-spacing:.5px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-tools,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-disclaimer,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-howto{
+ display:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-player{
+ margin:0 auto 12px!important;padding:8px!important;width:100%!important;max-width:1200px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicVideo{
+ width:100%!important;max-height:none!important;aspect-ratio:16/9!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels{
+ width:100%!important;max-width:1200px!important;margin:12px auto 0!important;
+}
+
+</style>
+
+
+<!-- Robust TV back control: keep it outside the embedded iframe stacking context. -->
+
+
+<!-- Enforce bottom-left Back control position on the parent page. -->
+
+
+
+<!-- Final SMART GEAR Back button correction -->
+
+
+
+
+
+<script id="sg-wifi-speed-indicator-script">
+(()=>{
+ const panel=document.getElementById('sgWifiPanel');
+ const publicPanel=document.getElementById('sgPublicPanel');
+ const displays=[
+  {label:document.getElementById('sgWifiSpeedLabel'),value:document.getElementById('sgWifiSpeedValue'),icon:document.querySelector('#sgWifiSpeedIndicator .sg-wifi-speed-icon')},
+  {label:document.getElementById('sgPublicSpeedLabel'),value:document.getElementById('sgPublicSpeedValue'),icon:document.querySelector('#sgPublicSpeedIndicator .sg-wifi-speed-icon')}
+ ].filter(x=>x.label&&x.value);
+ if(!panel||!publicPanel||!displays.length)return;
+ let previous=null,busy=false,timer=null;
+ const active=()=>(!panel.hidden&&document.body.classList.contains('sg-wifi-tv-fullscreen'))||(!publicPanel.hidden&&document.body.classList.contains('sg-torongo-fullscreen'));
+ const show=(heading,message,glyph)=>displays.forEach(d=>{d.label.textContent=heading;d.value.textContent=message;if(d.icon)d.icon.textContent=glyph;});
+ async function measure(){
+  if(busy||!active()||document.hidden)return;
+  if(navigator.onLine===false){show('ইন্টারনেট ডাউনলোড স্পিড','ইন্টারনেট সংযোগ নেই','×');return;}
+  busy=true;const started=performance.now();
+  try{
+   const response=await fetch('https://speed.cloudflare.com/__down?bytes=131072&t='+Date.now()+'-'+Math.random(),{cache:'no-store',mode:'cors'});
+   if(!response.ok)throw new Error('Speed test failed');
+   const data=await response.arrayBuffer();const seconds=(performance.now()-started)/1000;
+   if(!data.byteLength||seconds<=0)throw new Error('Invalid sample');
+   const mbps=data.byteLength*8/(seconds*1000000);
+   const trend=previous===null?'•':mbps>previous*1.08?'▲':mbps<previous*0.92?'▼':'→';
+   show('লাইভ ইন্টারনেট ডাউনলোড স্পিড',mbps.toFixed(2)+' Mbps  '+trend+' · লাইভ রিডিং',trend);previous=mbps;
+  }catch(err){show('ইন্টারনেট ডাউনলোড স্পিড',navigator.onLine===false?'ইন্টারনেট সংযোগ নেই':'স্পিড মাপা যাচ্ছে না · আবার চেষ্টা হচ্ছে','◉');}
+  finally{busy=false;}
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ function sync(){if(active()&&!document.hidden){if(!timer){measure();timer=setInterval(measure,500);}}else stop();}
+ sync();document.addEventListener('visibilitychange',sync);
+ window.addEventListener('online',()=>{if(active())measure();});
+ window.addEventListener('offline',()=>show('ইন্টারনেট ডাউনলোড স্পিড','ইন্টারনেট সংযোগ নেই','×'));
+ new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['hidden','class']});
+ new MutationObserver(sync).observe(publicPanel,{attributes:true,attributeFilter:['hidden','class']});
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<!-- Last-resort Wi-Fi controls: move overlays out of the TV panel/iframe stacking context. -->
+<style id="sg-wifi-controls-viewport-final">
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi{
+ position:fixed!important;inset:calc(env(safe-area-inset-top,0px) + 12px) auto auto 12px!important;
+ display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;padding:0!important;margin:0!important;
+ border:1px solid #7df9e8!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#0b5261,#07182c)!important;color:#eaffff!important;
+ box-shadow:0 5px 18px #000b,0 0 14px #00e6c966!important;
+ z-index:2147483647!important;pointer-events:auto!important;transform:none!important;
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi:before{content:none!important;display:none!important}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgTvBackWifi svg{
+ display:block!important;width:24px!important;height:24px!important;fill:none!important;
+ stroke:currentColor!important;stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator{
+ position:fixed!important;inset:calc(env(safe-area-inset-top,0px) + 12px) 12px auto 68px!important;
+ display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:9px!important;
+ width:max-content!important;max-width:calc(100vw - 92px)!important;min-height:46px!important;
+ box-sizing:border-box!important;padding:6px 12px!important;border:1px solid #69ffe0!important;
+ border-radius:14px!important;color:#eaffff!important;background:rgba(3,23,39,.96)!important;
+ box-shadow:0 5px 18px #000b,0 0 13px #00dfc855!important;
+ -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+ z-index:2147483647!important;pointer-events:none!important;overflow:hidden!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-icon{
+ display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;
+ border-radius:9px!important;background:#087f70!important;color:#fff!important;font-size:17px!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-copy{
+ display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator strong{
+ display:block!important;color:#8fffe9!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important
+}
+html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{
+ display:block!important;color:#e8faff!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important
+}
+html body.sg-live-tv-theme:not(.sg-wifi-tv-fullscreen) #sgTvBackWifi,
+html body.sg-live-tv-theme:not(.sg-wifi-tv-fullscreen) #sgWifiSpeedIndicator{display:none!important}
+@media(max-width:380px){
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator{left:64px!important;right:8px!important;padding:5px 8px!important;gap:6px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator .sg-wifi-speed-icon{width:24px!important;height:24px!important;flex-basis:24px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator strong{font-size:10px!important}
+ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{font-size:9px!important;white-space:normal!important}
+}
+</style>
+<script id="sg-wifi-controls-viewport-final-script">
+(()=>{
+ const init=()=>{
+  const back=document.getElementById('sgTvBackWifi');
+  const speed=document.getElementById('sgWifiSpeedIndicator');
+  if(!back||!speed)return;
+  // Keep the controls above the TV iframe and style them independently of panel CSS.
+  if(back.parentElement!==document.body)document.body.appendChild(back);
+  if(speed.parentElement!==document.body)document.body.appendChild(speed);
+  const set=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,'important'));
+  set(back,{position:'fixed',top:'calc(env(safe-area-inset-top, 0px) + 12px)',left:'12px',right:'auto',bottom:'auto',display:'inline-flex',alignItems:'center',justifyContent:'center',width:'48px',height:'48px',minWidth:'48px',minHeight:'48px',padding:'0',margin:'0',boxSizing:'border-box',zIndex:'2147483647',visibility:'visible',opacity:'1',pointerEvents:'auto',border:'2px solid #55ffe5',borderRadius:'14px',background:'linear-gradient(145deg,#102d49,#061323)',color:'#55ffe5',boxShadow:'0 5px 18px #000b,0 0 16px #00e6c9aa'});
+  const svg=back.querySelector('svg');
+  if(svg)set(svg,{display:'block',width:'26px',height:'26px',fill:'none',stroke:'currentColor',strokeWidth:'2.5',strokeLinecap:'round',strokeLinejoin:'round'});
+  set(speed,{position:'fixed',top:'calc(env(safe-area-inset-top, 0px) + 12px)',left:'68px',right:'12px',bottom:'auto',display:'flex',alignItems:'center',gap:'9px',minHeight:'48px',maxWidth:'calc(100vw - 84px)',boxSizing:'border-box',padding:'6px 12px',zIndex:'2147483647',visibility:'visible',opacity:'1',pointerEvents:'none',border:'1px solid rgba(105,255,224,.8)',borderRadius:'14px',color:'#eaffff',background:'rgba(3,23,39,.96)',boxShadow:'0 5px 18px #0009,0 0 13px #00dfc855',fontFamily:'Arial,sans-serif'});
+  const icon=speed.querySelector('.sg-wifi-speed-icon');
+  if(icon)set(icon,{display:'grid',placeItems:'center',width:'28px',height:'28px',flex:'0 0 28px',borderRadius:'9px',background:'#087f70',color:'#fff',fontSize:'17px'});
+  const copy=speed.querySelector('.sg-wifi-speed-copy');
+  if(copy)set(copy,{display:'flex',flexDirection:'column',gap:'2px',minWidth:'0'});
+  const strong=speed.querySelector('strong');
+  if(strong)set(strong,{display:'block',fontSize:'11px',lineHeight:'1.2',color:'#8fffe9',whiteSpace:'nowrap'});
+  const small=speed.querySelector('small');
+  if(small)set(small,{display:'block',fontSize:'10px',lineHeight:'1.2',color:'#e8faff',whiteSpace:'nowrap'});
+  const apply=()=>{
+   const active=document.body.classList.contains('sg-wifi-tv-fullscreen');
+   back.style.setProperty('display',active?'inline-flex':'none','important');
+   speed.style.setProperty('display',active?'flex':'none','important');
+  };
+  apply();
+  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('pageshow',apply);
+  window.addEventListener('resize',apply);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+
+<script id="sg-wifi-root-overlay-failsafe">
+(()=>{
+ const init=()=>{
+  if(document.getElementById('sgWifiRootOverlay'))return;
+  const panel=document.getElementById('sgWifiPanel');
+  const originalBack=document.getElementById('sgTvBackWifi');
+  const label=document.getElementById('sgWifiSpeedLabel');
+  const value=document.getElementById('sgWifiSpeedValue');
+  if(!panel||!originalBack)return;
+  const bar=document.createElement('div');
+  bar.id='sgWifiRootOverlay';
+  bar.setAttribute('style','position:fixed!important;top:calc(env(safe-area-inset-top, 0px) + 10px)!important;left:10px!important;right:10px!important;z-index:2147483647!important;display:flex;align-items:center;gap:9px;pointer-events:none;font-family:Arial,sans-serif;');
+  const back=document.createElement('button');
+  back.type='button';back.setAttribute('aria-label','Back to TV menu');back.textContent='‹';
+  back.setAttribute('style','pointer-events:auto!important;flex:0 0 48px;width:48px;height:48px;padding:0;border:2px solid #55ffe5;border-radius:14px;background:linear-gradient(145deg,#102d49,#061323);color:#55ffe5;font-size:36px;font-weight:700;line-height:1;box-shadow:0 5px 18px #000b,0 0 16px #00e6c9aa;');
+  const speed=document.createElement('div');
+  speed.setAttribute('style','min-width:0;flex:1;min-height:48px;box-sizing:border-box;padding:6px 12px;border:1px solid #69ffe0;border-radius:14px;background:rgba(3,23,39,.97);color:#eaffff;box-shadow:0 5px 18px #0009;display:flex;flex-direction:column;justify-content:center;gap:2px;');
+  const heading=document.createElement('strong');
+  heading.setAttribute('style','font-size:11px;line-height:1.2;color:#8fffe9;white-space:nowrap;');
+  const detail=document.createElement('small');
+  detail.setAttribute('style','font-size:10px;line-height:1.2;color:#e8faff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;');
+  speed.append(heading,detail);bar.append(back,speed);document.body.appendChild(bar);
+  const sync=()=>{
+   const active=!panel.hidden && document.body.classList.contains('sg-wifi-tv-fullscreen');
+   bar.style.setProperty('display',active?'flex':'none','important');
+   heading.textContent=label?.textContent?.trim()||'WiFi নেটওয়ার্ক';
+   detail.textContent=value?.textContent?.trim()||'স্পিড তথ্য পাওয়া যাচ্ছে না';
+  };
+  back.addEventListener('click',()=>originalBack.click());
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+  if(label)new MutationObserver(sync).observe(label,{childList:true,subtree:true,characterData:true});
+  if(value)new MutationObserver(sync).observe(value,{childList:true,subtree:true,characterData:true});
+  new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['hidden','class']});
+  sync();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+
+
+
+
+<!-- Removed conflicting Public TV top control bar; bottom 3D controls remain authoritative. -->
+
+
+
+
+
+
+<!-- Single authoritative Public TV controls and embedded-screen edge fix. WiFi TV is untouched. -->
+<style id="sg-public-tv-controls-authoritative">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;
+ box-shadow:none!important;overflow:hidden!important;background:#000!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
+ position:absolute!important;inset:0!important;width:100%!important;
+ height:100%!important;min-height:0!important;max-width:none!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ outline:0!important;box-shadow:none!important;background:#000!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlBar{
+ position:fixed!important;left:16px!important;right:16px!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;
+ display:flex!important;align-items:stretch!important;gap:10px!important;
+ height:58px!important;min-height:58px!important;max-height:58px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;outline:0!important;
+ z-index:2147483647!important;pointer-events:none!important;box-sizing:border-box!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
+ position:relative!important;inset:auto!important;flex:0 0 58px!important;
+ width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
+ max-width:58px!important;max-height:58px!important;box-sizing:border-box!important;
+ display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
+ border:2px solid #00f5ff!important;border-radius:0!important;
+ background:linear-gradient(145deg,#12617a,#092b49 48%,#041323)!important;
+ color:#eaffff!important;box-shadow:0 6px 0 #00566a,0 9px 18px #000b,0 0 16px #00dfff!important;
+ transform:perspective(650px) rotateX(8deg)!important;
+ z-index:1!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic:before{content:none!important;display:none!important}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic svg{
+ display:block!important;width:28px!important;height:28px!important;fill:none!important;
+ stroke:currentColor!important;stroke-width:2.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator{
+ position:relative!important;inset:auto!important;flex:1 1 auto!important;
+ width:auto!important;min-width:0!important;max-width:none!important;
+ height:58px!important;min-height:58px!important;max-height:58px!important;box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;gap:10px!important;
+ margin:0!important;padding:7px 12px!important;border:1px solid #69ffe0!important;border-radius:14px!important;
+ color:#eaffff!important;background:linear-gradient(145deg,rgba(5,47,65,.97),rgba(3,18,35,.98))!important;
+ box-shadow:0 6px 0 #052d43,0 9px 18px #0009,0 0 14px #00dfc855!important;
+ z-index:1!important;pointer-events:none!important;overflow:hidden!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator .sg-wifi-speed-icon{
+ display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;
+ border-radius:9px!important;background:linear-gradient(145deg,#087f9b,#06364c)!important;
+ color:#9ffff1!important;font-size:18px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator .sg-wifi-speed-copy{
+ display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator strong{
+ display:block!important;font-size:10px!important;line-height:1.15!important;color:#9ffff1!important;white-space:nowrap!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator small{
+ display:block!important;font-size:12px!important;line-height:1.2!important;color:#fff!important;white-space:nowrap!important;
+}
+html body.sg-live-tv-theme:not(.sg-torongo-fullscreen) #sgPublicControlBar{display:none!important}
+@media(max-width:380px){
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlBar{
+  left:12px!important;right:12px!important;gap:8px!important;height:54px!important;min-height:54px!important;max-height:54px!important;
+ }
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{
+  flex-basis:54px!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;
+  max-width:54px!important;max-height:54px!important;
+ }
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator{
+  height:54px!important;min-height:54px!important;max-height:54px!important;padding:6px 8px!important;gap:7px!important;
+ }
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator strong{font-size:9px!important}
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicSpeedIndicator small{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{transform:none!important}
+}
+/* Public TV channel page: scroll the native channel player after the branded title. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+ overflow-y:auto!important;overflow-x:hidden!important;
+ -webkit-overflow-scrolling:touch!important;
+ padding:70px 12px 100px!important;box-sizing:border-box!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-tv-intro{
+ margin:0 0 14px!important;padding:8px 0!important;
+}
+</style>
+<script id="sg-public-tv-controls-authoritative-script">
+(()=>{
+ const init=()=>{
+  const back=document.getElementById('sgTvBackPublic');
+  const speed=document.getElementById('sgPublicSpeedIndicator');
+  if(!back||!speed)return;
+  let bar=document.getElementById('sgPublicControlBar');
+  if(!bar){
+   bar=document.createElement('div');
+   bar.id='sgPublicControlBar';
+   bar.setAttribute('aria-label','Public TV controls');
+   document.body.appendChild(bar);
+  }
+  if(back.parentElement!==bar)bar.appendChild(back);
+  if(speed.parentElement!==bar)bar.appendChild(speed);
+  const apply=()=>{
+   const active=document.body.classList.contains('sg-torongo-fullscreen');
+   bar.style.setProperty('display',active?'flex':'none','important');
+   if(!active)return;
+   const narrow=window.matchMedia('(max-width:380px)').matches;
+   const size=narrow?'54px':'58px';
+   const gap=narrow?'8px':'10px';
+   const set=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,'important'));
+   set(bar,{position:'fixed',top:'auto',left:narrow?'12px':'16px',right:narrow?'12px':'16px',bottom:'calc(env(safe-area-inset-bottom, 0px) + 16px)',display:'flex',alignItems:'stretch',gap,height:size,minHeight:size,maxHeight:size,margin:'0',padding:'0',border:'0',background:'transparent',zIndex:'2147483647',pointerEvents:'none',boxSizing:'border-box'});
+   set(back,{position:'relative',top:'auto',left:'auto',right:'auto',bottom:'auto',flex:'0 0 '+size,width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,boxSizing:'border-box',display:'grid',placeItems:'center',padding:'0',margin:'0',border:'2px solid #00f5ff',borderRadius:'0',background:'linear-gradient(145deg,#12617a,#092b49 48%,#041323)',color:'#eaffff',boxShadow:'0 6px 0 #00566a,0 9px 18px #000b,0 0 16px #00dfff',transform:'none',zIndex:'1',visibility:'visible',opacity:'1',pointerEvents:'auto',touchAction:'manipulation'});
+   set(speed,{position:'relative',top:'auto',left:'auto',right:'auto',bottom:'auto',flex:'1 1 auto',width:'auto',minWidth:'0',maxWidth:'none',height:size,minHeight:size,maxHeight:size,boxSizing:'border-box',margin:'0',padding:narrow?'6px 8px':'7px 12px',border:'1px solid #69ffe0',borderRadius:'14px',background:'linear-gradient(145deg,rgba(5,47,65,.97),rgba(3,18,35,.98))',color:'#eaffff',boxShadow:'0 6px 0 #052d43,0 9px 18px #0009,0 0 14px #00dfc855',zIndex:'1',visibility:'visible',opacity:'1',pointerEvents:'none',overflow:'hidden'});
+  };
+  apply();
+  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',apply);
+  window.addEventListener('pageshow',apply);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+<style id="sg-live-tv-hide-extra-site-menu">
+/* Keep the TV screen clear in Live TV, WiFi TV, and Public TV modes. */
+html body.sg-live-tv-theme>nav[aria-label="প্রধান মেনু"]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;}
+</style>
+
+<style id="sg-public-tv-torongo-and-free-channels-layout">
+/* TorongoPlus stays first; the free IP player and channel list remain below it. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:14px 10px 100px!important;box-sizing:border-box!important;background:#050d1d!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{position:relative!important;inset:auto!important;z-index:1!important;width:100%!important;height:auto!important;margin:0 auto 14px!important;padding:10px!important;overflow:visible!important;border:1px solid #43dcca!important;border-radius:16px!important;background:linear-gradient(145deg,#08233c,#075b61)!important;box-shadow:0 10px 25px #0006!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:clamp(360px,68vh,760px)!important;min-height:360px!important;max-width:none!important;margin:0!important;padding:0!important;border:1px solid #5ce9d5!important;border-radius:10px!important;background:#000!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-public-tv-intro{margin:8px auto 10px!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-player{margin:0 auto 12px!important;}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels{padding-bottom:20px!important;}
+</style>
+
+
+<script id="sg-public-tv-more-free-channels">
+(()=> {
+ const grid=document.getElementById('sgPublicChannels');
+ const status=document.getElementById('sgPublicStatus');
+ const search=document.getElementById('sgPublicSearch');
+ if(!grid)return;
+ const sources=[
+  'us','uk','in','ca','au','pk','de','fr','jp','kr','br'
+ ].map(code=>'https://iptv-org.github.io/iptv/countries/'+code+'.m3u');
+ const existing=new Set([...grid.querySelectorAll('.sg-public-channel')].map(x=>(x.dataset.name||'').toLowerCase()));
+ const category=(s)=>{
+  const v=(s||'').toLowerCase();
+  if(/news|business/.test(v))return 'news';
+  if(/sport/.test(v))return 'sports';
+  if(/music/.test(v))return 'music';
+  if(/document|science|education/.test(v))return 'documentary';
+  if(/movie|entertainment|series|show/.test(v))return 'entertainment';
+  return 'international';
+ };
+ const parse=(playlist)=>{
+  const lines=playlist.split(/\r?\n/);let meta='';let added=0;
+  for(const raw of lines){
+   const line=raw.trim();
+   if(line.startsWith('#EXTINF')){meta=line;continue;}
+   if(!line||line.startsWith('#')||!meta)continue;
+   const url=line;const info=meta;meta='';
+   const name=(info.split(',').pop()||'').trim().replace(/\s*\([^)]*\)\s*$/,'');
+   if(!/^https:\/\//i.test(url)||! /\.(m3u8?|mp4)(\?|$)/i.test(url)||!name||existing.has(name.toLowerCase()))continue;
+   if(/\b(adult|xxx|18\+)\b/i.test(name))continue;
+   const groupMatch=info.match(/group-title="([^"]+)"/i);
+   const button=document.createElement('button');
+   button.type='button';button.className='sg-public-channel';
+   button.dataset.name=name;button.dataset.group=category(groupMatch?.[1]||'');
+   button.dataset.url=url;button.textContent='🌐 ';
+   const span=document.createElement('span');span.textContent=name;button.appendChild(span);
+   grid.appendChild(button);existing.add(name.toLowerCase());added++;
+   if(added>=24)break;
+  }
+  return added;
+ };
+ (async()=>{
+  let total=0,ok=0;
+  const results=await Promise.allSettled(sources.map(async url=>{
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),12000);
+   try{
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    return await response.text();
+   }finally{clearTimeout(timer);}
+  }));
+  results.forEach(result=>{
+   if(result.status==='fulfilled'){ok++;total+=parse(result.value);}
+  });
+  if(search)search.dispatchEvent(new Event('input',{bubbles:true}));
+  if(status)status.textContent=total
+   ? 'আরও '+total+'টি আন্তর্জাতিক ফ্রি পাবলিক চ্যানেল যোগ হয়েছে। স্ট্রিমের প্রাপ্যতা সম্প্রচারকের ওপর নির্ভরশীল।'
+   : 'অতিরিক্ত চ্যানেল লোড হয়নি ('+ok+'/'+sources.length+'টি সোর্স পাওয়া গেছে)। পেজ Refresh করে আবার চেষ্টা করুন।';
+ })();
+})();
+</script>
+</body>
+</html>
 
 <!-- Final Public TV embed visibility override -->
 <style id="sg-public-tv-embed-final-fix">
@@ -1187,3 +2245,6 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
  refreshCounts();
 })();
 </script>
+
+</body>
+</html>
