@@ -18,7 +18,27 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 <body><div class="wrap">
 <header><div class="brand">SMART <b>GEAR</b> / GAME ZONE</div><a class="back" href="/">← SMART GEAR</a></header>
 <section class="hero"><div class="eyebrow">REAL PLAYABLE BROWSER GAMES • MOBILE + DESKTOP</div><h1>GAME ZONE<br><span style="color:#65eaff">PLAY FOR REAL.</span></h1><p>এখানে শুধু গেমের ছবি বা ফাঁকা বাটন নয়—প্রকাশকের আসল ব্রাউজার গেম চালু হবে। ড্রাইভিং, রেসিং, পাহাড়ি পথ, 3D রানার, ফ্লাইট, স্পোর্টস ও বোর্ড গেম এক জায়গায়। গেমে ঢুকে নিজে কন্ট্রোল ব্যবহার করে খেলবে।</p><div class="chips"><span class="chip">🎮 নিজে কন্ট্রোল করে খেলো</span><span class="chip">📱 Touch + Keyboard</span><span class="chip">🆓 Free embeds</span><span class="chip">🌐 Browser play</span></div></section>
-<section class="notice" style="margin-top:22px"><strong>SMART GEAR Game Zone Browser</strong><br>এখানে আলাদা গেম কার্ড বা পুরোনো গেম লাইব্রেরি রাখা হচ্ছে না। নিচে বিভিন্ন গেমিং ওয়েবসাইটের তালিকা থাকবে। সাইট বেছে নিয়ে খুললে তাদের নিজস্ব ওয়েবসাইটে গেম খেলতে পারবে। প্রতিটি সাইটের নিজস্ব নিয়ম, বিজ্ঞাপন ও কনটেন্ট নীতি প্রযোজ্য।</section>
+
+<section class="section" style="margin-top:26px"><h2>🎮 গেম লাইব্রেরি</h2><small id="gameCount">গেম বেছে খেলো</small></section>
+<div class="toolbar"><input class="search" id="gameSearch" type="search" placeholder="গেমের নাম লিখে খুঁজুন..."></div>
+<div class="filters" id="gameFilters">
+<button class="filter active" data-filter="all">সব গেম</button>
+<button class="filter" data-filter="parking">কার পার্কিং</button>
+<button class="filter" data-filter="racing">ড্রাইভিং ও রেসিং</button>
+<button class="filter" data-filter="hill">হিল ক্লাইম্ব</button>
+<button class="filter" data-filter="runner">রানার</button>
+<button class="filter" data-filter="flight">ফ্লাইট</button>
+<button class="filter" data-filter="sports">স্পোর্টস</button>
+<button class="filter" data-filter="board">বোর্ড ও কার্ড</button>
+<button class="filter" data-filter="puzzle">পাজল</button>
+</div>
+<div class="grid" id="gameGrid"></div><div class="empty" id="gameEmpty">এই নামে কোনো গেম পাওয়া যায়নি।</div>
+<section class="player" id="gamePlayer">
+<div class="player-head"><strong id="playing">গেম</strong><div class="player-actions"><a class="mini" id="openGame" href="#" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খোলো ↗</a><button class="mini" id="fullGame" type="button">Full screen</button><button class="mini" id="closeGame" type="button">বন্ধ ✕</button></div></div>
+<div class="frame" id="frameWrap"><iframe id="gameFrame" title="SMART GEAR Game Zone game" loading="lazy" allow="fullscreen; autoplay; gyroscope; accelerometer" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="credit" id="gameCredit">গেমটি Mentogames-এর সার্ভার থেকে লোড হয়। <a href="https://mentogames.com/" target="_blank" rel="noopener noreferrer">Mentogames</a>-এর ক্রেডিট অক্ষুণ্ণ রাখা হয়েছে।</div>
+</section>
+
 <div class="section" style="margin-top:28px"><h2>🌐 গেমিং ওয়েবসাইটসমূহ</h2><small id="siteCount">ওয়েবসাইট খুঁজুন ও খুলুন</small></div>
 <div class="browserbar"><span aria-hidden="true">🌐</span><input id="siteSearch" type="search" placeholder="ওয়েবসাইটের নাম লিখে খুঁজুন..."><button id="goSite" type="button">ওয়েবসাইট খোলো ↗</button></div>
 <div class="platforms" id="platformGrid">
@@ -46,40 +66,42 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 <footer>© SMART GEAR • GAME ZONE • Free browser game collection</footer>
 </div>
 <script>
-(()=>{
-const games=[
-{n:"Parking Master",s:"parking-master",c:"parking",t:"CAR PARKING",e:"🚘",d:"সময়ের মধ্যে গাড়ি চালিয়ে নির্দিষ্ট পার্কিং বে-তে পার্ক করো।",a:"#24516b",b:"#101a34"},
-{n:"Night Valet",s:"night-valet",c:"parking",t:"PARKING SIM",e:"🅿️",d:"পার্কিং টিকিট দেখে সঠিক গাড়ি সঠিক জায়গায় রাখার চ্যালেঞ্জ।",a:"#3b3c58",b:"#1b2035"},
-{n:"Drift Master",s:"drift-master",c:"racing",t:"DRIFT RACING",e:"🏎️",d:"বাঁকানো সার্কিটে গাড়ি নিয়ন্ত্রণ ও drift score সংগ্রহ করো।",a:"#285b73",b:"#1b2145"},
-{n:"Mento Nightline",s:"mento-nightline",c:"racing",t:"CITY RACING",e:"🌃",d:"রাতের শহুরে ট্র্যাকে একাধিক গাড়ির সঙ্গে ল্যাপ রেস।",a:"#253e65",b:"#351f4e"},
-{n:"Apex Run",s:"apex-run",c:"racing",t:"TIME TRIAL",e:"🏁",d:"তিনটি সার্কিটে ল্যাপ টাইম, timing gate ও নিজের ghost car-এর বিরুদ্ধে রেস।",a:"#315a69",b:"#1b2a49"},
-{n:"Traffic Escape",s:"traffic-escape",c:"racing",t:"TRAFFIC DRIVE",e:"🚦",d:"ব্যস্ত লেনে গাড়ি চালিয়ে ট্রাফিকের ফাঁক দিয়ে এগিয়ে যাও।",a:"#31546c",b:"#20233d"},
-{n:"Moto Weave",s:"moto-weave",c:"racing",t:"MOTORBIKE",e:"🏍️",d:"মোটরবাইক দিয়ে লেন বদলে ট্রাফিকের মধ্যে পথ খুঁজে নাও।",a:"#315c66",b:"#202344"},
-{n:"River Jet",s:"river-jet",c:"racing",t:"WATER RIDE",e:"🚤",d:"বাঁকানো নদীপথে জলযান চালিয়ে নির্দিষ্ট গেট পার হও।",a:"#1c6573",b:"#1a284a"},
-{n:"Hill Climb",s:"hill-climb",c:"hill",t:"HILL DRIVING",e:"🚙",d:"পাহাড়, বালু, বরফ ও রাতের terrain-এ গাড়ির balance ও fuel সামলাও।",a:"#55734b",b:"#202b43"},
-{n:"Molehaul",s:"molehaul",c:"hill",t:"HILL CART",e:"🚜",d:"উঁচুনিচু পথ পেরিয়ে কার্ট চালিয়ে সামনে এগিয়ে যাও।",a:"#637044",b:"#26364b"},
-{n:"Wrunner",s:"wrunner",c:"runner",t:"FULL 3D RUNNER",e:"🏃",d:"চরিত্র নিয়ে 3D ট্র্যাকে lane বদল, jump ও slide করে বাধা পার হও।",a:"#17637a",b:"#27204b"},
-{n:"Crowdsurge",s:"crowdsurge",c:"runner",t:"RUNNER",e:"🏃‍♂️",d:"রানার চরিত্র নিয়ে গেট ও বাধার মধ্যে দিয়ে এগিয়ে যাও।",a:"#1b6072",b:"#24264c"},
-{n:"Roofline",s:"roofline",c:"runner",t:"ROOFTOP RUN",e:"🏙️",d:"ছাদের পথ ধরে লাফিয়ে ও slide করে সামনে এগোও।",a:"#3e536e",b:"#242144"},
-{n:"Shadeferry",s:"shadeferry",c:"flight",t:"FLIGHT / SKY",e:"🛩️",d:"আকাশভিত্তিক arcade flight puzzle-এ shadow ব্যবহার করে পথ খুঁজে নাও।",a:"#22607b",b:"#25264c"},
-{n:"CityMento",s:"citymento",c:"flight",t:"3D FLIGHT",e:"✈️",d:"নিয়ন শহরের আকাশে 3D flying challenge।",a:"#235b78",b:"#28224c"},
-{n:"Canyon Glide",s:"canyon-glide",c:"flight",t:"AIR GLIDE",e:"🪂",d:"ক্যানিয়নের ধার ঘেঁষে উড়ে নির্দিষ্ট গেটের মধ্যে দিয়ে যাও।",a:"#6c5942",b:"#263a56"},
-{n:"Spot Kick Duel",s:"spot-kick-duel",c:"sports",t:"FOOTBALL",e:"⚽",d:"পেনাল্টি শুটআউট—তুমি শট নেবে, আবার গোলকিপার হয়েও সেভ করবে; AI প্রতিপক্ষ আছে।",a:"#24654c",b:"#1c2b46"},
-{n:"Putt Park",s:"putt-park",c:"sports",t:"MINI GOLF",e:"⛳",d:"দুটি ৯-হোল কোর্সে বালি, পানি, ঢাল ও বাধা পেরিয়ে বল পাট করো।",a:"#3d754e",b:"#1b3a48"},
-{n:"Reversi",s:"reversi",c:"board",t:"BOARD / AI",e:"⚫",d:"কৌশলভিত্তিক বোর্ড গেম—কম্পিউটার প্রতিপক্ষের বিরুদ্ধে খেলো।",a:"#345e55",b:"#172d38"},
-{n:"Klondike Solitaire",s:"klondike-solitaire",c:"board",t:"CARD GAME",e:"🃏",d:"ক্লাসিক সলিটেয়ার কার্ড সাজানোর গেম।",a:"#355d79",b:"#222442"},
-{n:"Plankfolk",s:"plankfolk",c:"board",t:"CARD STRATEGY",e:"🂡",d:"কার্ড ব্যবহার করে পথ/ব্রিজ তৈরি করার strategy board game।",a:"#70513d",b:"#28203d"},
-{n:"Sudoku",s:"sudoku",c:"puzzle",t:"BRAIN PUZZLE",e:"🔢",d:"সহজ থেকে কঠিন—চার স্তরের নাম্বার লজিক পাজল।",a:"#315d73",b:"#242345"},
-{n:"Marble Maze",s:"marble-maze",c:"puzzle",t:"3D-STYLE PUZZLE",e:"🔮",d:"বোর্ড কাত করে মার্বেলকে লক্ষ্যবস্তুতে পৌঁছে দাও।",a:"#395d78",b:"#2a2448"},
-{n:"Tide Pipes",s:"tide-pipes",c:"puzzle",t:"LOGIC PUZZLE",e:"🌊",d:"পাইপ ঘুরিয়ে পানির পথ বন্দর পর্যন্ত মিলিয়ে দাও।",a:"#23687a",b:"#202d4a"}
+(()=> {
+const games = [
+{n:"Parking Master",s:"parking-master",c:"parking",t:"CAR PARKING",e:"🚘",d:"গাড়ি নিয়ন্ত্রণ করে নির্দিষ্ট জায়গায় নিখুঁতভাবে পার্ক করো।"},
+{n:"Night Valet",s:"night-valet",c:"parking",t:"PARKING SIM",e:"🅿️",d:"টিকিটের নির্দেশনা মেনে সঠিক গাড়ি সঠিক পার্কিং বে-তে রাখো।"},
+{n:"Drift Master",s:"drift-master",c:"racing",t:"DRIFT RACING",e:"🏎️",d:"সার্কিটে গাড়ির নিয়ন্ত্রণ ধরে রেখে ড্রিফট স্কোর বাড়াও।"},
+{n:"Mento Nightline",s:"mento-nightline",c:"racing",t:"CITY RACING",e:"🌃",d:"রাতের শহুরে ট্র্যাকে ল্যাপ রেসে অংশ নাও।"},
+{n:"Apex Run",s:"apex-run",c:"racing",t:"TIME TRIAL",e:"🏁",d:"সার্কিটে নিজের সেরা ল্যাপ টাইম করার চেষ্টা করো।"},
+{n:"Traffic Escape",s:"traffic-escape",c:"racing",t:"TRAFFIC DRIVE",e:"🚦",d:"ট্রাফিকের মধ্যে নিরাপদ ফাঁক খুঁজে গাড়ি চালাও।"},
+{n:"Moto Weave",s:"moto-weave",c:"racing",t:"MOTORBIKE",e:"🏍️",d:"মোটরবাইকে লেন বদলে পথের বাধা এড়িয়ে এগিয়ে যাও।"},
+{n:"River Jet",s:"river-jet",c:"racing",t:"WATER RIDE",e:"🚤",d:"বাঁকানো নদীপথে জলযান চালিয়ে গেট পার হও।"},
+{n:"Hill Climb",s:"hill-climb",c:"hill",t:"HILL DRIVING",e:"🚙",d:"পাহাড়ি পথে গাড়ির ভারসাম্য ও জ্বালানি সামলাও।"},
+{n:"Molehaul",s:"molehaul",c:"hill",t:"HILL CART",e:"🚜",d:"উঁচুনিচু পথে কার্ট চালিয়ে সামনে এগিয়ে যাও।"},
+{n:"Wrunner",s:"wrunner",c:"runner",t:"3D RUNNER",e:"🏃",d:"রানার ট্র্যাকে লেন বদল, লাফ ও স্লাইড করে এগিয়ে যাও।"},
+{n:"Crowdsurge",s:"crowdsurge",c:"runner",t:"RUNNER",e:"🏃‍♂️",d:"গেটের মধ্যে দিয়ে রানার দলকে এগিয়ে নিয়ে যাও।"},
+{n:"Roofline",s:"roofline",c:"runner",t:"ROOFTOP RUN",e:"🏙️",d:"ছাদের পথে লাফিয়ে ও স্লাইড করে সামনে এগোও।"},
+{n:"Shadeferry",s:"shadeferry",c:"flight",t:"FLIGHT PUZZLE",e:"🛩️",d:"ছায়াকে কাজে লাগিয়ে আকাশপথের ধাঁধা সমাধান করো।"},
+{n:"CityMento",s:"citymento",c:"flight",t:"3D FLIGHT",e:"✈️",d:"নিয়ন শহরের আকাশে উড়ার চ্যালেঞ্জ নাও।"},
+{n:"Canyon Glide",s:"canyon-glide",c:"flight",t:"AIR GLIDE",e:"🪂",d:"ক্যানিয়নের আকাশপথে নির্দিষ্ট গেটের মধ্যে দিয়ে যাও।"},
+{n:"Spot Kick Duel",s:"spot-kick-duel",c:"sports",t:"FOOTBALL",e:"⚽",d:"পেনাল্টি শুটআউটে শট নাও এবং গোলকিপার হয়ে সেভ করো।"},
+{n:"Putt Park",s:"putt-park",c:"sports",t:"MINI GOLF",e:"⛳",d:"বিভিন্ন বাধা পেরিয়ে কম শটে বল গর্তে ফেলো।"},
+{n:"Reversi",s:"reversi",c:"board",t:"BOARD GAME",e:"⚫",d:"কম্পিউটার প্রতিপক্ষের বিরুদ্ধে কৌশলভিত্তিক বোর্ড গেম খেলো।"},
+{n:"Klondike Solitaire",s:"klondike-solitaire",c:"board",t:"CARD GAME",e:"🃏",d:"ক্লাসিক সলিটেয়ার কার্ড সাজানোর গেম।"},
+{n:"Plankfolk",s:"plankfolk",c:"board",t:"CARD STRATEGY",e:"🂡",d:"কার্ড ব্যবহার করে কৌশলে বোর্ডের পথ তৈরি করো।"},
+{n:"Sudoku",s:"sudoku",c:"puzzle",t:"NUMBER PUZZLE",e:"🔢",d:"সহজ থেকে কঠিন—সংখ্যার লজিক পাজল সমাধান করো।"},
+{n:"Marble Maze",s:"marble-maze",c:"puzzle",t:"MARBLE PUZZLE",e:"🔮",d:"বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।"},
+{n:"Tide Pipes",s:"tide-pipes",c:"puzzle",t:"LOGIC PUZZLE",e:"🌊",d:"পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।"}
 ];
-const siteSearch=document.getElementById('siteSearch'),platformGrid=document.getElementById('platformGrid');let selectedSite='';function filterSites(){const q=siteSearch.value.trim().toLowerCase();let first=null;[...platformGrid.children].forEach(card=>{const ok=!q||card.dataset.site.includes(q)||card.innerText.toLowerCase().includes(q);card.style.display=ok?'':'none';if(ok&&!first)first=card.querySelector('a')});selectedSite=first?first.href:''}siteSearch.addEventListener('input',filterSites);document.getElementById('goSite').addEventListener('click',()=>{if(selectedSite)window.open(selectedSite,'_blank','noopener,noreferrer');else if(!siteSearch.value.trim())window.open('https://mentogames.com/','_blank','noopener,noreferrer')});filterSites();
-const grid=document.getElementById('grid'),filters=[...document.querySelectorAll('.filter')],search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty');let cat='all';
-grid.innerHTML=games.map((g,i)=>'<article class="game" data-cat="'+g.c+'" data-search="'+(g.n+' '+g.t+' '+g.d).toLowerCase()+'"><div class="art" style="--a:'+g.a+';--b:'+g.b+'"><span class="tag">'+g.t+'</span><span class="emoji">'+g.e+'</span></div><div class="game-body"><h3>'+g.n+'</h3><p>'+g.d+'</p><div class="meta"><span class="free">FREE • BROWSER</span><button class="play" data-i="'+i+'">PLAY ▶</button></div></div></article>').join('');
-function apply(){let q=search.value.trim().toLowerCase(),n=0;[...grid.children].forEach(card=>{let ok=(cat==='all'||card.dataset.cat===cat)&&(!q||card.dataset.search.includes(q));card.style.display=ok?'':'none';if(ok)n++});count.textContent=n+'টি গেম';empty.style.display=n?'none':'block'}
-filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.toggle('active',x===b));cat=b.dataset.filter;apply()}));search.addEventListener('input',apply);apply();
-const player=document.getElementById('player'),frame=document.getElementById('gameFrame'),playing=document.getElementById('playing'),open=document.getElementById('openGame');
-grid.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const g=games[Number(b.dataset.i)];const url='https://mentogames.com/embed/'+g.s;playing.textContent=g.n;open.href='https://mentogames.com/game/'+g.s;frame.src=url;player.classList.add('show');player.scrollIntoView({behavior:'smooth',block:'start'})});
-document.getElementById('close').addEventListener('click',()=>{frame.src='about:blank';player.classList.remove('show')});document.getElementById('full').addEventListener('click',()=>{let el=document.getElementById('frameWrap');if(el.requestFullscreen)el.requestFullscreen();else if(frame.requestFullscreen)frame.requestFullscreen()});
+const grid=document.getElementById("gameGrid"),search=document.getElementById("gameSearch"),count=document.getElementById("gameCount"),empty=document.getElementById("gameEmpty");
+const filters=[...document.querySelectorAll("#gameFilters .filter")];let category="all";
+grid.innerHTML=games.map((g,i)=>'<article class="game" data-cat="'+g.c+'" data-search="'+(g.n+" "+g.t+" "+g.d).toLowerCase()+'"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">'+g.t+'</span><span class="emoji">'+g.e+'</span></div><div class="game-body"><h3>'+g.n+'</h3><p>'+g.d+'</p><div class="meta"><span class="free">FREE • BROWSER</span><button class="play" type="button" data-index="'+i+'">PLAY ▶</button></div></div></article>').join("");
+function applyFilter(){const q=search.value.trim().toLowerCase();let shown=0;[...grid.children].forEach(card=>{const visible=(category==="all"||card.dataset.cat===category)&&(!q||card.dataset.search.includes(q));card.style.display=visible?"":"none";if(visible)shown++;});count.textContent=shown+"টি গেম";empty.style.display=shown?"none":"block";}
+filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(x=>x.classList.toggle("active",x===btn));category=btn.dataset.filter;applyFilter();}));
+search.addEventListener("input",applyFilter);applyFilter();
+const player=document.getElementById("gamePlayer"),frame=document.getElementById("gameFrame");
+grid.addEventListener("click",e=>{const btn=e.target.closest(".play");if(!btn)return;const g=games[Number(btn.dataset.index)];const gameUrl="https://mentogames.com/game/"+g.s;document.getElementById("playing").textContent=g.n;document.getElementById("openGame").href=gameUrl;frame.src="https://mentogames.com/embed/"+g.s;player.classList.add("show");player.scrollIntoView({behavior:"smooth",block:"start"});});
+document.getElementById("closeGame").addEventListener("click",()=>{frame.src="about:blank";player.classList.remove("show");});
+document.getElementById("fullGame").addEventListener("click",()=>{const el=document.getElementById("frameWrap");if(el.requestFullscreen)el.requestFullscreen();});
 })();
 </script></body></html>
