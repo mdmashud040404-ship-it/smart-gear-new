@@ -152,6 +152,23 @@ header{background:linear-gradient(100deg,#102b42,#29204c,#102b42)!important}
 .empty{color:#42566b!important}
 footer{color:#52657d!important}
 
+
+/* WEBSITE DIRECTORY — visible static fallback */
+.website-section{margin:26px 0 18px;position:relative;z-index:3}
+.website-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border:1px solid #5bcde8;border-radius:14px;background:linear-gradient(105deg,#e8fbff,#f0eaff,#e8fbff);box-shadow:0 5px 22px #527b9a22}
+.website-heading h2{margin:0;color:#12314a;font-size:clamp(20px,4vw,27px)}
+.website-heading small{color:#31556e;font-weight:800}
+.website-search{display:block;width:100%;margin:12px 0;padding:13px 15px;border:1px solid #9ab4c8;border-radius:12px;background:#fff;color:#14243a;font:inherit}
+.website-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.website-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;padding:14px;border:1px solid #b7ccdc;border-radius:13px;background:linear-gradient(145deg,#fff,#f1f8ff);box-shadow:0 5px 16px #173b5510}
+.website-card strong{color:#17344d;font-size:15px}
+.website-card span{color:#60758a;font-size:11px;overflow-wrap:anywhere}
+.website-card a{display:inline-block;align-self:flex-start;padding:8px 11px;border-radius:9px;background:linear-gradient(100deg,#d4f7ff,#e9ddff);border:1px solid #7bbbd0;color:#12314a;text-decoration:none;font-size:12px;font-weight:900}
+.website-card a:focus-visible,.website-search:focus{outline:2px solid #168fb3;outline-offset:2px}
+.website-card[hidden]{display:none!important}
+@media(max-width:760px){.website-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.website-card{padding:11px}.website-card strong{font-size:13px}}
+@media(max-width:360px){.website-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -196,7 +213,30 @@ footer{color:#52657d!important}
 <article class="game" data-cat="puzzle" data-search="sudoku number puzzle সহজ থেকে কঠিন—সংখ্যার লজিক পাজল সমাধান করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">NUMBER PUZZLE</span><span class="emoji">🔢</span></div><div class="game-body"><h3>Sudoku</h3><p>সহজ থেকে কঠিন—সংখ্যার লজিক পাজল সমাধান করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/sudoku" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
 <article class="game" data-cat="puzzle" data-search="marble maze marble puzzle বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">MARBLE PUZZLE</span><span class="emoji">🔮</span></div><div class="game-body"><h3>Marble Maze</h3><p>বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/marble-maze" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
 <article class="game" data-cat="puzzle" data-search="tide pipes logic puzzle পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">LOGIC PUZZLE</span><span class="emoji">🌊</span></div><div class="game-body"><h3>Tide Pipes</h3><p>পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/tide-pipes" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
-</div><div class="empty" id="gameEmpty">এই নামে কোনো গেম পাওয়া যায়নি।</div>
+</div>
+<section class="website-section" aria-label="Gaming websites">
+  <div class="website-heading"><h2>🌐 গেমিং ওয়েবসাইট</h2><small>১৭টি সাইট</small></div>
+  <input class="website-search" id="websiteSearch" type="search" placeholder="ওয়েবসাইটের নাম লিখে খুঁজুন..." aria-label="ওয়েবসাইট খুঁজুন">
+  <div class="website-grid" id="websiteGrid">
+    <article class="website-card" data-search="mentogames mento games"><strong>Mentogames</strong><span>ব্রাউজার গেম</span><a href="https://mentogames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="htmlgames html games"><strong>HTMLGames</strong><span>HTML ব্রাউজার গেম</span><a href="https://htmlgames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="playpager"><strong>Playpager</strong><span>অনলাইন গেম</span><a href="https://playpager.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="poki"><strong>Poki</strong><span>অনলাইন গেম</span><a href="https://poki.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="pbs kids"><strong>PBS KIDS</strong><span>শিশু-কিশোরদের গেম ও শেখা</span><a href="https://pbskids.org/games/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="abcya"><strong>ABCya</strong><span>শিক্ষামূলক গেম</span><a href="https://www.abcya.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="coolmath games"><strong>Coolmath Games</strong><span>পাজল ও লজিক গেম</span><a href="https://www.coolmathgames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="national geographic kids"><strong>National Geographic Kids</strong><span>শেখা ও কুইজ</span><a href="https://kids.nationalgeographic.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="funbrain"><strong>Funbrain</strong><span>গেম ও শেখা</span><a href="https://www.funbrain.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="highlights kids"><strong>Highlights Kids</strong><span>পাজল ও কার্যক্রম</span><a href="https://www.highlightskids.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="arkadium"><strong>Arkadium</strong><span>পাজল ও ক্লাসিক গেম</span><a href="https://www.arkadium.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="lichess chess"><strong>Lichess</strong><span>অনলাইন দাবা</span><a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="chess.com chess"><strong>Chess.com</strong><span>অনলাইন দাবা</span><a href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="math playground"><strong>Math Playground</strong><span>গণিত ও লজিক গেম</span><a href="https://www.mathplayground.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="toy theater"><strong>Toy Theater</strong><span>ইন্টার‌্যাকটিভ গেম</span><a href="https://toytheater.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="jigsaw planet"><strong>Jigsaw Planet</strong><span>জিগস পাজল</span><a href="https://www.jigsawplanet.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+  </div>
+</section>
+<div class="empty" id="gameEmpty">এই নামে কোনো গেম পাওয়া যায়নি।</div>
 <section class="player" id="gamePlayer">
 <div class="player-head"><strong id="playing">গেম</strong><div class="player-actions"><a class="mini" id="openGame" href="#" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খোলো ↗</a><button class="mini" id="fullGame" type="button">Full screen</button><button class="mini" id="closeGame" type="button">বন্ধ ✕</button></div></div>
 <div class="frame" id="frameWrap"><iframe id="gameFrame" title="SMART GEAR Game Zone game" loading="lazy" allow="fullscreen; autoplay; gyroscope; accelerometer" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -206,6 +246,10 @@ footer{color:#52657d!important}
 <footer>SMART GEAR GAME ZONE</footer>
 </div>
 <script>
+(()=> {
+const wsSearch=document.getElementById("websiteSearch");
+if(wsSearch){wsSearch.addEventListener("input",()=>{const q=wsSearch.value.trim().toLowerCase();document.querySelectorAll("#websiteGrid .website-card").forEach(card=>{card.hidden=!!q&&!card.dataset.search.includes(q);});});}
+})();
 (()=> {
 const games = [
 {n:"Parking Master",s:"parking-master",c:"parking",t:"CAR PARKING",e:"🚘",d:"গাড়ি নিয়ন্ত্রণ করে নির্দিষ্ট জায়গায় নিখুঁতভাবে পার্ক করো।"},
