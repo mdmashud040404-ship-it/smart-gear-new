@@ -17,6 +17,14 @@
 <button class="pick" data-game="runner3d" data-cat="3d adventure platformer"><span class="emoji">🏃</span><b>3D Neon Runner</b><small>3D · বাধা এড়িয়ে দৌড়ান</small></button>
 <button class="pick" data-game="space3d" data-cat="3d adventure simulation"><span class="emoji">🚀</span><b>3D Space Pilot</b><small>3D · মহাকাশে উড়ুন</small></button>
 <button class="pick" data-game="ball3d" data-cat="3d sports simulation"><span class="emoji">⚽</span><b>3D Ball Rush</b><small>3D · বল নিয়ন্ত্রণ করুন</small></button>
+<button class="pick" data-game="drift3d" data-cat="3d racing simulation"><span class="emoji">🏁</span><b>3D Drift Racer</b><small>3D · নিয়ন ট্র্যাকে রেস</small></button>
+<button class="pick" data-game="galaxy3d" data-cat="3d adventure arcade"><span class="emoji">🌌</span><b>3D Galaxy Defender</b><small>3D · মহাকাশের বাধা এড়ান</small></button>
+<button class="pick" data-game="marble3d" data-cat="3d puzzle casual"><span class="emoji">🔮</span><b>3D Marble Run</b><small>3D · মার্বেল বল চালান</small></button>
+<button class="pick" data-game="cyber3d" data-cat="3d adventure platformer"><span class="emoji">🤖</span><b>3D Cyber Dodge</b><small>3D · রোবট নিয়ে এগিয়ে যান</small></button>
+<button class="pick" data-game="sky3d" data-cat="3d adventure simulation"><span class="emoji">🛸</span><b>3D Sky Surfer</b><small>3D · আকাশপথে সার্ফিং</small></button>
+<button class="pick" data-game="jump3d" data-cat="3d platformer arcade"><span class="emoji">🦘</span><b>3D Jump Quest</b><small>3D · বাধা টপকে এগিয়ে যান</small></button>
+<button class="pick" data-game="ocean3d" data-cat="3d adventure casual"><span class="emoji">🐬</span><b>3D Ocean Dash</b><small>3D · সমুদ্রের পথে অভিযান</small></button>
+<button class="pick" data-game="robo3d" data-cat="3d strategy simulation"><span class="emoji">⚙️</span><b>3D Robo Arena</b><small>3D · রোবট অ্যারেনা চ্যালেঞ্জ</small></button>
 </div>
 <section class="gamebox"><div class="gamehead"><h2 id="gameTitle">🐍 Snake Rush</h2><div class="score" id="score">স্কোর: 0</div></div><div class="stage"><div id="threeStage" class="hidden" style="width:100%;max-width:720px;height:clamp(260px,58vw,430px);border-radius:13px;overflow:hidden;background:linear-gradient(#071a35,#020814)"></div><canvas id="board" width="420" height="300"></canvas><div id="memory" class="memory hidden"></div><div id="ttt" class="ttt hidden"></div><div id="grid2048" class="grid2048 hidden"></div></div>
 <div class="controls" id="controls"><button class="btn alt" data-dir="up">▲</button><button class="btn alt" data-dir="left">◀</button><button class="btn alt" data-dir="down">▼</button><button class="btn alt" data-dir="right">▶</button></div>
@@ -44,10 +52,10 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.gam
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
- const oldChoose=choose, oldStart=$('#start').onclick, oldPause=$('#pause').onclick, threeGames=['runner3d','space3d','ball3d'];
+ const oldChoose=choose, oldStart=$('#start').onclick, oldPause=$('#pause').onclick, threeGames=['runner3d','space3d','ball3d','drift3d','galaxy3d','marble3d','cyber3d','sky3d','jump3d','ocean3d','robo3d'];
  let renderer,scene,camera,clock,player,road,obstacles=[],stars=[],anim=0,active=false,lane=0,score3=0,speed=1,mode='runner3d',moveX=0;
  const host=$('#threeStage');
- const titles={runner3d:'🏃 3D Neon Runner',space3d:'🚀 3D Space Pilot',ball3d:'⚽ 3D Ball Rush'};
+ const titles={runner3d:'🏃 3D Neon Runner',space3d:'🚀 3D Space Pilot',ball3d:'⚽ 3D Ball Rush',drift3d:'🏁 3D Drift Racer',galaxy3d:'🌌 3D Galaxy Defender',marble3d:'🔮 3D Marble Run',cyber3d:'🤖 3D Cyber Dodge',sky3d:'🛸 3D Sky Surfer',jump3d:'🦘 3D Jump Quest',ocean3d:'🐬 3D Ocean Dash',robo3d:'⚙️ 3D Robo Arena'};
  function setup(){
   if(!window.THREE){$('#hint').textContent='3D গেম লোড হয়নি—ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';return false;}
   if(!renderer){
@@ -66,14 +74,16 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.gam
  function resize(){if(!renderer)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
  function clearScene(){for(const o of [...obstacles,...stars])scene.remove(o);obstacles=[];stars=[];if(player)scene.remove(player)}
  function makePlayer(){
-  if(mode==='ball3d'){player=new THREE.Mesh(new THREE.SphereGeometry(.55,32,24),new THREE.MeshStandardMaterial({color:0x44eaff,metalness:.55,roughness:.22}));}
-  else if(mode==='space3d'){player=new THREE.Mesh(new THREE.ConeGeometry(.65,1.8,5),new THREE.MeshStandardMaterial({color:0x9dff63,metalness:.6,roughness:.25,emissive:0x174a24}));player.rotation.x=Math.PI/2;}
-  else {player=new THREE.Mesh(new THREE.BoxGeometry(.85,1.25,.8),new THREE.MeshStandardMaterial({color:0x42eaff,metalness:.5,roughness:.25,emissive:0x063b58}));}
+  if(['ball3d','marble3d'].includes(mode)){player=new THREE.Mesh(new THREE.SphereGeometry(.55,32,24),new THREE.MeshStandardMaterial({color:mode==='marble3d'?0xffc857:0x44eaff,metalness:.65,roughness:.2}));}
+  else if(['space3d','galaxy3d','sky3d'].includes(mode)){player=new THREE.Mesh(new THREE.ConeGeometry(.65,1.8,5),new THREE.MeshStandardMaterial({color:mode==='sky3d'?0xffc857:0x9dff63,metalness:.6,roughness:.25,emissive:0x174a24}));player.rotation.x=Math.PI/2;}
+  else if(mode==='drift3d'){player=new THREE.Mesh(new THREE.BoxGeometry(1.05,.55,1.8),new THREE.MeshStandardMaterial({color:0xff5c9c,metalness:.7,roughness:.22,emissive:0x451027}));}
+  else if(mode==='jump3d'){player=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.8,5,12),new THREE.MeshStandardMaterial({color:0xb8ff5a,metalness:.35,roughness:.3}));}
+  else {player=new THREE.Mesh(new THREE.BoxGeometry(.85,1.25,.8),new THREE.MeshStandardMaterial({color:mode==='ocean3d'?0x32b9ff:0x42eaff,metalness:.5,roughness:.25,emissive:0x063b58}));}
   player.position.set(0,mode==='ball3d'?.15:.2,3);player.castShadow=true;scene.add(player);
  }
  function spawn(){
-  if(mode==='space3d'){let o=new THREE.Mesh(new THREE.IcosahedronGeometry(.45+Math.random()*.5,1),new THREE.MeshStandardMaterial({color:0xff658b,metalness:.35,roughness:.6}));o.position.set((Math.random()-.5)*7,(Math.random()-.5)*3,-32);o.userData.kind='rock';}
-  else {let geo=mode==='ball3d'?new THREE.BoxGeometry(.95,.8,.9):new THREE.BoxGeometry(.85,1.1,.8);let o=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:mode==='ball3d'?0xffc857:0xff5c9c,metalness:.25,roughness:.35,emissive:0x351020}));o.position.set((Math.floor(Math.random()*3)-1)*2,mode==='ball3d'?.05:.15,-32);o.userData.kind='block';}
+  if(['space3d','galaxy3d','sky3d'].includes(mode)){let o=new THREE.Mesh(new THREE.IcosahedronGeometry(.45+Math.random()*.5,1),new THREE.MeshStandardMaterial({color:mode==='sky3d'?0x9dff63:0xff658b,metalness:.35,roughness:.6}));o.position.set((Math.random()-.5)*7,(Math.random()-.5)*3,-32);o.userData.kind='rock';}
+  else {let geo=['ball3d','marble3d'].includes(mode)?new THREE.BoxGeometry(.95,.8,.9):mode==='drift3d'?new THREE.BoxGeometry(1.1,.8,1.1):new THREE.BoxGeometry(.85,1.1,.8);let tint=mode==='marble3d'?0x42eaff:mode==='ocean3d'?0x278bff:mode==='robo3d'?0xb8ff5a:mode==='jump3d'?0xffc857:0xff5c9c;let o=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:tint,metalness:.35,roughness:.35,emissive:0x251020}));o.position.set((Math.floor(Math.random()*3)-1)*2,['ball3d','marble3d'].includes(mode)?.05:.15,-32);o.userData.kind='block';}
   scene.add(o);obstacles.push(o);
  }
  function start3d(){
@@ -81,12 +91,12 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.gam
   if(anim)cancelAnimationFrame(anim);
   function tick(){
    if(!active)return;anim=requestAnimationFrame(tick);let dt=Math.min(clock.getDelta(),.045);speed=Math.min(2.5,speed+dt*.018);
-   if(mode==='space3d'){player.position.x+=(moveX-player.position.x)*Math.min(1,dt*8);player.position.y+=(0-player.position.y)*Math.min(1,dt*4);camera.position.set(0,1.7,9);camera.lookAt(0,0,-10);}
+   if(['space3d','galaxy3d','sky3d'].includes(mode)){player.position.x+=(moveX-player.position.x)*Math.min(1,dt*8);player.position.y+=(0-player.position.y)*Math.min(1,dt*4);camera.position.set(0,1.7,9);camera.lookAt(0,0,-10);}
    else {player.position.x+=(lane*2-player.position.x)*Math.min(1,dt*9);player.rotation.z=-(player.position.x-lane*2)*.12;camera.position.set(0,5,9);camera.lookAt(0,0,-7);}
    if(Math.random()<dt*(mode==='space3d'?1.25:1.05))spawn();
    obstacles.forEach(o=>{o.position.z+=dt*19*speed;if(mode==='space3d')o.rotation.x+=dt*1.7,o.rotation.y+=dt*1.2;else o.rotation.y+=dt*.7;});
    obstacles=obstacles.filter(o=>{if(o.position.z>7){scene.remove(o);setScore(++score3);return false;}return true;});
-   const hit=obstacles.some(o=>Math.abs(o.position.z-player.position.z)<.85&&Math.abs(o.position.x-player.position.x)<.85&&(mode==='space3d'||Math.abs(o.position.y-player.position.y)<1.2));
+   const hit=obstacles.some(o=>Math.abs(o.position.z-player.position.z)<.85&&Math.abs(o.position.x-player.position.x)<.85&&(['space3d','galaxy3d','sky3d'].includes(mode)||Math.abs(o.position.y-player.position.y)<1.2));
    if(hit){active=false;cancelAnimationFrame(anim);$('#hint').textContent='গেম ওভার! আপনার স্কোর '+score3+' — আবার শুরু করুন।';}
    renderer.render(scene,camera);if(active&&Math.floor(clock.elapsedTime*2)%2===0){}
   }
