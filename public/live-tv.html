@@ -1164,8 +1164,8 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
   const put=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,'important'));
   const apply=()=>{
    const active=document.body.classList.contains('sg-torongo-fullscreen');
-   put(bar,{display:active?'flex':'none',position:'fixed',left:'12px',right:'12px',top:'auto',bottom:'calc(env(safe-area-inset-bottom, 0px) + 12px)',height:innerWidth<=380?'52px':'58px',alignItems:'stretch',gap:innerWidth<=380?'8px':'10px',zIndex:'2147483647',boxSizing:'border-box',pointerEvents:'none'});
-   const size=innerWidth<=380?'52px':'58px';
+   put(bar,{display:active?'flex':'none',position:'fixed',left:'12px',right:'12px',top:'auto',bottom:'calc(env(safe-area-inset-bottom, 0px) + 12px)',height:'58px',alignItems:'stretch',gap:'10px',zIndex:'2147483647',boxSizing:'border-box',pointerEvents:'none'});
+   const size='58px';
    put(back,{display:active?'grid':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'0 0 '+size,width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,margin:'0',padding:'0',boxSizing:'border-box',alignItems:'center',justifyContent:'center',pointerEvents:'auto',alignSelf:'stretch',transform:'none'});
    put(speed,{display:active?'flex':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'1 1 0',width:'auto',minWidth:'0',maxWidth:'none',height:size,minHeight:size,maxHeight:size,margin:'0',boxSizing:'border-box',pointerEvents:'none'});
   };
@@ -1176,5 +1176,40 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+
+<!-- Final fullscreen frame and control alignment override -->
+<style id="sg-live-tv-fullscreen-border-fix">
+html body.sg-live-tv-theme.sg-torongo-fullscreen,
+html body.sg-live-tv-theme.sg-torongo-fullscreen main,
+html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-section,
+html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-page,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
+ border:0!important;
+ border-radius:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen .live-tv-page{
+ background:#000!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{
+ height:58px!important;
+ align-items:stretch!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{
+ flex:0 0 58px!important;
+ width:58px!important;height:58px!important;
+ min-width:58px!important;min-height:58px!important;
+ max-width:58px!important;max-height:58px!important;
+ align-self:stretch!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{
+ height:58px!important;min-height:58px!important;max-height:58px!important;
+ align-self:stretch!important;
+}
+</style>
 
 </body></html>
