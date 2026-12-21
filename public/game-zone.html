@@ -46,6 +46,26 @@ header:after{content:"";position:absolute;bottom:-1px;left:0;width:38%;height:2p
 .player{border-color:#5beaff;box-shadow:0 0 0 1px #22d3ee33,0 0 35px #22d3ee22,0 20px 60px #000b}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
+
+/* HIGH-VISIBILITY GAMING FX */
+body{background:#030713!important;background-image:radial-gradient(ellipse at 12% 8%,#064c70 0,transparent 42%),radial-gradient(ellipse at 88% 25%,#401078 0,transparent 40%),linear-gradient(135deg,#030713,#081c32 55%,#08051b)!important;background-size:180% 180%!important;animation:bgShift 9s ease-in-out infinite alternate!important}
+body:before{z-index:0!important;opacity:.9!important;background-size:34px 34px!important;mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%)!important}
+body:after{z-index:4!important;height:30%!important;background:linear-gradient(transparent,#35eaff35,transparent)!important;filter:drop-shadow(0 0 16px #25dfff)!important}
+.wrap{position:relative;z-index:1}
+header{background:linear-gradient(90deg,#061526dd,#151039dd,#061526dd)!important;border:1px solid #28dfff66!important;border-radius:15px!important;padding:14px 16px!important;margin-top:10px!important;box-shadow:0 0 24px #18cfff44,inset 0 0 22px #6128a522!important}
+.brand{animation:neonPulse 1.2s ease-in-out infinite!important}
+.section{border:1px solid #35eaff77!important;border-radius:15px!important;padding:15px 17px!important;background:linear-gradient(100deg,#062d43ee,#15103bee,#062d43ee)!important;background-size:200% 100%!important;box-shadow:0 0 22px #22d3ee33,inset 0 0 18px #8b5cf622!important;animation:buttonFlow 6s linear infinite!important}
+.section h2{font-size:clamp(22px,4vw,30px)!important;text-shadow:0 0 8px #22d3ee,0 0 22px #8b5cf6!important;animation:neonPulse 1.5s infinite!important}
+.game{border:1px solid #43eaff99!important;box-shadow:0 0 0 1px #22d3ee22,0 0 18px #22d3ee33,0 12px 32px #000b!important}
+.game:nth-child(odd){animation:cardGlow 2.1s ease-in-out infinite!important}
+.game:nth-child(even){animation:cardGlow 2.8s ease-in-out infinite reverse!important}
+.play{font-weight:1000!important;box-shadow:0 0 10px #22d3ee99,0 0 24px #8b5cf655!important;animation:buttonFlow 1.8s linear infinite,pulsePlay 1.3s ease-in-out infinite alternate!important}
+@keyframes pulsePlay{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.06);filter:brightness(1.25)}}
+.filter{border-color:#2fcde988!important}
+.filter.active{background:linear-gradient(100deg,#07566b,#493080)!important;box-shadow:0 0 18px #22d3ee88!important}
+.search{border-color:#36dfff88!important;box-shadow:inset 0 0 14px #22d3ee18,0 0 12px #22d3ee22!important}
+@media(prefers-reduced-motion:reduce){body,body:before,body:after,.section,.game,.play,.brand{animation:initial!important}}
+
 </style>
 </head>
 <body><div class="wrap">
