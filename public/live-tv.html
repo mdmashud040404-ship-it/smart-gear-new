@@ -998,22 +998,11 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
  const grid=document.getElementById('sgPublicChannels');
  const status=document.getElementById('sgPublicStatus');
  const search=document.getElementById('sgPublicSearch');
- const filter=document.getElementById('sgPublicFilter');
  if(!grid)return;
  const sources=[
-  {label:'United States',url:'https://iptv-org.github.io/iptv/countries/us.m3u'},
-  {label:'United Kingdom',url:'https://iptv-org.github.io/iptv/countries/uk.m3u'},
-  {label:'India',url:'https://iptv-org.github.io/iptv/countries/in.m3u'},
-  {label:'Canada',url:'https://iptv-org.github.io/iptv/countries/ca.m3u'},
-  {label:'Australia',url:'https://iptv-org.github.io/iptv/countries/au.m3u'},
-  {label:'Pakistan',url:'https://iptv-org.github.io/iptv/countries/pk.m3u'},
-  {label:'Germany',url:'https://iptv-org.github.io/iptv/countries/de.m3u'},
-  {label:'France',url:'https://iptv-org.github.io/iptv/countries/fr.m3u'},
-  {label:'Japan',url:'https://iptv-org.github.io/iptv/countries/jp.m3u'},
-  {label:'South Korea',url:'https://iptv-org.github.io/iptv/countries/kr.m3u'},
-  {label:'Brazil',url:'https://iptv-org.github.io/iptv/countries/br.m3u'}
- ];
- const existing=new Set([...grid.querySelectorAll('.sg-public-channel')].map(x=>x.dataset.name.toLowerCase()));
+  'us','uk','in','ca','au','pk','de','fr','jp','kr','br'
+ ].map(code=>'https://iptv-org.github.io/iptv/countries/'+code+'.m3u');
+ const existing=new Set([...grid.querySelectorAll('.sg-public-channel')].map(x=>(x.dataset.name||'').toLowerCase()));
  const category=(s)=>{
   const v=(s||'').toLowerCase();
   if(/news|business/.test(v))return 'news';
@@ -1023,43 +1012,45 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
   if(/movie|entertainment|series|show/.test(v))return 'entertainment';
   return 'international';
  };
- const parse=(text,region)=>{
-  const lines=text.split(/\r?\n/);let meta='';
-  let added=0;
-  for(const line of lines){
+ const parse=(playlist)=>{
+  const lines=playlist.split(/\r?\n/);let meta='';let added=0;
+  for(const raw of lines){
+   const line=raw.trim();
    if(line.startsWith('#EXTINF')){meta=line;continue;}
    if(!line||line.startsWith('#')||!meta)continue;
-   const url=line.trim();const info=meta;const name=(info.split(',').pop()||'').trim().replace(/\s*\([^)]*\)\s*$/,'');
-   meta='';
-   if(!/^https:\/\//i.test(url)||!/\.m3u8?(\?|$)/i.test(url)||!name||existing.has(name.toLowerCase()))continue;
+   const url=line;const info=meta;meta='';
+   const name=(info.split(',').pop()||'').trim().replace(/\s*\([^)]*\)\s*$/,'');
+   if(!/^https:\/\//i.test(url)||! /\.(m3u8?|mp4)(\?|$)/i.test(url)||!name||existing.has(name.toLowerCase()))continue;
    if(/\b(adult|xxx|18\+)\b/i.test(name))continue;
    const groupMatch=info.match(/group-title="([^"]+)"/i);
-   const group=category(groupMatch?.[1]||'');
    const button=document.createElement('button');
    button.type='button';button.className='sg-public-channel';
-   button.dataset.name=name;button.dataset.group=group;button.dataset.url=url;
-   button.textContent='🌐 ';
-   const span=document.createElement('span');span.textContent=name;
-   button.appendChild(span);grid.appendChild(button);
-   existing.add(name.toLowerCase());added++;
-   if(added>=18)break;
+   button.dataset.name=name;button.dataset.group=category(groupMatch?.[1]||'');
+   button.dataset.url=url;button.textContent='🌐 ';
+   const span=document.createElement('span');span.textContent=name;button.appendChild(span);
+   grid.appendChild(button);existing.add(name.toLowerCase());added++;
+   if(added>=24)break;
   }
   return added;
  };
  (async()=>{
-  let total=0;
-  for(const source of sources){
+  let total=0,ok=0;
+  const results=await Promise.allSettled(sources.map(async url=>{
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),12000);
    try{
-    const response=await fetch(source.url,{cache:'no-store'});
-    if(!response.ok)continue;
-    const text=await response.text();
-    total+=parse(text,source.label);
-   }catch(_){}
-  }
+    const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    return await response.text();
+   }finally{clearTimeout(timer);}
+  }));
+  results.forEach(result=>{
+   if(result.status==='fulfilled'){ok++;total+=parse(result.value);}
+  });
   if(search)search.dispatchEvent(new Event('input',{bubbles:true}));
   if(status)status.textContent=total
    ? 'আরও '+total+'টি আন্তর্জাতিক ফ্রি পাবলিক চ্যানেল যোগ হয়েছে। স্ট্রিমের প্রাপ্যতা সম্প্রচারকের ওপর নির্ভরশীল।'
-   : 'অতিরিক্ত চ্যানেলের তালিকা এখন পাওয়া যাচ্ছে না। আগের চ্যানেলগুলো ব্যবহার করুন।';
+   : 'অতিরিক্ত চ্যানেল লোড হয়নি ('+ok+'/'+sources.length+'টি সোর্স পাওয়া গেছে)। পেজ Refresh করে আবার চেষ্টা করুন।';
  })();
 })();
 </script>
@@ -1147,7 +1138,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
 <!-- SMART GEAR PUBLIC TV: category quick filters (additive; existing controls retained) -->
 <style id="sg-public-tv-category-system">
 #sgPublicCategoryChips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:2px 0}
-#sgPublicCategoryChips button{border:1px solid #328c91;border-radius:999px;padding:8px 13px;background:#092b43;color:#eafffb;font:700 12px/1.2 inherit;cursor:pointer}
+#sgPublicCategoryChips button{border:1px solid #328c91;border-radius:999px;padding:8px 13px;background:#092b43;color:#eafffb;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer}
 #sgPublicCategoryChips button.active{background:linear-gradient(120deg,#087f86,#3155a0);border-color:#8affeb;color:#fff;box-shadow:0 0 0 2px #43e8d044}
 #sgPublicCategoryChips button span{opacity:.8;margin-left:4px}
 </style>
@@ -1166,7 +1157,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
  bar.id='sgPublicCategoryChips';
  bar.setAttribute('aria-label','চ্যানেলের ক্যাটাগরি');
  bar.setAttribute('role','group');
- select.parentNode.insertBefore(bar,grid);
+ grid.parentNode.insertBefore(bar,grid);
  const buttons=new Map();
  options.forEach(([value,label])=>{
   const b=document.createElement('button');
