@@ -8,7 +8,7 @@
 <div class="cards" id="cards">
 <button class="pick active" data-game="snake" data-cat="arcade casual"><span class="emoji">🐍</span><b>Snake Rush</b><small>Arcade · সাপের গেম</small></button>
 <button class="pick" data-game="racer" data-cat="racing arcade simulation"><span class="emoji">🏎️</span><b>Neon Racer</b><small>Racing · গাড়ির রেস</small></button>
-<button class="pick" data-game="memory" data-cat="brain board casual"><span class="emoji">🧠</span><b>Memory Match</b><small>Brain · স্মৃতির খেলা</small></button>
+<button class="pick" data-game="memory" data-cat="brain board casual word"><span class="emoji">🧠</span><b>Memory Match</b><small>Brain · স্মৃতির খেলা</small></button>
 <button class="pick" data-game="ttt" data-cat="puzzle strategy board"><span class="emoji">⭕</span><b>Tic Tac Toe</b><small>Puzzle · দুইজনের খেলা</small></button>
 <button class="pick" data-game="2048" data-cat="puzzle strategy brain"><span class="emoji">🔢</span><b>2048</b><small>Puzzle · সংখ্যা মেলান</small></button>
 <button class="pick" data-game="pong" data-cat="sports arcade simulation"><span class="emoji">🏓</span><b>Neon Pong</b><small>Sports · বল ফেরান</small></button>
@@ -77,7 +77,7 @@ document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>choose(b.dataset.gam
   if(['ball3d','marble3d'].includes(mode)){player=new THREE.Mesh(new THREE.SphereGeometry(.55,32,24),new THREE.MeshStandardMaterial({color:mode==='marble3d'?0xffc857:0x44eaff,metalness:.65,roughness:.2}));}
   else if(['space3d','galaxy3d','sky3d'].includes(mode)){player=new THREE.Mesh(new THREE.ConeGeometry(.65,1.8,5),new THREE.MeshStandardMaterial({color:mode==='sky3d'?0xffc857:0x9dff63,metalness:.6,roughness:.25,emissive:0x174a24}));player.rotation.x=Math.PI/2;}
   else if(mode==='drift3d'){player=new THREE.Mesh(new THREE.BoxGeometry(1.05,.55,1.8),new THREE.MeshStandardMaterial({color:0xff5c9c,metalness:.7,roughness:.22,emissive:0x451027}));}
-  else if(mode==='jump3d'){player=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.8,5,12),new THREE.MeshStandardMaterial({color:0xb8ff5a,metalness:.35,roughness:.3}));}
+  else if(mode==='jump3d'){player=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.5,12),new THREE.MeshStandardMaterial({color:0xb8ff5a,metalness:.35,roughness:.3}));}
   else {player=new THREE.Mesh(new THREE.BoxGeometry(.85,1.25,.8),new THREE.MeshStandardMaterial({color:mode==='ocean3d'?0x32b9ff:0x42eaff,metalness:.5,roughness:.25,emissive:0x063b58}));}
   player.position.set(0,mode==='ball3d'?.15:.2,3);player.castShadow=true;scene.add(player);
  }
