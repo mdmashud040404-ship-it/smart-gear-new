@@ -884,6 +884,15 @@ html body.sg-live-tv-theme:not(.sg-torongo-fullscreen) #sgPublicControlBar{displ
 @media(prefers-reduced-motion:reduce){
  html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTvBackPublic{transform:none!important}
 }
+/* Public TV channel page: scroll the native channel player after the branded title. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+ overflow-y:auto!important;overflow-x:hidden!important;
+ -webkit-overflow-scrolling:touch!important;
+ padding:70px 12px 100px!important;box-sizing:border-box!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-tv-intro{
+ margin:0 0 14px!important;padding:8px 0!important;
+}
 </style>
 <script id="sg-public-tv-controls-authoritative-script">
 (()=>{
