@@ -1285,4 +1285,60 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackP
 })();
 </script>
 
+
+<!-- Unified single control housing: Back and speed indicator live inside one shared box. -->
+<style id="sg-public-unified-controls-housing">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{
+ position:fixed!important;left:12px!important;right:12px!important;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;top:auto!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:10px!important;height:64px!important;padding:4px 10px!important;
+ box-sizing:border-box!important;border:1px solid rgba(105,255,224,.8)!important;
+ border-radius:18px!important;background:linear-gradient(145deg,rgba(3,35,52,.96),rgba(2,15,29,.97))!important;
+ box-shadow:0 6px 22px #000b,0 0 18px #00dfc844!important;
+ z-index:2147483647!important;pointer-events:auto!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{
+ position:relative!important;inset:auto!important;flex:0 0 46px!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;margin:0!important;padding:0!important;
+ border:1px solid rgba(105,255,224,.75)!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#07516a,#06263d)!important;box-shadow:0 3px 8px #0008!important;
+ display:grid!important;place-items:center!important;transform:none!important;pointer-events:auto!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{
+ position:relative!important;inset:auto!important;flex:1 1 auto!important;width:auto!important;
+ min-width:0!important;max-width:none!important;height:46px!important;min-height:46px!important;
+ max-height:46px!important;margin:0!important;padding:4px 10px!important;box-sizing:border-box!important;
+ border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic svg{
+ width:23px!important;height:23px!important;stroke:#9ffff1!important;
+}
+@media(max-width:380px){
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar{
+  left:8px!important;right:8px!important;height:58px!important;padding:4px 7px!important;gap:7px!important;
+ }
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{
+  flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  max-width:42px!important;max-height:42px!important;
+ }
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicSpeedIndicator{
+  height:42px!important;min-height:42px!important;max-height:42px!important;padding:3px 7px!important;
+ }
+}
+</style>
+<script id="sg-public-unified-controls-housing-script">
+(()=>{
+ const init=()=>{
+  const back=document.getElementById('sgTvBackPublic'),speed=document.getElementById('sgPublicSpeedIndicator');
+  let bar=document.getElementById('sgPublicControlsBar');
+  if(!back||!speed)return;
+  if(!bar){bar=document.createElement('div');bar.id='sgPublicControlsBar';document.body.appendChild(bar);}
+  if(back.parentElement!==bar||speed.parentElement!==bar)bar.append(back,speed);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body></html>
