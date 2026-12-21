@@ -169,6 +169,32 @@ footer{color:#52657d!important}
 @media(max-width:760px){.website-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.website-card{padding:11px}.website-card strong{font-size:13px}}
 @media(max-width:360px){.website-grid{grid-template-columns:1fr}}
 
+
+/* FINAL HARD VISIBILITY PATCH — keep white canvas, never hide content */
+html,body{background-color:#fff!important;color:#14243a!important}
+body:before,body:after,.wrap:before{display:none!important;content:none!important}
+.wrap{position:relative!important;z-index:auto!important;isolation:isolate!important}
+.wrap>header,.wrap>.section,.wrap>.toolbar,.wrap>.filters,.wrap>#gameGrid,
+.wrap>.website-section,.wrap>.empty,.wrap>.player,.wrap>footer{
+  display:block!important;position:relative!important;visibility:visible!important;
+  opacity:1!important;transform:none!important;filter:none!important;
+  z-index:auto!important;animation:none!important;
+}
+#gameGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;min-height:120px!important}
+#gameGrid>.game{display:block!important;visibility:visible!important;opacity:1!important;
+  transform:none!important;animation:none!important;animation-delay:0s!important}
+.website-section{display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:120px!important;margin:26px 0!important}
+.website-heading{display:flex!important;visibility:visible!important;opacity:1!important}
+.website-search{display:block!important;visibility:visible!important;opacity:1!important}
+#websiteGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  visibility:visible!important;opacity:1!important;min-height:100px!important}
+#websiteGrid>.website-card{display:flex!important;visibility:visible!important;opacity:1!important;
+  transform:none!important;animation:none!important}
+@media(max-width:900px){#gameGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){#websiteGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:360px){#websiteGrid{grid-template-columns:1fr!important}}
+
 </style>
 </head>
 <body><div class="wrap">
