@@ -35,7 +35,7 @@ function renderOrder(o){
  const progress=status==='cancelled'?'<p class="status">অর্ডার বাতিল</p>':'<div class="track">'+steps.map((s,i)=>'<span class="'+(idx>=i?'done':'')+'">'+labels[s]+'</span>').join('')+'</div>';
  const payment=o.payment_method==='cod'?'Cash on Delivery':o.payment_method==='bkash_manual'?'bKash Personal':o.payment_method==='nagad_manual'?'Nagad Personal':o.payment_method==='bank_manual'?'Bank Transfer':esc(o.payment_method||'—');
  const payState=o.payment_method==='cod'?'ডেলিভারির সময় পেমেন্ট':o.payment_status==='paid'?'পেমেন্ট যাচাই সম্পন্ন':o.transaction_id?'TrxID জমা হয়েছে — যাচাই অপেক্ষমাণ':'পেমেন্ট তথ্য অপেক্ষমাণ';
- return '<article class="order-card"><div class="order-head"><strong>অর্ডার</strong><span class="status">'+esc(labels[status]||status)+'</span></div><p class="order-id">অর্ডার নম্বর: '+esc('SG-'+String(o.order_number??'').padStart(8,'0'))+'</p>'+progress+'<p>নাম: '+esc(o.customer_name||'—')+'</p><p>মোবাইল: '+(o.phone?'<a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>':'—')+'</p><p>তারিখ: '+(o.created_at?new Date(o.created_at).toLocaleString('bn-BD'):'—')+'</p><strong>পণ্য</strong><ul class="order-lines">'+lines+'</ul><p><strong>সর্বমোট: '+money(o.total??o.total_amount)+'</strong></p><p>পেমেন্ট: '+payment+'</p><p>পেমেন্ট অবস্থা: '+esc(payState)+'</p>'+(o.transaction_id?'<p>TrxID: '+esc(o.transaction_id)+'</p>':'')+'<p>ডেলিভারি ঠিকানা: '+esc(o.address||o.delivery_address||'—')+'</p></article>';
+ return '<article class="order-card"><div class="order-head"><strong>অর্ডার</strong><span class="status">'+esc(labels[status]||status)+'</span></div><p class="order-id">অর্ডার নম্বর: '+esc('SG-'+String(o.order_number??'').padStart(8,'0'))+'</p>'+progress+'<p>নাম: '+esc(o.customer_name||'—')+'</p><p>মোবাইল: '+(o.phone?'<a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a>':'—')+'</p><p>তারিখ: '+(o.created_at?new Date(o.created_at).toLocaleString('bn-BD'):'—')+'</p><strong>পণ্য</strong><ul class="order-lines">'+lines+'</ul><p><strong>সর্বমোট: '+money(o.total??o.total_amount)+'</strong></p><p>পেমেন্ট: '+payment+'</p><p>পেমেন্ট অবস্থা: '+esc(payState)+'</p>'+(o.transaction_id?'<p>TrxID: '+esc(o.transaction_id)+'</p>':'')+'<p>ডেলিভারি ঠিকানা: '+esc(o.address||'—')+'</p></article>';
 }
 let busy=false;
 async function load(){
@@ -47,7 +47,7 @@ async function load(){
   if(auth.error)throw auth.error;
   const session=auth.data?.session;
   if(!session){msg.textContent='অর্ডার দেখতে আগে লগইন করুন।';const a=document.createElement('a');a.href='/login.html?next=orders.html';a.textContent=' লগইন করুন';msg.appendChild(a);return}
-  const result=await wait(db.from('orders').select('id,order_number,customer_name,phone,address,delivery_address,items,total,total_amount,payment_method,payment_status,transaction_id,status,created_at,confirmed_at').eq('customer_id',session.user.id).order('created_at',{ascending:false}).limit(100),15000,'অর্ডার সার্ভার');
+  const result=await wait(db.from('orders').select('id,order_number,customer_name,phone,address,items,total,total_amount,payment_method,payment_status,transaction_id,status,created_at,confirmed_at').eq('customer_id',session.user.id).order('created_at',{ascending:false}).limit(100),15000,'অর্ডার সার্ভার');
   if(result.error)throw result.error;
   const rows=result.data||[];
   if(!rows.length){msg.textContent='এই অ্যাকাউন্টে এখনো কোনো অর্ডার নেই। অর্ডার করার পর এখানে দেখা যাবে।';return}
