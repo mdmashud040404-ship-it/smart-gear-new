@@ -1,7 +1,7 @@
 const c=window.SG_CONFIG;
 const client=window.supabase&&c&&c.SUPABASE_URL&&!c.SUPABASE_URL.includes('YOUR-')?window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY):null;
 const msg=document.getElementById('msg');
-const nextUrl=()=>{const n=new URLSearchParams(location.search).get('next');return n&&/^[a-z0-9_-]+\.html$/i.test(n)&&n!=='admin.html'?'/'+n:'/'};
+const nextUrl=()=>{const n=new URLSearchParams(location.search).get('next');return n&&/^[a-z0-9_-]+\.html$/i.test(n)?'/'+n:'/'};
 function show(t){if(msg)msg.textContent=t}
 function normalizePhone(v){let n=v.replace(/[\s()-]/g,'');if(n.startsWith('01'))n='+88'+n;else if(n.startsWith('8801'))n='+'+n;return n}
 if(client){
