@@ -12,6 +12,7 @@
 <div id="customerIdArea" hidden style="padding:16px;border:1px solid var(--line);border-radius:12px;margin:16px 0">
 <p>আপনার স্থায়ী Customer ID:</p><h2 id="customerId" style="letter-spacing:1px"></h2><p class="muted">এই ID আপনার অ্যাকাউন্টের জন্য নির্ধারিত।</p>
 </div>
+<a id="adminLink" href="/admin.html" hidden>Admin Panel খুলুন</a>
 <button id="retryAccount" type="button">আবার তথ্য লোড করুন</button>
 </section>
 <button id="signOut" type="button" hidden>লগআউট</button>
@@ -26,16 +27,27 @@ async function loadAccount(){
  msg.textContent='অ্যাকাউন্ট লোড হচ্ছে...';
  document.getElementById('accountInfo').hidden=true;
  document.getElementById('customerIdArea').hidden=true;
+ document.getElementById('adminLink').hidden=true;
  if(!db){msg.textContent='Supabase সংযোগ পাওয়া যায়নি।';return}
  const {data:{session},error:sessionError}=await db.auth.getSession();
  if(sessionError){msg.textContent='লগইন তথ্য পাওয়া যায়নি: '+sessionError.message;return}
  if(!session){msg.textContent='আপনার অ্যাকাউন্ট দেখতে লগইন করুন।';document.getElementById('loginLink').hidden=false;return}
- const {data:p,error}=await db.from('profiles').select('approval_status,created_at').eq('id',session.user.id).maybeSingle();
+ const {data:p,error}=await db.from('profiles').select('role,approval_status,created_at').eq('id',session.user.id).maybeSingle();
  if(error||!p){msg.textContent='অ্যাকাউন্টের অবস্থা লোড হয়নি: '+(error?.message||'তথ্য পাওয়া যায়নি');return}
  msg.textContent='';
  document.getElementById('accountInfo').hidden=false;
  document.getElementById('signOut').hidden=false;
  const status=document.getElementById('approvalStatus'),deadline=document.getElementById('approvalDeadline');
+ if(p.role==='owner'||p.role==='admin'){
+  status.textContent=p.role==='owner'?'এটি SMART GEAR Owner অ্যাকাউন্ট।':'এটি SMART GEAR Admin অ্যাকাউন্ট।';
+  deadline.textContent='এটি Customer অ্যাকাউন্ট নয়, তাই এখানে Customer Approval বা Customer ID দেখানো হবে না।';
+  document.getElementById('adminLink').hidden=false;
+  return;
+ }
+ if(p.role!=='customer'){
+  status.textContent='এই অ্যাকাউন্টের ধরন শনাক্ত করা যায়নি। Admin-এর সঙ্গে যোগাযোগ করুন।';
+  return;
+ }
  if(p.approval_status==='approved'){
   status.textContent='অ্যাকাউন্ট অনুমোদিত — আপনি নিয়মিত অর্ডার করতে পারবেন।';
   deadline.textContent='';
