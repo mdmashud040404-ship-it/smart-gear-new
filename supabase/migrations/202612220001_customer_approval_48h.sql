@@ -9,9 +9,8 @@ alter table public.profiles drop constraint if exists profiles_approval_status_c
 alter table public.profiles add constraint profiles_approval_status_check
   check (approval_status in ('pending','approved','rejected'));
 
--- Preserve all existing customer IDs and treat existing accounts as approved.
-update public.profiles set approval_status='approved'
-where created_at < now() and approval_status='pending';
+-- Rows present when this column is added receive 'approved'; future signups default to pending.
+alter table public.profiles alter column approval_status set default 'pending';
 
 -- Ensure the permanent-ID store exists even if the older optional SQL was never run.
 create sequence if not exists public.customer_id_seq start with 100001;
