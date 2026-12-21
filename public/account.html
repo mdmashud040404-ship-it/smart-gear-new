@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bn">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>আমার অ্যাকাউন্ট | SMART GEAR</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>আমার অ্যাকাউন্ট | SMART GEAR</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="top"><a class="brand" href="/">SMART GEAR</a><a href="/">হোম</a><a href="/orders.html">আমার অর্ডার</a></header>
 <main class="panel form" style="max-width:520px;margin:32px auto">
@@ -9,7 +9,10 @@
 <section id="accountInfo" hidden>
 <p id="approvalStatus"></p>
 <p id="approvalDeadline" class="muted"></p>
-<div id="customerIdArea" hidden><p>আপনার স্থায়ী Customer ID:</p><h2 id="customerId" style="letter-spacing:1px"></h2><p class="muted">এই ID Admin অনুমোদনের পর তৈরি হয়েছে।</p></div>
+<div id="customerIdArea" hidden style="padding:16px;border:1px solid var(--line);border-radius:12px;margin:16px 0">
+<p>আপনার স্থায়ী Customer ID:</p><h2 id="customerId" style="letter-spacing:1px"></h2><p class="muted">এই ID আপনার অ্যাকাউন্টের জন্য নির্ধারিত।</p>
+</div>
+<button id="retryAccount" type="button">আবার তথ্য লোড করুন</button>
 </section>
 <button id="signOut" type="button" hidden>লগআউট</button>
 <a href="/login.html" id="loginLink" hidden>লগইন করুন</a>
@@ -20,26 +23,40 @@ const cfg=window.SG_CONFIG||{};
 const db=window.supabase&&cfg.SUPABASE_URL?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
 const msg=document.getElementById('accountMsg');
 async function loadAccount(){
+ msg.textContent='অ্যাকাউন্ট লোড হচ্ছে...';
+ document.getElementById('accountInfo').hidden=true;
+ document.getElementById('customerIdArea').hidden=true;
  if(!db){msg.textContent='Supabase সংযোগ পাওয়া যায়নি।';return}
- const {data:{session}}=await db.auth.getSession();
+ const {data:{session},error:sessionError}=await db.auth.getSession();
+ if(sessionError){msg.textContent='লগইন তথ্য পাওয়া যায়নি: '+sessionError.message;return}
  if(!session){msg.textContent='আপনার অ্যাকাউন্ট দেখতে লগইন করুন।';document.getElementById('loginLink').hidden=false;return}
  const {data:p,error}=await db.from('profiles').select('approval_status,created_at').eq('id',session.user.id).maybeSingle();
  if(error||!p){msg.textContent='অ্যাকাউন্টের অবস্থা লোড হয়নি: '+(error?.message||'তথ্য পাওয়া যায়নি');return}
+ msg.textContent='';
  document.getElementById('accountInfo').hidden=false;
+ document.getElementById('signOut').hidden=false;
  const status=document.getElementById('approvalStatus'),deadline=document.getElementById('approvalDeadline');
  if(p.approval_status==='approved'){
-  status.textContent='অ্যাকাউন্ট অনুমোদিত — আপনি নিয়মিত অর্ডার করতে পারবেন।';deadline.textContent='';
-  const {data}=await db.from('customer_profiles').select('customer_id').eq('user_id',session.user.id).maybeSingle();
-  if(data?.customer_id){document.getElementById('customerId').textContent=data.customer_id;document.getElementById('customerIdArea').hidden=false}
+  status.textContent='অ্যাকাউন্ট অনুমোদিত — আপনি নিয়মিত অর্ডার করতে পারবেন।';
+  deadline.textContent='';
+  const {data:customerId,error:idError}=await db.rpc('sg_get_my_customer_id');
+  if(idError){deadline.textContent='Customer ID লোড হয়নি। আবার চেষ্টা করুন। ('+idError.message+')';return}
+  if(customerId){
+   document.getElementById('customerId').textContent=customerId;
+   document.getElementById('customerIdArea').hidden=false;
+  }else{
+   deadline.textContent='অ্যাকাউন্ট অনুমোদিত, কিন্তু Customer ID পাওয়া যায়নি। Admin-এর সঙ্গে যোগাযোগ করুন।';
+  }
  }else if(p.approval_status==='rejected'){
-  status.textContent='অ্যাকাউন্ট অনুমোদিত হয়নি। Admin-এর সঙ্গে যোগাযোগ করুন।';deadline.textContent='এই অ্যাকাউন্ট দিয়ে অর্ডার করা যাবে না।';
+  status.textContent='অ্যাকাউন্ট অনুমোদিত হয়নি। Admin-এর সঙ্গে যোগাযোগ করুন।';
+  deadline.textContent='এই অ্যাকাউন্ট দিয়ে অর্ডার করা যাবে না।';
  }else{
   const until=new Date(new Date(p.created_at).getTime()+48*60*60*1000),left=until.getTime()-Date.now();
   status.textContent='অ্যাকাউন্ট Pending Approval — Admin যাচাই করছেন।';
   deadline.textContent=left>0?'অস্থায়ী অর্ডারের সময় বাকি: '+Math.floor(left/3600000)+' ঘণ্টা '+Math.floor(left%3600000/60000)+' মিনিট। শেষ সময়: '+until.toLocaleString('bn-BD'):'৪৮ ঘণ্টার অস্থায়ী সময় শেষ। Admin অনুমোদন করলে আবার অর্ডার করতে পারবেন।';
  }
- document.getElementById('signOut').hidden=false;
 }
+document.getElementById('retryAccount').addEventListener('click',()=>loadAccount().catch(e=>msg.textContent='লোড করা যায়নি: '+e.message));
 document.getElementById('signOut').addEventListener('click',async()=>{if(!db)return;const {error}=await db.auth.signOut();if(error){msg.textContent='লগআউট করা যায়নি। আবার চেষ্টা করুন।';return}location.href='login.html'});
-loadAccount();
+loadAccount().catch(e=>msg.textContent='অ্যাকাউন্ট লোড করা যায়নি: '+e.message);
 </script></body></html>
