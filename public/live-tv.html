@@ -1003,7 +1003,15 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
  const sources=[
   {label:'United States',url:'https://iptv-org.github.io/iptv/countries/us.m3u'},
   {label:'United Kingdom',url:'https://iptv-org.github.io/iptv/countries/uk.m3u'},
-  {label:'India',url:'https://iptv-org.github.io/iptv/countries/in.m3u'}
+  {label:'India',url:'https://iptv-org.github.io/iptv/countries/in.m3u'},
+  {label:'Canada',url:'https://iptv-org.github.io/iptv/countries/ca.m3u'},
+  {label:'Australia',url:'https://iptv-org.github.io/iptv/countries/au.m3u'},
+  {label:'Pakistan',url:'https://iptv-org.github.io/iptv/countries/pk.m3u'},
+  {label:'Germany',url:'https://iptv-org.github.io/iptv/countries/de.m3u'},
+  {label:'France',url:'https://iptv-org.github.io/iptv/countries/fr.m3u'},
+  {label:'Japan',url:'https://iptv-org.github.io/iptv/countries/jp.m3u'},
+  {label:'South Korea',url:'https://iptv-org.github.io/iptv/countries/kr.m3u'},
+  {label:'Brazil',url:'https://iptv-org.github.io/iptv/countries/br.m3u'}
  ];
  const existing=new Set([...grid.querySelectorAll('.sg-public-channel')].map(x=>x.dataset.name.toLowerCase()));
  const category=(s)=>{
