@@ -1212,4 +1212,35 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
 }
 </style>
 
+
+<style id="sg-back-match-speed-size">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgTvBackPublic{
+ flex:none!important;align-self:stretch!important;aspect-ratio:1/1!important;
+ border-radius:50%!important;transform:none!important;
+}
+</style>
+<script id="sg-back-match-speed-size-script">
+(()=>{
+ const init=()=>{
+  const back=document.getElementById('sgTvBackPublic');
+  const speed=document.getElementById('sgPublicSpeedIndicator');
+  const bar=document.getElementById('sgPublicControlsBar');
+  if(!back||!speed||!bar)return;
+  const apply=()=>{
+   if(!document.body.classList.contains('sg-torongo-fullscreen'))return;
+   const h=Math.round(speed.getBoundingClientRect().height);
+   if(!h)return;
+   const size=h+'px';
+   for(const [k,v] of Object.entries({width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,flex:'0 0 '+size,alignSelf:'stretch',transform:'none',boxSizing:'border-box'}))back.style.setProperty(k,v,'important');
+   bar.style.setProperty('height',size,'important');
+  };
+  apply();
+  if('ResizeObserver' in window)new ResizeObserver(apply).observe(speed);
+  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',apply);window.addEventListener('pageshow',apply);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body></html>
