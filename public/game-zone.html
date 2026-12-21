@@ -114,6 +114,26 @@ header{margin-top:10px!important;padding:15px 18px!important;border:1px solid #4
 .player-head{background:linear-gradient(100deg,#082c42,#211344)!important}
 @media(prefers-reduced-motion:reduce){.wrap:before,.section:before,.section h2,.game,.art:after,.art .emoji,.play,.play:after{animation:none!important;opacity:1!important;transform:none!important}}
 
+
+/* WHITE GAMING BACKGROUND — preserve neon lobby animations */
+body{
+  color:#132238!important;
+  background:#ffffff!important;
+  background-image:radial-gradient(ellipse at 12% 8%,#d9f7ff 0,transparent 42%),radial-gradient(ellipse at 88% 25%,#eee4ff 0,transparent 40%),linear-gradient(135deg,#ffffff,#f5fbff 58%,#fbf8ff)!important;
+  background-size:180% 180%!important;
+}
+body:before{
+  opacity:.22!important;
+  background-image:linear-gradient(#159ac012 1px,transparent 1px),linear-gradient(90deg,#159ac012 1px,transparent 1px)!important;
+  background-size:38px 38px!important;
+}
+body:after{
+  background:linear-gradient(transparent,#16bde51c,transparent)!important;
+  filter:drop-shadow(0 0 10px #25dfff44)!important;
+}
+.wrap:before{opacity:.35!important}
+footer{color:#52657d!important}
+
 </style>
 </head>
 <body><div class="wrap">
