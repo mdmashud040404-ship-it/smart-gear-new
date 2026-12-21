@@ -1166,7 +1166,7 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicControlsBar #sgPublicS
    const active=document.body.classList.contains('sg-torongo-fullscreen');
    put(bar,{display:active?'flex':'none',position:'fixed',left:'12px',right:'12px',top:'auto',bottom:'calc(env(safe-area-inset-bottom, 0px) + 12px)',height:innerWidth<=380?'52px':'58px',alignItems:'stretch',gap:innerWidth<=380?'8px':'10px',zIndex:'2147483647',boxSizing:'border-box',pointerEvents:'none'});
    const size=innerWidth<=380?'52px':'58px';
-   put(back,{display:active?'grid':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'0 0 '+size,width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,margin:'0',padding:'0',boxSizing:'border-box',alignItems:'center',justifyContent:'center',pointerEvents:'auto',transform:'perspective(650px) rotateX(10deg)'});
+   put(back,{display:active?'grid':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'0 0 '+size,width:size,height:size,minWidth:size,minHeight:size,maxWidth:size,maxHeight:size,margin:'0',padding:'0',boxSizing:'border-box',alignItems:'center',justifyContent:'center',pointerEvents:'auto',alignSelf:'stretch',transform:'none'});
    put(speed,{display:active?'flex':'none',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',flex:'1 1 0',width:'auto',minWidth:'0',maxWidth:'none',height:size,minHeight:size,maxHeight:size,margin:'0',boxSizing:'border-box',pointerEvents:'none'});
   };
   apply();
