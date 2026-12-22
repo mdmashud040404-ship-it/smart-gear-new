@@ -37,3 +37,26 @@ create policy "customer read own ff orders" on public.ff_topup_orders for select
 drop policy if exists "owner update ff orders" on public.ff_topup_orders;
 create policy "owner update ff orders" on public.ff_topup_orders for update to authenticated using (public.is_staff()) with check (public.is_staff());
 create index if not exists ff_topup_orders_created_idx on public.ff_topup_orders(created_at desc);
+
+-- Enforce package price/diamond snapshot and prevent customer-supplied approval states.
+create or replace function public.sg_prepare_ff_topup_order()
+returns trigger language plpgsql set search_path=public as $$
+declare p public.ff_topup_packages%rowtype;
+begin
+ select * into p from public.ff_topup_packages where id=new.package_id and is_active=true;
+ if not found then raise exception 'Selected Free Fire package is unavailable'; end if;
+ new.package_title := p.title;
+ new.diamonds := p.diamonds;
+ new.amount := p.price;
+ new.payment_status := 'pending';
+ new.status := 'pending';
+ new.updated_at := now();
+ return new;
+end;
+$$;
+drop trigger if exists sg_prepare_ff_topup_order on public.ff_topup_orders;
+create trigger sg_prepare_ff_topup_order before insert on public.ff_topup_orders
+for each row execute function public.sg_prepare_ff_topup_order();
+grant select on public.ff_topup_packages to anon, authenticated;
+grant insert, select, update, delete on public.ff_topup_packages to authenticated;
+grant insert, select, update on public.ff_topup_orders to authenticated;
