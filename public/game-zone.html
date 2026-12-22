@@ -6,74 +6,312 @@
 <title>SMART GEAR GAME ZONE — Real Browser Games</title>
 <style>
 :root{color-scheme:dark;--bg:#07101e;--panel:#101e32;--line:#2a4564;--cyan:#61e7ff;--muted:#a9bad0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#21466c 0,#0b1729 45%,#050a12 100%);color:#f5f8ff;font-family:system-ui,"Noto Sans Bengali",sans-serif;min-height:100vh}button,input{font:inherit}.wrap{width:min(1280px,100% - 24px);margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.brand{font-weight:1000;letter-spacing:1px}.brand b{color:var(--cyan)}.back{color:#e4f3ff;text-decoration:none;border:1px solid #385675;border-radius:11px;padding:9px 13px;background:#102039}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#21466c 0,#0b1729 45%,#050a12 100%);background-size:180% 180%;animation:bgShift 16s ease-in-out infinite alternate;color:#f5f8ff;font-family:system-ui,"Noto Sans Bengali",sans-serif;min-height:100vh}button,input{font:inherit}.wrap{width:min(1280px,100% - 24px);margin:auto}
+@keyframes bgShift{0%{background-position:0% 0%}100%{background-position:100% 60%}}@keyframes neonPulse{0%,100%{text-shadow:0 0 8px #61e7ff55}50%{text-shadow:0 0 22px #61e7ffcc,0 0 38px #6b8dff66}}@keyframes cardGlow{0%,100%{box-shadow:0 10px 28px #0004}50%{box-shadow:0 12px 34px #31c9ed22}}header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.brand{font-weight:1000;letter-spacing:1px}.brand b{color:var(--cyan);animation:neonPulse 3s ease-in-out infinite}.back{color:#e4f3ff;text-decoration:none;border:1px solid #385675;border-radius:11px;padding:9px 13px;background:#102039}
 .hero{position:relative;overflow:hidden;border:1px solid #3a6586;border-radius:24px;padding:clamp(22px,5vw,52px);background:linear-gradient(115deg,#163451ed,#0d2039ed 55%,#28234bed);box-shadow:0 22px 70px #0008}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:900}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.04;margin:12px 0}.hero p{color:#c3d5e9;max-width:780px;line-height:1.7;margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chip{font-size:12px;border:1px solid #55718b;background:#091b30aa;padding:8px 11px;border-radius:99px}
 .toolbar{display:flex;gap:10px;margin:20px 0 12px}.search{width:100%;padding:13px 15px;background:#0c192b;border:1px solid var(--line);border-radius:13px;color:white;outline:none}.search:focus{border-color:var(--cyan)}.filters{display:flex;gap:7px;overflow:auto;padding:3px 0 10px;scrollbar-width:thin}.filter{white-space:nowrap;border:1px solid #2d4562;background:#101d31;color:#d0dced;border-radius:99px;padding:9px 13px;cursor:pointer}.filter.active{background:#104052;border-color:var(--cyan);color:#e4fbff}
-.section{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:20px 0 12px}.section h2{font-size:22px;margin:0}.section small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game{border:1px solid #2b405d;border-radius:17px;background:linear-gradient(150deg,#14243b,#0b1526);overflow:hidden;box-shadow:0 10px 28px #0004;min-width:0;transition:.2s}.game:hover{transform:translateY(-3px);border-color:#60cce9}.art{height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(140deg,var(--a),var(--b))}.art:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#06101ddd),repeating-linear-gradient(120deg,transparent 0 34px,#ffffff0b 35px 36px)}.art .emoji{font-size:62px;filter:drop-shadow(0 10px 12px #0009);z-index:1}.tag{position:absolute;top:10px;left:10px;z-index:2;font-size:10px;letter-spacing:.8px;padding:5px 8px;border-radius:8px;background:#06111bdc;border:1px solid #ffffff38}.game-body{padding:13px}.game h3{margin:0 0 5px;font-size:17px}.game p{margin:0;color:#a9bad0;font-size:12px;line-height:1.55;min-height:38px}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.free{font-size:10px;color:#a9f2cf}.play{border:0;border-radius:10px;padding:9px 14px;font-weight:900;background:linear-gradient(100deg,#36d5ed,#9298ff);color:#071321;cursor:pointer}.play:hover{filter:brightness(1.1)}
-.player{display:none;margin:20px 0 26px;border:1px solid #416a8c;border-radius:18px;overflow:hidden;background:#030811;box-shadow:0 20px 60px #0008}.player.show{display:block}.player-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#13243a}.player-actions{display:flex;gap:7px}.mini{background:#1c3049;color:white;border:1px solid #48617e;border-radius:9px;padding:7px 10px;cursor:pointer}.frame{width:100%;min-height:300px;aspect-ratio:16/9;background:#02060c}.frame iframe{display:block;width:100%;height:100%;min-height:300px;border:0;background:#02060c}.credit{padding:10px 13px;border-top:1px solid #25374d;color:#afc0d4;font-size:11px}.credit a{color:var(--cyan)}.platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 24px}.platform{border:1px solid #31506d;border-radius:15px;padding:14px;background:linear-gradient(145deg,#152b43,#0b1728);min-width:0}.platform h3{margin:0 0 6px;font-size:16px}.platform p{margin:0;color:#b3c5d9;font-size:12px;line-height:1.55;min-height:58px}.platform a{display:inline-block;margin-top:12px;padding:9px 12px;border-radius:9px;background:#173e53;border:1px solid #3e7893;color:#e8faff;text-decoration:none;font-weight:800;font-size:12px}.browserbar{display:flex;gap:8px;align-items:center;margin:12px 0 16px;padding:10px;border:1px solid #29445f;border-radius:13px;background:#0a1728}.browserbar input{flex:1;min-width:0;padding:11px;border:1px solid #34516e;border-radius:9px;background:#07111f;color:#fff}.browserbar button{padding:10px 13px;border:0;border-radius:9px;background:#4ad7e9;color:#071321;font-weight:900}.notice{margin:22px 0;padding:16px;border:1px solid #40536d;border-radius:14px;background:#101c2e;color:#b8c9dd;font-size:13px;line-height:1.7}.notice strong{color:#fff}.empty{display:none;text-align:center;padding:24px;color:#adbed3;border:1px dashed #3c506c;border-radius:14px}footer{text-align:center;color:#8195ae;padding:24px 0 34px;font-size:11px}
+.section{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:20px 0 12px}.section h2{font-size:22px;margin:0}.section small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.game{border:1px solid #2b405d;border-radius:17px;background:linear-gradient(150deg,#14243b,#0b1526);overflow:hidden;box-shadow:0 10px 28px #0004;min-width:0;transition:transform .22s,border-color .22s;animation:cardGlow 5s ease-in-out infinite}.game:hover{transform:translateY(-3px);border-color:#60cce9}.art{height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(140deg,var(--a),var(--b))}.art:before{content:"";position:absolute;inset:-35%;background:linear-gradient(transparent 30%,#06101ddd),repeating-linear-gradient(120deg,transparent 0 34px,#ffffff0b 35px 36px);animation:bgShift 9s linear infinite alternate}.art .emoji{font-size:62px;filter:drop-shadow(0 10px 12px #0009);z-index:1}.tag{position:absolute;top:10px;left:10px;z-index:2;font-size:10px;letter-spacing:.8px;padding:5px 8px;border-radius:8px;background:#06111bdc;border:1px solid #ffffff38}.game-body{padding:13px}.game h3{margin:0 0 5px;font-size:17px}.game p{margin:0;color:#a9bad0;font-size:12px;line-height:1.55;min-height:38px}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.free{font-size:10px;color:#a9f2cf}.play{border:0;border-radius:10px;padding:9px 14px;font-weight:900;background:linear-gradient(100deg,#36d5ed,#9298ff);color:#071321;cursor:pointer}.play:hover{filter:brightness(1.1)}
+.player{display:none;margin:20px 0 26px;border:1px solid #416a8c;border-radius:18px;overflow:hidden;background:#030811;box-shadow:0 20px 60px #0008}.player.show{display:block}.player-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#13243a}.player-actions{display:flex;gap:7px}.mini{background:#1c3049;color:white;border:1px solid #48617e;border-radius:9px;padding:7px 10px;cursor:pointer}.frame{width:100%;min-height:300px;aspect-ratio:16/9;background:#02060c}.frame iframe{display:block;width:100%;height:100%;min-height:300px;border:0;background:#02060c}.credit{padding:10px 13px;border-top:1px solid #25374d;color:#afc0d4;font-size:11px}.credit a{color:var(--cyan)}.platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 24px}.platform{border:1px solid #31506d;border-radius:15px;padding:14px;background:linear-gradient(145deg,#152b43,#0b1728);min-width:0}.platform h3{margin:0 0 6px;font-size:16px}.platform p{margin:0;color:#b3c5d9;font-size:12px;line-height:1.55;min-height:58px}.platform a{display:inline-block;margin-top:12px;padding:9px 12px;border-radius:9px;background:#173e53;border:1px solid #3e7893;color:#e8faff;text-decoration:none;font-weight:800;font-size:12px}.browserbar{display:flex;gap:8px;align-items:center;margin:12px 0 16px;padding:10px;border:1px solid #29445f;border-radius:13px;background:#0a1728}.browserbar input{flex:1;min-width:0;padding:11px;border:1px solid #34516e;border-radius:9px;background:#07111f;color:#fff}.browserbar button{padding:10px 13px;border:0;border-radius:9px;background:#4ad7e9;color:#071321;font-weight:900}.notice{margin:22px 0;padding:16px;border:1px solid #40536d;border-radius:14px;background:#101c2e;color:#b8c9dd;font-size:13px;line-height:1.7}.notice strong{color:#fff}.empty{display:none;text-align:center;padding:24px;color:#adbed3;border:1px dashed #3c506c;border-radius:14px}footer{text-align:center;color:#8195ae;padding:18px 0 26px;font-size:10px;letter-spacing:2px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.platforms{grid-template-columns:1fr 1fr;gap:8px}.platform{padding:11px}.platform h3{font-size:14px}.platform p{font-size:11px;min-height:76px}.browserbar{gap:6px}.browserbar button{font-size:11px;padding:9px}.wrap{width:calc(100% - 18px)}header{padding:12px 0}.brand{font-size:14px}.grid{gap:9px}.art{height:105px}.art .emoji{font-size:47px}.game-body{padding:10px}.game h3{font-size:14px}.game p{font-size:11px;min-height:52px}.play{font-size:11px;padding:8px 10px}.hero{border-radius:18px}.frame{aspect-ratio:4/5}.frame iframe{min-height:480px}}
+
+/* GAME-ONLY VISUAL IDENTITY */
+body{position:relative;isolation:isolate;background-color:#050914;background-image:radial-gradient(ellipse at 15% 5%,#073b58 0,transparent 38%),radial-gradient(ellipse at 85% 28%,#24105a 0,transparent 35%),linear-gradient(145deg,#050914,#08172b 55%,#030711)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#35d9ff12 1px,transparent 1px),linear-gradient(90deg,#35d9ff12 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);animation:gridDrift 18s linear infinite}
+body:after{content:"";position:fixed;left:0;right:0;top:-30%;height:22%;z-index:5;pointer-events:none;background:linear-gradient(transparent,#25dfff12,transparent);animation:scanPass 8s linear infinite}
+@keyframes gridDrift{to{background-position:42px 42px}}
+@keyframes scanPass{0%{top:-30%}100%{top:120%}}
+header{position:relative;border-bottom:1px solid #3be4ff55;box-shadow:0 8px 28px #00c8ff12}
+header:after{content:"";position:absolute;bottom:-1px;left:0;width:38%;height:2px;background:linear-gradient(90deg,transparent,#53efff,#a36bff,transparent);box-shadow:0 0 12px #43eaff;animation:headerBeam 4s ease-in-out infinite alternate}
+@keyframes headerBeam{from{transform:translateX(0);width:22%}to{transform:translateX(190%);width:42%}}
+.brand{font-size:clamp(15px,2.4vw,21px);text-shadow:0 0 16px #27dfff66}
+.brand b{color:#71f4ff;animation:neonPulse 1.8s ease-in-out infinite}
+.section h2{color:#effcff;text-shadow:0 0 16px #21cfff77;letter-spacing:.3px}
+.section small{color:#75dff2}
+.game{position:relative;border-color:#28617b;background:linear-gradient(145deg,#10283e,#0a1024);box-shadow:0 0 0 1px #22cfff12,0 12px 32px #0008;animation:cardGlow 3.2s ease-in-out infinite}
+.game:nth-child(3n+1){--a:#075985;--b:#172554}
+.game:nth-child(3n+2){--a:#6d28d9;--b:#172554}
+.game:nth-child(3n){--a:#0f766e;--b:#172554}
+.game:hover{transform:translateY(-6px) scale(1.012);border-color:#72f4ff;box-shadow:0 0 0 1px #51eaff66,0 0 28px #22d3ee55,0 18px 36px #0009}
+.art{background:linear-gradient(120deg,var(--a,#075985),var(--b,#172554),#10152c);background-size:220% 220%;animation:artFlow 7s ease infinite}
+@keyframes artFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.art:before{inset:0;background:repeating-linear-gradient(0deg,transparent 0 17px,#ffffff0a 18px 19px),linear-gradient(transparent 35%,#020817bb);animation:none}
+.art:after{content:"";position:absolute;inset:-80% -40%;z-index:1;background:linear-gradient(110deg,transparent 42%,#ffffff28 49%,#ffffff05 54%,transparent 60%);transform:translateX(-65%) rotate(12deg);animation:artShine 4.8s ease-in-out infinite}
+@keyframes artShine{0%,20%{transform:translateX(-70%) rotate(12deg)}80%,100%{transform:translateX(70%) rotate(12deg)}}
+.art .emoji{font-size:clamp(50px,6vw,72px);filter:drop-shadow(0 0 10px #9af6ff99) drop-shadow(0 10px 12px #000b);animation:emojiFloat 3s ease-in-out infinite}
+@keyframes emojiFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.07)}}
+.tag{border-color:#7ceeff88;color:#dffcff;box-shadow:0 0 12px #2dd4bf22}
+.play{background:linear-gradient(100deg,#22d3ee,#818cf8,#c084fc);background-size:200% 100%;box-shadow:0 0 14px #22d3ee55;animation:buttonFlow 3s linear infinite}
+@keyframes buttonFlow{to{background-position:200% 0}}
+.filter.active{box-shadow:0 0 16px #22d3ee55}
+.player{border-color:#5beaff;box-shadow:0 0 0 1px #22d3ee33,0 0 35px #22d3ee22,0 20px 60px #000b}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* HIGH-VISIBILITY GAMING FX */
+body{background:#030713!important;background-image:radial-gradient(ellipse at 12% 8%,#064c70 0,transparent 42%),radial-gradient(ellipse at 88% 25%,#401078 0,transparent 40%),linear-gradient(135deg,#030713,#081c32 55%,#08051b)!important;background-size:180% 180%!important;animation:bgShift 9s ease-in-out infinite alternate!important}
+body:before{z-index:0!important;opacity:.9!important;background-size:34px 34px!important;mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%)!important}
+body:after{z-index:4!important;height:30%!important;background:linear-gradient(transparent,#35eaff35,transparent)!important;filter:drop-shadow(0 0 16px #25dfff)!important}
+.wrap{position:relative;z-index:1}
+header{background:linear-gradient(90deg,#061526dd,#151039dd,#061526dd)!important;border:1px solid #28dfff66!important;border-radius:15px!important;padding:14px 16px!important;margin-top:10px!important;box-shadow:0 0 24px #18cfff44,inset 0 0 22px #6128a522!important}
+.brand{animation:neonPulse 1.2s ease-in-out infinite!important}
+.section{border:1px solid #35eaff77!important;border-radius:15px!important;padding:15px 17px!important;background:linear-gradient(100deg,#062d43ee,#15103bee,#062d43ee)!important;background-size:200% 100%!important;box-shadow:0 0 22px #22d3ee33,inset 0 0 18px #8b5cf622!important;animation:buttonFlow 6s linear infinite!important}
+.section h2{font-size:clamp(22px,4vw,30px)!important;text-shadow:0 0 8px #22d3ee,0 0 22px #8b5cf6!important;animation:neonPulse 1.5s infinite!important}
+.game{border:1px solid #43eaff99!important;box-shadow:0 0 0 1px #22d3ee22,0 0 18px #22d3ee33,0 12px 32px #000b!important}
+.game:nth-child(odd){animation:cardGlow 2.1s ease-in-out infinite!important}
+.game:nth-child(even){animation:cardGlow 2.8s ease-in-out infinite reverse!important}
+.play{font-weight:1000!important;box-shadow:0 0 10px #22d3ee99,0 0 24px #8b5cf655!important;animation:buttonFlow 1.8s linear infinite,pulsePlay 1.3s ease-in-out infinite alternate!important}
+@keyframes pulsePlay{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.06);filter:brightness(1.25)}}
+.filter{border-color:#2fcde988!important}
+.filter.active{background:linear-gradient(100deg,#07566b,#493080)!important;box-shadow:0 0 18px #22d3ee88!important}
+.search{border-color:#36dfff88!important;box-shadow:inset 0 0 14px #22d3ee18,0 0 12px #22d3ee22!important}
+@media(prefers-reduced-motion:reduce){body,body:before,body:after,.section,.game,.play,.brand{animation:initial!important}}
+
+
+/* CINEMATIC GAME LOBBY — original SMART GEAR visual style */
+:root{--cyan:#62f3ff;--violet:#a78bfa}
+body{overflow-x:hidden;background:#03050d!important;background-image:radial-gradient(ellipse at 50% 0%,#163a5b 0,transparent 48%),radial-gradient(ellipse at 8% 55%,#092c43 0,transparent 35%),radial-gradient(ellipse at 92% 65%,#29134c 0,transparent 38%),linear-gradient(180deg,#03050d,#071426 52%,#03050d)!important}
+body:before{background-size:48px 48px!important;opacity:.42!important;mask-image:linear-gradient(#000,transparent 78%)!important;animation:gridDrift 10s linear infinite!important}
+body:after{height:42%!important;opacity:.75;animation:scanPass 5.5s linear infinite!important}
+.wrap{position:relative}
+.wrap:before{content:"";position:fixed;z-index:0;pointer-events:none;inset:0;background:linear-gradient(112deg,transparent 18%,#20dfff0b 34%,transparent 48%),linear-gradient(248deg,transparent 42%,#a855f70d 59%,transparent 72%);animation:lobbyLights 7s ease-in-out infinite alternate}
+@keyframes lobbyLights{0%{transform:translateX(-5%) scale(1);opacity:.55}100%{transform:translateX(5%) scale(1.08);opacity:1}}
+header,.section,.toolbar,.filters,.grid,.empty,.player,footer{position:relative;z-index:1}
+header{margin-top:10px!important;padding:15px 18px!important;border:1px solid #4ceaff88!important;border-radius:13px!important;background:linear-gradient(100deg,#071a2beF,#12102beF,#071a2beF)!important;box-shadow:0 0 24px #19c9ff33,inset 0 0 24px #4778ff18!important}
+.brand{font-size:clamp(16px,3vw,23px)!important;letter-spacing:2px!important;text-shadow:0 0 12px #43eaff,0 0 30px #237bff!important}
+.back{border-color:#52eaff88!important;background:#0b2940!important;box-shadow:0 0 15px #28cfff33!important}
+.section{overflow:hidden!important;margin-top:18px!important;border:1px solid #57edff!important;border-radius:12px!important;background:linear-gradient(105deg,#062e43f5,#171039f5,#062e43f5)!important;box-shadow:0 0 0 1px #24dfff33,0 0 30px #22cfff44,inset 0 0 28px #8b5cf633!important}
+.section:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,#ffffff1c 48%,transparent 62%);transform:translateX(-110%);animation:lobbySweep 3.8s ease-in-out infinite}
+@keyframes lobbySweep{0%,30%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
+.section h2{font-size:clamp(22px,4vw,30px)!important;letter-spacing:1px!important;text-shadow:0 0 8px #39eaff,0 0 26px #536bff!important;animation:titleFlicker 4s steps(1,end) infinite}
+@keyframes titleFlicker{0%,92%,96%,100%{opacity:1}94%{opacity:.72}}
+.section small{color:#9af6ff!important;font-weight:800;letter-spacing:1px}
+.search{background:#061321ed!important;border:1px solid #42dfff99!important;box-shadow:0 0 18px #12cfff24,inset 0 0 15px #22d3ee18!important}
+.filter{background:linear-gradient(145deg,#10253c,#090f20)!important;border:1px solid #3d7794!important;box-shadow:inset 0 0 12px #2acfff0c!important;transition:transform .18s,box-shadow .18s!important}
+.filter:active{transform:scale(.94)!important}
+.filter.active{background:linear-gradient(110deg,#07536a,#342064)!important;border-color:#82f6ff!important;box-shadow:0 0 8px #27dfff,0 0 22px #7755ff66!important;color:#fff!important}
+.grid{perspective:1000px!important}
+.game{overflow:hidden!important;border:1px solid #3c9ab4!important;border-radius:12px!important;background:linear-gradient(155deg,#10283c,#080d1d 75%)!important;box-shadow:0 0 0 1px #35dfff1b,0 10px 28px #000b,0 0 20px #1acfff18!important;transform:translateY(18px) scale(.975);opacity:0;animation:lobbyCardIn .72s cubic-bezier(.2,.8,.2,1) forwards!important;animation-delay:calc(var(--card-i,0)*55ms)!important}
+.game:nth-child(1){--card-i:0}.game:nth-child(2){--card-i:1}.game:nth-child(3){--card-i:2}.game:nth-child(4){--card-i:3}.game:nth-child(5){--card-i:4}.game:nth-child(6){--card-i:5}.game:nth-child(7){--card-i:6}.game:nth-child(8){--card-i:7}.game:nth-child(9){--card-i:8}.game:nth-child(10){--card-i:9}.game:nth-child(11){--card-i:10}.game:nth-child(12){--card-i:11}.game:nth-child(13){--card-i:12}.game:nth-child(14){--card-i:13}.game:nth-child(15){--card-i:14}.game:nth-child(16){--card-i:15}.game:nth-child(17){--card-i:16}.game:nth-child(18){--card-i:17}.game:nth-child(19){--card-i:18}.game:nth-child(20){--card-i:19}.game:nth-child(21){--card-i:20}.game:nth-child(22){--card-i:21}.game:nth-child(23){--card-i:22}.game:nth-child(24){--card-i:23}
+@keyframes lobbyCardIn{0%{opacity:0;transform:translateY(26px) rotateX(9deg) scale(.94);filter:brightness(1.8)}65%{opacity:1;filter:brightness(1.25)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1);filter:brightness(1)}}
+.game:hover{transform:translateY(-7px) scale(1.025)!important;border-color:#a1faff!important;box-shadow:0 0 0 1px #4ceaff88,0 0 30px #21dfff77,0 18px 42px #000d!important;z-index:2}
+.art{height:clamp(112px,16vw,168px)!important;position:relative!important;background:radial-gradient(ellipse at 50% 110%,#2ceaff44,transparent 55%),linear-gradient(135deg,#073b59,#24134d 60%,#071321)!important;isolation:isolate}
+.art:before{inset:0!important;z-index:0!important;background:repeating-linear-gradient(0deg,transparent 0 20px,#9cefff0c 21px 22px),linear-gradient(180deg,#08132322,#020713bb)!important}
+.art:after{z-index:0!important;inset:10% 23%!important;border:1px solid #8bf4ff55;border-radius:50%!important;background:radial-gradient(ellipse,transparent 40%,#36dfff1c 42%,transparent 70%)!important;transform:none!important;animation:portalPulse 2.8s ease-in-out infinite!important}
+@keyframes portalPulse{0%,100%{opacity:.45;transform:scale(.78)}50%{opacity:1;transform:scale(1.18)}}
+.art .emoji{position:relative;z-index:2!important;font-size:clamp(54px,7vw,78px)!important;animation:avatarHover 2.4s ease-in-out infinite!important;filter:drop-shadow(0 0 10px #65f4ff) drop-shadow(0 0 24px #536bff99)!important}
+@keyframes avatarHover{0%,100%{transform:translateY(3px) scale(.98)}50%{transform:translateY(-9px) scale(1.08)}}
+.tag{z-index:3!important;background:#04101de8!important;border:1px solid #6df4ff!important;color:#c9fbff!important;box-shadow:0 0 13px #1adfff44!important;font-weight:900}
+.game-body{position:relative;background:linear-gradient(110deg,#0b1929,#10142b)!important}
+.game h3{letter-spacing:.3px!important;text-shadow:0 0 12px #4bdfff55}
+.game p{color:#bfd3e8!important}
+.free{color:#83ffcf!important;letter-spacing:1px;font-weight:900}
+.play{position:relative;overflow:hidden;background:linear-gradient(105deg,#20d9ed,#668bff,#c084fc)!important;background-size:220% 100%!important;color:#04101c!important;box-shadow:0 0 10px #2feaff99,0 0 25px #625bff55!important;animation:playPulse 1.15s ease-in-out infinite alternate,playGradient 3s linear infinite!important}
+.play:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff9 50%,transparent 70%);transform:translateX(-120%);animation:playFlash 2.4s ease-in-out infinite}
+@keyframes playPulse{to{transform:scale(1.07);filter:brightness(1.3)}}
+@keyframes playGradient{to{background-position:220% 0}}
+@keyframes playFlash{0%,40%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+.player{border:1px solid #69f2ff!important;box-shadow:0 0 0 1px #37dfff66,0 0 42px #18cfff55,0 22px 65px #000d!important}
+.player-head{background:linear-gradient(100deg,#082c42,#211344)!important}
+@media(prefers-reduced-motion:reduce){.wrap:before,.section:before,.section h2,.game,.art:after,.art .emoji,.play,.play:after{animation:none!important;opacity:1!important;transform:none!important}}
+
+
+
+/* VISIBILITY FIX: white canvas, fully visible gaming interface */
+html{background:#fff!important;color-scheme:light}
+body{
+  min-height:100vh!important;
+  color:#14243a!important;
+  background:#fff!important;
+  background-image:radial-gradient(ellipse at 12% 8%,#e5faff 0,transparent 42%),radial-gradient(ellipse at 88% 25%,#f1ebff 0,transparent 40%),linear-gradient(135deg,#fff,#f7fbff 58%,#fcfaff)!important;
+  background-attachment:fixed!important;
+}
+body:before{z-index:-1!important;opacity:.18!important}
+body:after{z-index:0!important;opacity:.18!important}
+.wrap{position:relative!important;z-index:1!important}
+.wrap:before{z-index:-1!important;opacity:.12!important}
+header,.section,.toolbar,.filters,.grid,.empty,.player,footer{position:relative!important;z-index:2!important}
+header{background:linear-gradient(100deg,#102b42,#29204c,#102b42)!important}
+.brand{color:#fff!important}
+.back{color:#fff!important}
+.section{background:linear-gradient(105deg,#e8fbff,#f0eaff,#e8fbff)!important;border:1px solid #5bcde8!important;box-shadow:0 5px 22px #527b9a22!important}
+.section h2{color:#12314a!important;text-shadow:none!important}
+.section small{color:#31556e!important}
+.toolbar,.filters{z-index:3!important}
+.search{background:#fff!important;color:#14243a!important;border:1px solid #9ab4c8!important;box-shadow:0 2px 10px #173b5512!important}
+.search::placeholder{color:#64788b!important}
+.filter{background:#edf5fb!important;color:#1b3851!important;border-color:#9bb5ca!important}
+.filter.active{background:linear-gradient(100deg,#d4f7ff,#e9ddff)!important;color:#102c45!important;border-color:#36b8d8!important}
+.grid{min-height:100px!important}
+.game{background:linear-gradient(155deg,#10283c,#080d1d 75%)!important;color:#f5f8ff!important;opacity:1!important;visibility:visible!important}
+.game h3{color:#fff!important}
+.game p{color:#d2dfed!important}
+.game .game-body{background:linear-gradient(110deg,#0b1929,#10142b)!important}
+.game .art{background:radial-gradient(ellipse at 50% 110%,#2ceaff44,transparent 55%),linear-gradient(135deg,#073b59,#24134d 60%,#071321)!important}
+.game .tag{color:#c9fbff!important}
+.game .play{color:#04101c!important}
+.empty{color:#42566b!important}
+footer{color:#52657d!important}
+
+
+/* WEBSITE DIRECTORY — visible static fallback */
+.website-section{margin:26px 0 18px;position:relative;z-index:3}
+.website-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border:1px solid #5bcde8;border-radius:14px;background:linear-gradient(105deg,#e8fbff,#f0eaff,#e8fbff);box-shadow:0 5px 22px #527b9a22}
+.website-heading h2{margin:0;color:#12314a;font-size:clamp(20px,4vw,27px)}
+.website-heading small{color:#31556e;font-weight:800}
+.website-search{display:block;width:100%;margin:12px 0;padding:13px 15px;border:1px solid #9ab4c8;border-radius:12px;background:#fff;color:#14243a;font:inherit}
+.website-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.website-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;padding:14px;border:1px solid #b7ccdc;border-radius:13px;background:linear-gradient(145deg,#fff,#f1f8ff);box-shadow:0 5px 16px #173b5510}
+.website-card strong{color:#17344d;font-size:15px}
+.website-card span{color:#60758a;font-size:11px;overflow-wrap:anywhere}
+.website-card a{display:inline-block;align-self:flex-start;padding:8px 11px;border-radius:9px;background:linear-gradient(100deg,#d4f7ff,#e9ddff);border:1px solid #7bbbd0;color:#12314a;text-decoration:none;font-size:12px;font-weight:900}
+.website-card a:focus-visible,.website-search:focus{outline:2px solid #168fb3;outline-offset:2px}
+.website-card[hidden]{display:none!important}
+@media(max-width:760px){.website-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.website-card{padding:11px}.website-card strong{font-size:13px}}
+@media(max-width:360px){.website-grid{grid-template-columns:1fr}}
+
+
+/* FINAL HARD VISIBILITY PATCH — keep white canvas, never hide content */
+html,body{background-color:#fff!important;color:#14243a!important}
+body:before,body:after,.wrap:before{display:none!important;content:none!important}
+.wrap{position:relative!important;z-index:auto!important;isolation:isolate!important}
+.wrap>header,.wrap>.section,.wrap>.toolbar,.wrap>.filters,.wrap>#gameGrid,
+.wrap>.website-section,.wrap>.empty,.wrap>.player,.wrap>footer{
+  display:block!important;position:relative!important;visibility:visible!important;
+  opacity:1!important;transform:none!important;filter:none!important;
+  z-index:auto!important;animation:none!important;
+}
+#gameGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;min-height:120px!important}
+#gameGrid>.game{display:block!important;visibility:visible!important;opacity:1!important;
+  transform:none!important;animation:none!important;animation-delay:0s!important}
+.website-section{display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:120px!important;margin:26px 0!important}
+.website-heading{display:flex!important;visibility:visible!important;opacity:1!important}
+.website-search{display:block!important;visibility:visible!important;opacity:1!important}
+#websiteGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  visibility:visible!important;opacity:1!important;min-height:100px!important}
+#websiteGrid>.website-card{display:flex!important;visibility:visible!important;opacity:1!important;
+  transform:none!important;animation:none!important}
+@media(max-width:900px){#gameGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){#websiteGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:360px){#websiteGrid{grid-template-columns:1fr!important}}
+
 </style>
 </head>
 <body><div class="wrap">
 <header><div class="brand">SMART <b>GEAR</b> / GAME ZONE</div><a class="back" href="/">← SMART GEAR</a></header>
-<section class="hero"><div class="eyebrow">REAL PLAYABLE BROWSER GAMES • MOBILE + DESKTOP</div><h1>GAME ZONE<br><span style="color:#65eaff">PLAY FOR REAL.</span></h1><p>এখানে শুধু গেমের ছবি বা ফাঁকা বাটন নয়—প্রকাশকের আসল ব্রাউজার গেম চালু হবে। ড্রাইভিং, রেসিং, পাহাড়ি পথ, 3D রানার, ফ্লাইট, স্পোর্টস ও বোর্ড গেম এক জায়গায়। গেমে ঢুকে নিজে কন্ট্রোল ব্যবহার করে খেলবে।</p><div class="chips"><span class="chip">🎮 নিজে কন্ট্রোল করে খেলো</span><span class="chip">📱 Touch + Keyboard</span><span class="chip">🆓 Free embeds</span><span class="chip">🌐 Browser play</span></div></section>
-<div class="toolbar"><input id="search" class="search" type="search" placeholder="গেমের নাম বা ক্যাটাগরি লিখে খুঁজুন..."></div>
-<nav class="filters" id="filters"><button class="filter active" data-filter="all">সব গেম</button><button class="filter" data-filter="parking">Parking</button><button class="filter" data-filter="racing">Racing</button><button class="filter" data-filter="hill">Hill Driving</button><button class="filter" data-filter="runner">3D Runner</button><button class="filter" data-filter="flight">Flight</button><button class="filter" data-filter="sports">Sports</button><button class="filter" data-filter="board">Cards & Board</button><button class="filter" data-filter="puzzle">Puzzle</button></nav>
-<div class="section" id="platforms"><h2>🌐 গেম ওয়েবসাইট ব্রাউজার</h2><small>গেমিং ও শিক্ষামূলক গেম সাইট বেছে নাও</small></div>
-<div class="browserbar"><span aria-hidden="true">🌐</span><input id="siteSearch" type="search" placeholder="সাইটের নাম লিখে খুঁজুন: Poki, PBS KIDS, ABCya..."><button id="goSite" type="button">ওয়েবসাইট খোলো ↗</button></div>
-<div class="platforms" id="platformGrid">
-<article class="platform" data-site="mentogames free html5 browser games parking racing runner flight puzzle"><h3>Mentogames</h3><p>ফ্রি HTML5 গেম। নির্দিষ্ট গেম embed করা যায়; প্রকাশকের credit রাখতে হয়।</p><a href="https://mentogames.com/" target="_blank" rel="noopener noreferrer">সাইটে গেম খেলো ↗</a></article>
-<article class="platform" data-site="htmlgames html5 arcade puzzle sports"><h3>HTMLGames</h3><p>বিভিন্ন HTML5 গেম। Embed করলে তাদের বিজ্ঞাপন ও গেম অক্ষত রাখতে হয়; ads.txt-ও লাগতে পারে।</p><a href="https://www.htmlgames.com/" target="_blank" rel="noopener noreferrer">সাইটে গেম খেলো ↗</a></article>
-<article class="platform" data-site="playpager free html5 games puzzle cards"><h3>Playpager</h3><p>ব্রাউজারে খেলার HTML5 গেম; তাদের নির্দিষ্ট embed কোড ব্যবহার করার অনুমতি আছে।</p><a href="https://playpager.com/" target="_blank" rel="noopener noreferrer">সাইটে গেম খেলো ↗</a></article>
-<article class="platform" data-site="poki free online games sports racing puzzle"><h3>Poki</h3><p>অনেক ধরনের ফ্রি ব্রাউজার গেম। এখানে অফিসিয়াল সাইটে সরাসরি খোলা হবে; embed অনুমতি ধরে নেওয়া হয়নি।</p><a href="https://poki.com/" target="_blank" rel="noopener noreferrer">সাইটে গেম খেলো ↗</a></article>
-<article class="platform" data-site="pbs kids educational games puzzles"><h3>PBS KIDS</h3><p>শিশু ও পরিবারের জন্য শেখার, সৃজনশীলতা ও মজার ফ্রি অনলাইন গেম।</p><a href="https://pbskids.org/games/" target="_blank" rel="noopener noreferrer">গেম খেলো ↗</a></article>
-<article class="platform" data-site="abcya learning math word games"><h3>ABCya</h3><p>গ্রেডভিত্তিক শিক্ষামূলক গেম, শব্দ, গণিত ও লজিক পাজল।</p><a href="https://www.abcya.com/" target="_blank" rel="noopener noreferrer">গেম খেলো ↗</a></article>
-<article class="platform" data-site="coolmath games logic strategy puzzle"><h3>Coolmath Games</h3><p>লজিক, স্ট্র্যাটেজি, সংখ্যা ও ব্রেইন-ট্রেনিং ব্রাউজার গেম।</p><a href="https://www.coolmathgames.com/" target="_blank" rel="noopener noreferrer">গেম খেলো ↗</a></article>
-<article class="platform" data-site="national geographic kids nature science games"><h3>National Geographic Kids</h3><p>প্রাণী, প্রকৃতি, বিজ্ঞান ও কুইজভিত্তিক গেম ও অ্যাক্টিভিটি।</p><a href="https://kids.nationalgeographic.com/" target="_blank" rel="noopener noreferrer">গেম খেলো ↗</a></article>
-<article class="platform" data-site="funbrain kids educational games"><h3>Funbrain</h3><p>পড়াশোনা, গণিত, পড়া ও সমস্যা সমাধানের মজার গেম।</p><a href="https://www.funbrain.com/" target="_blank" rel="noopener noreferrer">গেম খেলো ↗</a></article>
-<article class="platform" data-site="highlights kids puzzles games"><h3>Highlights Kids</h3><p>ধাঁধা, hidden pictures, brain teaser ও সৃজনশীল গেম।</p><a href="https://www.highlightskids.com/games" target="_blank" rel="noopener noreferrer">গেম খেলো ↗</a></article>
+
+
+<section class="section" style="margin-top:26px"><h2>🎮 গেম লাইব্রেরি</h2><small id="gameCount">গেম বেছে খেলো</small></section>
+<div class="toolbar"><input class="search" id="gameSearch" type="search" placeholder="গেমের নাম লিখে খুঁজুন..."></div>
+<div class="filters" id="gameFilters">
+<button class="filter active" data-filter="all">সব গেম</button>
+<button class="filter" data-filter="parking">কার পার্কিং</button>
+<button class="filter" data-filter="racing">ড্রাইভিং ও রেসিং</button>
+<button class="filter" data-filter="hill">হিল ক্লাইম্ব</button>
+<button class="filter" data-filter="runner">রানার</button>
+<button class="filter" data-filter="flight">ফ্লাইট</button>
+<button class="filter" data-filter="sports">স্পোর্টস</button>
+<button class="filter" data-filter="board">বোর্ড ও কার্ড</button>
+<button class="filter" data-filter="puzzle">পাজল</button>
 </div>
-<div class="section"><h2>গেম লাইব্রেরি</h2><small id="count">গেম লোড হচ্ছে…</small></div><div class="grid" id="grid"></div><div class="empty" id="empty">এই নামে কোনো গেম পাওয়া যায়নি।</div>
-<section class="player" id="player"><div class="player-head"><strong id="playing">গেম চালু হচ্ছে…</strong><div class="player-actions"><button class="mini" id="full">⛶ Fullscreen</button><button class="mini" id="close">✕ বন্ধ</button></div></div><div class="frame" id="frameWrap"><iframe id="gameFrame" title="SMART GEAR Game Player" allow="fullscreen; autoplay; gyroscope; accelerometer; gamepad" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="credit">Game hosted by <a href="https://mentogames.com/for-websites" target="_blank" rel="noopener">Mentogames</a>. গেমটি চালাতে সমস্যা হলে নতুন ট্যাবে <a id="openGame" href="https://mentogames.com" target="_blank" rel="noopener">প্রকাশকের গেম পেজ</a> খুলে খেলতে পারো।</div></section>
-<div class="notice"><strong>গেমের বাস্তবতা সম্পর্কে স্বচ্ছ তথ্য</strong><br>সব গেম একই রকম 3D বা বাস্তবধর্মী নয়। যেমন Wrunner সত্যিকারের 3D endless runner; Hill Climb-এ আলাদা terrain ও গাড়ির physics আছে; রেসিং গেমে track, car control ও ghost timing আছে; Spot Kick Duel-এ goalkeeper ও opponent AI আছে। কার্ড/বোর্ড গেমে প্রকৃতি বা চরিত্র থাকে না। কোনো গেমে যে ফিচার নেই, সেটি আছে বলে দেখানো হবে না। ক্রিকেট, পূর্ণ ম্যাচ ফুটবল, বাস্কেটবল ও ব্যাডমিন্টনের মানসম্মত playable game যাচাই করে পরে যোগ করা হবে—ফাঁকা/নকল কার্ড নয়।</div>
-<footer>© SMART GEAR • GAME ZONE • Free browser game collection</footer>
+<div class="grid" id="gameGrid">
+<article class="game" data-cat="parking" data-search="parking master car parking গাড়ি নিয়ন্ত্রণ করে নির্দিষ্ট জায়গায় নিখুঁতভাবে পার্ক করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">CAR PARKING</span><span class="emoji">🚘</span></div><div class="game-body"><h3>Parking Master</h3><p>গাড়ি নিয়ন্ত্রণ করে নির্দিষ্ট জায়গায় নিখুঁতভাবে পার্ক করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/parking-master" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="parking" data-search="night valet parking sim টিকিটের নির্দেশনা মেনে সঠিক গাড়ি সঠিক পার্কিং বে-তে রাখো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">PARKING SIM</span><span class="emoji">🅿️</span></div><div class="game-body"><h3>Night Valet</h3><p>টিকিটের নির্দেশনা মেনে সঠিক গাড়ি সঠিক পার্কিং বে-তে রাখো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/night-valet" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="racing" data-search="drift master drift racing সার্কিটে গাড়ির নিয়ন্ত্রণ ধরে রেখে ড্রিফট স্কোর বাড়াও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">DRIFT RACING</span><span class="emoji">🏎️</span></div><div class="game-body"><h3>Drift Master</h3><p>সার্কিটে গাড়ির নিয়ন্ত্রণ ধরে রেখে ড্রিফট স্কোর বাড়াও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/drift-master" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="racing" data-search="mento nightline city racing রাতের শহুরে ট্র্যাকে ল্যাপ রেসে অংশ নাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">CITY RACING</span><span class="emoji">🌃</span></div><div class="game-body"><h3>Mento Nightline</h3><p>রাতের শহুরে ট্র্যাকে ল্যাপ রেসে অংশ নাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/mento-nightline" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="racing" data-search="apex run time trial সার্কিটে নিজের সেরা ল্যাপ টাইম করার চেষ্টা করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">TIME TRIAL</span><span class="emoji">🏁</span></div><div class="game-body"><h3>Apex Run</h3><p>সার্কিটে নিজের সেরা ল্যাপ টাইম করার চেষ্টা করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/apex-run" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="racing" data-search="traffic escape traffic drive ট্রাফিকের মধ্যে নিরাপদ ফাঁক খুঁজে গাড়ি চালাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">TRAFFIC DRIVE</span><span class="emoji">🚦</span></div><div class="game-body"><h3>Traffic Escape</h3><p>ট্রাফিকের মধ্যে নিরাপদ ফাঁক খুঁজে গাড়ি চালাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/traffic-escape" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="racing" data-search="moto weave motorbike মোটরবাইকে লেন বদলে পথের বাধা এড়িয়ে এগিয়ে যাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">MOTORBIKE</span><span class="emoji">🏍️</span></div><div class="game-body"><h3>Moto Weave</h3><p>মোটরবাইকে লেন বদলে পথের বাধা এড়িয়ে এগিয়ে যাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/moto-weave" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="racing" data-search="river jet water ride বাঁকানো নদীপথে জলযান চালিয়ে গেট পার হও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">WATER RIDE</span><span class="emoji">🚤</span></div><div class="game-body"><h3>River Jet</h3><p>বাঁকানো নদীপথে জলযান চালিয়ে গেট পার হও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/river-jet" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="hill" data-search="hill climb hill driving পাহাড়ি পথে গাড়ির ভারসাম্য ও জ্বালানি সামলাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">HILL DRIVING</span><span class="emoji">🚙</span></div><div class="game-body"><h3>Hill Climb</h3><p>পাহাড়ি পথে গাড়ির ভারসাম্য ও জ্বালানি সামলাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/hill-climb" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="hill" data-search="molehaul hill cart উঁচুনিচু পথে কার্ট চালিয়ে সামনে এগিয়ে যাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">HILL CART</span><span class="emoji">🚜</span></div><div class="game-body"><h3>Molehaul</h3><p>উঁচুনিচু পথে কার্ট চালিয়ে সামনে এগিয়ে যাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/molehaul" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="runner" data-search="wrunner 3d runner রানার ট্র্যাকে লেন বদল, লাফ ও স্লাইড করে এগিয়ে যাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">3D RUNNER</span><span class="emoji">🏃</span></div><div class="game-body"><h3>Wrunner</h3><p>রানার ট্র্যাকে লেন বদল, লাফ ও স্লাইড করে এগিয়ে যাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/wrunner" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="runner" data-search="crowdsurge runner গেটের মধ্যে দিয়ে রানার দলকে এগিয়ে নিয়ে যাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">RUNNER</span><span class="emoji">🏃‍♂️</span></div><div class="game-body"><h3>Crowdsurge</h3><p>গেটের মধ্যে দিয়ে রানার দলকে এগিয়ে নিয়ে যাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/crowdsurge" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="runner" data-search="roofline rooftop run ছাদের পথে লাফিয়ে ও স্লাইড করে সামনে এগোও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">ROOFTOP RUN</span><span class="emoji">🏙️</span></div><div class="game-body"><h3>Roofline</h3><p>ছাদের পথে লাফিয়ে ও স্লাইড করে সামনে এগোও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/roofline" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="flight" data-search="shadeferry flight puzzle ছায়াকে কাজে লাগিয়ে আকাশপথের ধাঁধা সমাধান করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">FLIGHT PUZZLE</span><span class="emoji">🛩️</span></div><div class="game-body"><h3>Shadeferry</h3><p>ছায়াকে কাজে লাগিয়ে আকাশপথের ধাঁধা সমাধান করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/shadeferry" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="flight" data-search="citymento 3d flight নিয়ন শহরের আকাশে উড়ার চ্যালেঞ্জ নাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">3D FLIGHT</span><span class="emoji">✈️</span></div><div class="game-body"><h3>CityMento</h3><p>নিয়ন শহরের আকাশে উড়ার চ্যালেঞ্জ নাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/citymento" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="flight" data-search="canyon glide air glide ক্যানিয়নের আকাশপথে নির্দিষ্ট গেটের মধ্যে দিয়ে যাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">AIR GLIDE</span><span class="emoji">🪂</span></div><div class="game-body"><h3>Canyon Glide</h3><p>ক্যানিয়নের আকাশপথে নির্দিষ্ট গেটের মধ্যে দিয়ে যাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/canyon-glide" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="sports" data-search="spot kick duel football পেনাল্টি শুটআউটে শট নাও এবং গোলকিপার হয়ে সেভ করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">FOOTBALL</span><span class="emoji">⚽</span></div><div class="game-body"><h3>Spot Kick Duel</h3><p>পেনাল্টি শুটআউটে শট নাও এবং গোলকিপার হয়ে সেভ করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/spot-kick-duel" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="sports" data-search="putt park mini golf বিভিন্ন বাধা পেরিয়ে কম শটে বল গর্তে ফেলো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">MINI GOLF</span><span class="emoji">⛳</span></div><div class="game-body"><h3>Putt Park</h3><p>বিভিন্ন বাধা পেরিয়ে কম শটে বল গর্তে ফেলো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/putt-park" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="board" data-search="reversi board game কম্পিউটার প্রতিপক্ষের বিরুদ্ধে কৌশলভিত্তিক বোর্ড গেম খেলো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">BOARD GAME</span><span class="emoji">⚫</span></div><div class="game-body"><h3>Reversi</h3><p>কম্পিউটার প্রতিপক্ষের বিরুদ্ধে কৌশলভিত্তিক বোর্ড গেম খেলো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/reversi" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="board" data-search="klondike solitaire card game ক্লাসিক সলিটেয়ার কার্ড সাজানোর গেম।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">CARD GAME</span><span class="emoji">🃏</span></div><div class="game-body"><h3>Klondike Solitaire</h3><p>ক্লাসিক সলিটেয়ার কার্ড সাজানোর গেম।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/klondike-solitaire" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="board" data-search="plankfolk card strategy কার্ড ব্যবহার করে কৌশলে বোর্ডের পথ তৈরি করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">CARD STRATEGY</span><span class="emoji">🂡</span></div><div class="game-body"><h3>Plankfolk</h3><p>কার্ড ব্যবহার করে কৌশলে বোর্ডের পথ তৈরি করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/plankfolk" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="puzzle" data-search="sudoku number puzzle সহজ থেকে কঠিন—সংখ্যার লজিক পাজল সমাধান করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">NUMBER PUZZLE</span><span class="emoji">🔢</span></div><div class="game-body"><h3>Sudoku</h3><p>সহজ থেকে কঠিন—সংখ্যার লজিক পাজল সমাধান করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/sudoku" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="puzzle" data-search="marble maze marble puzzle বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">MARBLE PUZZLE</span><span class="emoji">🔮</span></div><div class="game-body"><h3>Marble Maze</h3><p>বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/marble-maze" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+<article class="game" data-cat="puzzle" data-search="tide pipes logic puzzle পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">LOGIC PUZZLE</span><span class="emoji">🌊</span></div><div class="game-body"><h3>Tide Pipes</h3><p>পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/tide-pipes" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
+</div>
+<section class="website-section" aria-label="Gaming websites">
+  <div class="website-heading"><h2>🌐 গেমিং ওয়েবসাইট</h2><small>১৬টি সাইট</small></div>
+  <input class="website-search" id="websiteSearch" type="search" placeholder="ওয়েবসাইটের নাম লিখে খুঁজুন..." aria-label="ওয়েবসাইট খুঁজুন">
+  <div class="website-grid" id="websiteGrid">
+    <article class="website-card" data-search="mentogames mento games"><strong>Mentogames</strong><span>ব্রাউজার গেম</span><a href="https://mentogames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="htmlgames html games"><strong>HTMLGames</strong><span>HTML ব্রাউজার গেম</span><a href="https://htmlgames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="playpager"><strong>Playpager</strong><span>অনলাইন গেম</span><a href="https://playpager.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="poki"><strong>Poki</strong><span>অনলাইন গেম</span><a href="https://poki.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="pbs kids"><strong>PBS KIDS</strong><span>শিশু-কিশোরদের গেম ও শেখা</span><a href="https://pbskids.org/games/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="abcya"><strong>ABCya</strong><span>শিক্ষামূলক গেম</span><a href="https://www.abcya.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="coolmath games"><strong>Coolmath Games</strong><span>পাজল ও লজিক গেম</span><a href="https://www.coolmathgames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="national geographic kids"><strong>National Geographic Kids</strong><span>শেখা ও কুইজ</span><a href="https://kids.nationalgeographic.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="funbrain"><strong>Funbrain</strong><span>গেম ও শেখা</span><a href="https://www.funbrain.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="highlights kids"><strong>Highlights Kids</strong><span>পাজল ও কার্যক্রম</span><a href="https://www.highlightskids.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="arkadium"><strong>Arkadium</strong><span>পাজল ও ক্লাসিক গেম</span><a href="https://www.arkadium.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="lichess chess"><strong>Lichess</strong><span>অনলাইন দাবা</span><a href="https://lichess.org/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="chess.com chess"><strong>Chess.com</strong><span>অনলাইন দাবা</span><a href="https://www.chess.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="math playground"><strong>Math Playground</strong><span>গণিত ও লজিক গেম</span><a href="https://www.mathplayground.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="toy theater"><strong>Toy Theater</strong><span>ইন্টার‌্যাকটিভ গেম</span><a href="https://toytheater.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+    <article class="website-card" data-search="jigsaw planet"><strong>Jigsaw Planet</strong><span>জিগস পাজল</span><a href="https://www.jigsawplanet.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
+  </div>
+</section>
+<div class="empty" id="gameEmpty">এই নামে কোনো গেম পাওয়া যায়নি।</div>
+<section class="player" id="gamePlayer">
+<div class="player-head"><strong id="playing">গেম</strong><div class="player-actions"><a class="mini" id="openGame" href="#" target="_blank" rel="noopener noreferrer">নতুন ট্যাবে খোলো ↗</a><button class="mini" id="fullGame" type="button">Full screen</button><button class="mini" id="closeGame" type="button">বন্ধ ✕</button></div></div>
+<div class="frame" id="frameWrap"><iframe id="gameFrame" title="SMART GEAR Game Zone game" loading="lazy" allow="fullscreen; autoplay; gyroscope; accelerometer" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="credit" id="gameCredit">গেমটি Mentogames-এর সার্ভার থেকে লোড হয়। <a href="https://mentogames.com/" target="_blank" rel="noopener noreferrer">Mentogames</a>-এর ক্রেডিট অক্ষুণ্ণ রাখা হয়েছে।</div>
+</section>
+
+<footer>SMART GEAR GAME ZONE</footer>
 </div>
 <script>
-(()=>{
-const games=[
-{n:"Parking Master",s:"parking-master",c:"parking",t:"CAR PARKING",e:"🚘",d:"সময়ের মধ্যে গাড়ি চালিয়ে নির্দিষ্ট পার্কিং বে-তে পার্ক করো।",a:"#24516b",b:"#101a34"},
-{n:"Night Valet",s:"night-valet",c:"parking",t:"PARKING SIM",e:"🅿️",d:"পার্কিং টিকিট দেখে সঠিক গাড়ি সঠিক জায়গায় রাখার চ্যালেঞ্জ।",a:"#3b3c58",b:"#1b2035"},
-{n:"Drift Master",s:"drift-master",c:"racing",t:"DRIFT RACING",e:"🏎️",d:"বাঁকানো সার্কিটে গাড়ি নিয়ন্ত্রণ ও drift score সংগ্রহ করো।",a:"#285b73",b:"#1b2145"},
-{n:"Mento Nightline",s:"mento-nightline",c:"racing",t:"CITY RACING",e:"🌃",d:"রাতের শহুরে ট্র্যাকে একাধিক গাড়ির সঙ্গে ল্যাপ রেস।",a:"#253e65",b:"#351f4e"},
-{n:"Apex Run",s:"apex-run",c:"racing",t:"TIME TRIAL",e:"🏁",d:"তিনটি সার্কিটে ল্যাপ টাইম, timing gate ও নিজের ghost car-এর বিরুদ্ধে রেস।",a:"#315a69",b:"#1b2a49"},
-{n:"Traffic Escape",s:"traffic-escape",c:"racing",t:"TRAFFIC DRIVE",e:"🚦",d:"ব্যস্ত লেনে গাড়ি চালিয়ে ট্রাফিকের ফাঁক দিয়ে এগিয়ে যাও।",a:"#31546c",b:"#20233d"},
-{n:"Moto Weave",s:"moto-weave",c:"racing",t:"MOTORBIKE",e:"🏍️",d:"মোটরবাইক দিয়ে লেন বদলে ট্রাফিকের মধ্যে পথ খুঁজে নাও।",a:"#315c66",b:"#202344"},
-{n:"River Jet",s:"river-jet",c:"racing",t:"WATER RIDE",e:"🚤",d:"বাঁকানো নদীপথে জলযান চালিয়ে নির্দিষ্ট গেট পার হও।",a:"#1c6573",b:"#1a284a"},
-{n:"Hill Climb",s:"hill-climb",c:"hill",t:"HILL DRIVING",e:"🚙",d:"পাহাড়, বালু, বরফ ও রাতের terrain-এ গাড়ির balance ও fuel সামলাও।",a:"#55734b",b:"#202b43"},
-{n:"Molehaul",s:"molehaul",c:"hill",t:"HILL CART",e:"🚜",d:"উঁচুনিচু পথ পেরিয়ে কার্ট চালিয়ে সামনে এগিয়ে যাও।",a:"#637044",b:"#26364b"},
-{n:"Wrunner",s:"wrunner",c:"runner",t:"FULL 3D RUNNER",e:"🏃",d:"চরিত্র নিয়ে 3D ট্র্যাকে lane বদল, jump ও slide করে বাধা পার হও।",a:"#17637a",b:"#27204b"},
-{n:"Crowdsurge",s:"crowdsurge",c:"runner",t:"RUNNER",e:"🏃‍♂️",d:"রানার চরিত্র নিয়ে গেট ও বাধার মধ্যে দিয়ে এগিয়ে যাও।",a:"#1b6072",b:"#24264c"},
-{n:"Roofline",s:"roofline",c:"runner",t:"ROOFTOP RUN",e:"🏙️",d:"ছাদের পথ ধরে লাফিয়ে ও slide করে সামনে এগোও।",a:"#3e536e",b:"#242144"},
-{n:"Shadeferry",s:"shadeferry",c:"flight",t:"FLIGHT / SKY",e:"🛩️",d:"আকাশভিত্তিক arcade flight puzzle-এ shadow ব্যবহার করে পথ খুঁজে নাও।",a:"#22607b",b:"#25264c"},
-{n:"CityMento",s:"citymento",c:"flight",t:"3D FLIGHT",e:"✈️",d:"নিয়ন শহরের আকাশে 3D flying challenge।",a:"#235b78",b:"#28224c"},
-{n:"Canyon Glide",s:"canyon-glide",c:"flight",t:"AIR GLIDE",e:"🪂",d:"ক্যানিয়নের ধার ঘেঁষে উড়ে নির্দিষ্ট গেটের মধ্যে দিয়ে যাও।",a:"#6c5942",b:"#263a56"},
-{n:"Spot Kick Duel",s:"spot-kick-duel",c:"sports",t:"FOOTBALL",e:"⚽",d:"পেনাল্টি শুটআউট—তুমি শট নেবে, আবার গোলকিপার হয়েও সেভ করবে; AI প্রতিপক্ষ আছে।",a:"#24654c",b:"#1c2b46"},
-{n:"Putt Park",s:"putt-park",c:"sports",t:"MINI GOLF",e:"⛳",d:"দুটি ৯-হোল কোর্সে বালি, পানি, ঢাল ও বাধা পেরিয়ে বল পাট করো।",a:"#3d754e",b:"#1b3a48"},
-{n:"Reversi",s:"reversi",c:"board",t:"BOARD / AI",e:"⚫",d:"কৌশলভিত্তিক বোর্ড গেম—কম্পিউটার প্রতিপক্ষের বিরুদ্ধে খেলো।",a:"#345e55",b:"#172d38"},
-{n:"Klondike Solitaire",s:"klondike-solitaire",c:"board",t:"CARD GAME",e:"🃏",d:"ক্লাসিক সলিটেয়ার কার্ড সাজানোর গেম।",a:"#355d79",b:"#222442"},
-{n:"Plankfolk",s:"plankfolk",c:"board",t:"CARD STRATEGY",e:"🂡",d:"কার্ড ব্যবহার করে পথ/ব্রিজ তৈরি করার strategy board game।",a:"#70513d",b:"#28203d"},
-{n:"Sudoku",s:"sudoku",c:"puzzle",t:"BRAIN PUZZLE",e:"🔢",d:"সহজ থেকে কঠিন—চার স্তরের নাম্বার লজিক পাজল।",a:"#315d73",b:"#242345"},
-{n:"Marble Maze",s:"marble-maze",c:"puzzle",t:"3D-STYLE PUZZLE",e:"🔮",d:"বোর্ড কাত করে মার্বেলকে লক্ষ্যবস্তুতে পৌঁছে দাও।",a:"#395d78",b:"#2a2448"},
-{n:"Tide Pipes",s:"tide-pipes",c:"puzzle",t:"LOGIC PUZZLE",e:"🌊",d:"পাইপ ঘুরিয়ে পানির পথ বন্দর পর্যন্ত মিলিয়ে দাও।",a:"#23687a",b:"#202d4a"}
+(()=> {
+const wsSearch=document.getElementById("websiteSearch");
+if(wsSearch){wsSearch.addEventListener("input",()=>{const q=wsSearch.value.trim().toLowerCase();document.querySelectorAll("#websiteGrid .website-card").forEach(card=>{card.hidden=!!q&&!card.dataset.search.includes(q);});});}
+})();
+(()=> {
+const games = [
+{n:"Parking Master",s:"parking-master",c:"parking",t:"CAR PARKING",e:"🚘",d:"গাড়ি নিয়ন্ত্রণ করে নির্দিষ্ট জায়গায় নিখুঁতভাবে পার্ক করো।"},
+{n:"Night Valet",s:"night-valet",c:"parking",t:"PARKING SIM",e:"🅿️",d:"টিকিটের নির্দেশনা মেনে সঠিক গাড়ি সঠিক পার্কিং বে-তে রাখো।"},
+{n:"Drift Master",s:"drift-master",c:"racing",t:"DRIFT RACING",e:"🏎️",d:"সার্কিটে গাড়ির নিয়ন্ত্রণ ধরে রেখে ড্রিফট স্কোর বাড়াও।"},
+{n:"Mento Nightline",s:"mento-nightline",c:"racing",t:"CITY RACING",e:"🌃",d:"রাতের শহুরে ট্র্যাকে ল্যাপ রেসে অংশ নাও।"},
+{n:"Apex Run",s:"apex-run",c:"racing",t:"TIME TRIAL",e:"🏁",d:"সার্কিটে নিজের সেরা ল্যাপ টাইম করার চেষ্টা করো।"},
+{n:"Traffic Escape",s:"traffic-escape",c:"racing",t:"TRAFFIC DRIVE",e:"🚦",d:"ট্রাফিকের মধ্যে নিরাপদ ফাঁক খুঁজে গাড়ি চালাও।"},
+{n:"Moto Weave",s:"moto-weave",c:"racing",t:"MOTORBIKE",e:"🏍️",d:"মোটরবাইকে লেন বদলে পথের বাধা এড়িয়ে এগিয়ে যাও।"},
+{n:"River Jet",s:"river-jet",c:"racing",t:"WATER RIDE",e:"🚤",d:"বাঁকানো নদীপথে জলযান চালিয়ে গেট পার হও।"},
+{n:"Hill Climb",s:"hill-climb",c:"hill",t:"HILL DRIVING",e:"🚙",d:"পাহাড়ি পথে গাড়ির ভারসাম্য ও জ্বালানি সামলাও।"},
+{n:"Molehaul",s:"molehaul",c:"hill",t:"HILL CART",e:"🚜",d:"উঁচুনিচু পথে কার্ট চালিয়ে সামনে এগিয়ে যাও।"},
+{n:"Wrunner",s:"wrunner",c:"runner",t:"3D RUNNER",e:"🏃",d:"রানার ট্র্যাকে লেন বদল, লাফ ও স্লাইড করে এগিয়ে যাও।"},
+{n:"Crowdsurge",s:"crowdsurge",c:"runner",t:"RUNNER",e:"🏃‍♂️",d:"গেটের মধ্যে দিয়ে রানার দলকে এগিয়ে নিয়ে যাও।"},
+{n:"Roofline",s:"roofline",c:"runner",t:"ROOFTOP RUN",e:"🏙️",d:"ছাদের পথে লাফিয়ে ও স্লাইড করে সামনে এগোও।"},
+{n:"Shadeferry",s:"shadeferry",c:"flight",t:"FLIGHT PUZZLE",e:"🛩️",d:"ছায়াকে কাজে লাগিয়ে আকাশপথের ধাঁধা সমাধান করো।"},
+{n:"CityMento",s:"citymento",c:"flight",t:"3D FLIGHT",e:"✈️",d:"নিয়ন শহরের আকাশে উড়ার চ্যালেঞ্জ নাও।"},
+{n:"Canyon Glide",s:"canyon-glide",c:"flight",t:"AIR GLIDE",e:"🪂",d:"ক্যানিয়নের আকাশপথে নির্দিষ্ট গেটের মধ্যে দিয়ে যাও।"},
+{n:"Spot Kick Duel",s:"spot-kick-duel",c:"sports",t:"FOOTBALL",e:"⚽",d:"পেনাল্টি শুটআউটে শট নাও এবং গোলকিপার হয়ে সেভ করো।"},
+{n:"Putt Park",s:"putt-park",c:"sports",t:"MINI GOLF",e:"⛳",d:"বিভিন্ন বাধা পেরিয়ে কম শটে বল গর্তে ফেলো।"},
+{n:"Reversi",s:"reversi",c:"board",t:"BOARD GAME",e:"⚫",d:"কম্পিউটার প্রতিপক্ষের বিরুদ্ধে কৌশলভিত্তিক বোর্ড গেম খেলো।"},
+{n:"Klondike Solitaire",s:"klondike-solitaire",c:"board",t:"CARD GAME",e:"🃏",d:"ক্লাসিক সলিটেয়ার কার্ড সাজানোর গেম।"},
+{n:"Plankfolk",s:"plankfolk",c:"board",t:"CARD STRATEGY",e:"🂡",d:"কার্ড ব্যবহার করে কৌশলে বোর্ডের পথ তৈরি করো।"},
+{n:"Sudoku",s:"sudoku",c:"puzzle",t:"NUMBER PUZZLE",e:"🔢",d:"সহজ থেকে কঠিন—সংখ্যার লজিক পাজল সমাধান করো।"},
+{n:"Marble Maze",s:"marble-maze",c:"puzzle",t:"MARBLE PUZZLE",e:"🔮",d:"বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।"},
+{n:"Tide Pipes",s:"tide-pipes",c:"puzzle",t:"LOGIC PUZZLE",e:"🌊",d:"পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।"}
 ];
-const siteSearch=document.getElementById('siteSearch'),platformGrid=document.getElementById('platformGrid');let selectedSite='';function filterSites(){const q=siteSearch.value.trim().toLowerCase();let first=null;[...platformGrid.children].forEach(card=>{const ok=!q||card.dataset.site.includes(q)||card.innerText.toLowerCase().includes(q);card.style.display=ok?'':'none';if(ok&&!first)first=card.querySelector('a')});selectedSite=first?first.href:''}siteSearch.addEventListener('input',filterSites);document.getElementById('goSite').addEventListener('click',()=>{if(selectedSite)window.open(selectedSite,'_blank','noopener,noreferrer');else if(!siteSearch.value.trim())window.open('https://mentogames.com/','_blank','noopener,noreferrer')});filterSites();
-const grid=document.getElementById('grid'),filters=[...document.querySelectorAll('.filter')],search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty');let cat='all';
-grid.innerHTML=games.map((g,i)=>'<article class="game" data-cat="'+g.c+'" data-search="'+(g.n+' '+g.t+' '+g.d).toLowerCase()+'"><div class="art" style="--a:'+g.a+';--b:'+g.b+'"><span class="tag">'+g.t+'</span><span class="emoji">'+g.e+'</span></div><div class="game-body"><h3>'+g.n+'</h3><p>'+g.d+'</p><div class="meta"><span class="free">FREE • BROWSER</span><button class="play" data-i="'+i+'">PLAY ▶</button></div></div></article>').join('');
-function apply(){let q=search.value.trim().toLowerCase(),n=0;[...grid.children].forEach(card=>{let ok=(cat==='all'||card.dataset.cat===cat)&&(!q||card.dataset.search.includes(q));card.style.display=ok?'':'none';if(ok)n++});count.textContent=n+'টি গেম';empty.style.display=n?'none':'block'}
-filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.toggle('active',x===b));cat=b.dataset.filter;apply()}));search.addEventListener('input',apply);apply();
-const player=document.getElementById('player'),frame=document.getElementById('gameFrame'),playing=document.getElementById('playing'),open=document.getElementById('openGame');
-grid.addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const g=games[Number(b.dataset.i)];const url='https://mentogames.com/embed/'+g.s;playing.textContent=g.n;open.href='https://mentogames.com/game/'+g.s;frame.src=url;player.classList.add('show');player.scrollIntoView({behavior:'smooth',block:'start'})});
-document.getElementById('close').addEventListener('click',()=>{frame.src='about:blank';player.classList.remove('show')});document.getElementById('full').addEventListener('click',()=>{let el=document.getElementById('frameWrap');if(el.requestFullscreen)el.requestFullscreen();else if(frame.requestFullscreen)frame.requestFullscreen()});
+const grid=document.getElementById("gameGrid"),search=document.getElementById("gameSearch"),count=document.getElementById("gameCount"),empty=document.getElementById("gameEmpty");
+const filters=[...document.querySelectorAll("#gameFilters .filter")];let category="all";
+grid.innerHTML=games.map((g,i)=>'<article class="game" data-cat="'+g.c+'" data-search="'+(g.n+" "+g.t+" "+g.d).toLowerCase()+'"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">'+g.t+'</span><span class="emoji">'+g.e+'</span></div><div class="game-body"><h3>'+g.n+'</h3><p>'+g.d+'</p><div class="meta"><span class="free">FREE • BROWSER</span><button class="play" type="button" data-index="'+i+'">PLAY ▶</button></div></div></article>').join("");
+function applyFilter(){const q=search.value.trim().toLowerCase();let shown=0;[...grid.children].forEach(card=>{const visible=(category==="all"||card.dataset.cat===category)&&(!q||card.dataset.search.includes(q));card.style.display=visible?"":"none";if(visible)shown++;});count.textContent=shown+"টি গেম";empty.style.display=shown?"none":"block";}
+filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(x=>x.classList.toggle("active",x===btn));category=btn.dataset.filter;applyFilter();}));
+search.addEventListener("input",applyFilter);applyFilter();
+const player=document.getElementById("gamePlayer"),frame=document.getElementById("gameFrame");
+grid.addEventListener("click",e=>{const btn=e.target.closest(".play");if(!btn)return;const g=games[Number(btn.dataset.index)];const gameUrl="https://mentogames.com/game/"+g.s;document.getElementById("playing").textContent=g.n;document.getElementById("openGame").href=gameUrl;frame.src="https://mentogames.com/embed/"+g.s;player.classList.add("show");player.scrollIntoView({behavior:"smooth",block:"start"});});
+document.getElementById("closeGame").addEventListener("click",()=>{frame.src="about:blank";player.classList.remove("show");});
+document.getElementById("fullGame").addEventListener("click",()=>{const el=document.getElementById("frameWrap");if(el.requestFullscreen)el.requestFullscreen();});
 })();
 </script></body></html>
