@@ -149,9 +149,11 @@ Deno.serve(async (req) => {
     }
 
     if (action === "guest_order_lookup") {
-      const orderId = String(body.order_id || ""), phone = normPhone(body.phone);
-      if (!orderId || !validPhone(phone)) return json({ error: "অর্ডার আইডি ও সঠিক মোবাইল নম্বর দিন।" }, 400);
-      const { data: order, error } = await admin.from("orders").select("id,order_number,customer_name,phone,address,items,total,payment_method,payment_status,transaction_id,payment_sender_phone,status,created_at,confirmed_at,delivery_charge,coupon_code,coupon_discount,delivery_discount").eq("id", orderId).eq("phone", phone).maybeSingle();
+      const orderId = String(body.order_id || ""), orderCode = String(body.order_number || "").replace(/^SG-/i, "").replace(/\\D/g, ""), phone = normPhone(body.phone);
+      if ((!orderId && !orderCode) || !validPhone(phone)) return json({ error: "অর্ডার নম্বর ও সঠিক মোবাইল নম্বর দিন।" }, 400);
+      let query = admin.from("orders").select("id,order_number,customer_name,phone,address,items,total,payment_method,payment_status,transaction_id,payment_sender_phone,status,created_at,confirmed_at,delivery_charge,coupon_code,coupon_discount,delivery_discount").eq("phone", phone);
+      query = orderId ? query.eq("id", orderId) : query.eq("order_number", Number(orderCode));
+      const { data: order, error } = await query.maybeSingle();
       if (error) throw error;
       if (!order) return json({ error: "এই মোবাইল নম্বরে অর্ডার পাওয়া যায়নি।" }, 404);
       return json({ order });
