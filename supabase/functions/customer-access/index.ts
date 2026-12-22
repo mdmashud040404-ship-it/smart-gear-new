@@ -148,6 +148,33 @@ Deno.serve(async (req) => {
       return json({ session: verified.session, message: "Login Successful" });
     }
 
+    if (action === "guest_order_lookup") {
+      const orderId = String(body.order_id || ""), phone = normPhone(body.phone);
+      if (!orderId || !validPhone(phone)) return json({ error: "অর্ডার আইডি ও সঠিক মোবাইল নম্বর দিন।" }, 400);
+      const { data: order, error } = await admin.from("orders").select("id,order_number,customer_name,phone,address,items,total,payment_method,payment_status,transaction_id,payment_sender_phone,status,created_at,confirmed_at,delivery_charge,coupon_code,coupon_discount,delivery_discount").eq("id", orderId).eq("phone", phone).maybeSingle();
+      if (error) throw error;
+      if (!order) return json({ error: "এই মোবাইল নম্বরে অর্ডার পাওয়া যায়নি।" }, 404);
+      return json({ order });
+    }
+
+    if (action === "guest_payment_submit") {
+      const orderId = String(body.order_id || ""), phone = normPhone(body.phone), sender = normPhone(body.sender_phone);
+      const trx = String(body.transaction_id || "").trim().replace(/\\s+/g, "");
+      const amount = Number(body.amount), method = String(body.method || "");
+      if (!orderId || !validPhone(phone) || !validPhone(sender) || !trx || trx.length > 40 || !Number.isFinite(amount) || amount <= 0 || !["bKash","Nagad","Bank"].includes(method)) return json({ error: "পেমেন্ট তথ্য সঠিকভাবে পূরণ করুন।" }, 400);
+      const { data: order, error: orderError } = await admin.from("orders").select("id,phone,total,payment_method,payment_status,transaction_id").eq("id", orderId).eq("phone", phone).maybeSingle();
+      if (orderError || !order) return json({ error: "অর্ডার যাচাই করা যায়নি।" }, 404);
+      const expectedMethod = method === "bKash" ? "bkash_manual" : method === "Nagad" ? "nagad_manual" : "bank_manual";
+      if (order.payment_method !== expectedMethod || Math.abs(Number(order.total) - amount) > 0.01) return json({ error: "অর্ডারের পেমেন্ট মাধ্যম বা টাকার পরিমাণ মিলছে না।" }, 400);
+      if (order.payment_status === "paid") return json({ error: "এই অর্ডারের পেমেন্ট ইতিমধ্যে যাচাই হয়েছে।" }, 409);
+      const { data: duplicate, error: duplicateError } = await admin.from("orders").select("id").eq("transaction_id", trx).neq("id", orderId).limit(1).maybeSingle();
+      if (duplicateError) throw duplicateError;
+      if (duplicate) return json({ error: "এই Transaction ID আগে ব্যবহার করা হয়েছে।" }, 409);
+      const { error: saveError } = await admin.from("orders").update({ transaction_id: trx, payment_sender_phone: sender, payment_status: "submitted", payment_submitted_at: new Date().toISOString() }).eq("id", orderId).eq("phone", phone);
+      if (saveError) throw saveError;
+      return json({ message: "TrxID জমা হয়েছে — পেমেন্ট যাচাই অপেক্ষমাণ।" });
+    }
+
     if (action === "guest_orders") {
       const requestId = String(body.request_id || ""), phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
       if (!requestId || !validPhone(phone) || !validEmail(email)) return json({ error: "অর্ডার দেখার তথ্য সঠিক নয়।" }, 400);
