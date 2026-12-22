@@ -129,7 +129,7 @@ Deno.serve(async (req) => {
 
     if (action === "verify_code") {
       const id = String(body.request_id || ""), code = digits(body.code), phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
-      if (!id || !/^\\d{6,8}$/.test(code) || !validPhone(phone) || !validEmail(email)) return json({ error: "মোবাইল, Gmail ও সঠিক ৬/৮ সংখ্যার কোড দিন।" }, 400);
+      if (!id || !/^\d{6,8}$/.test(code) || !validPhone(phone) || !validEmail(email)) return json({ error: "মোবাইল, Gmail ও সঠিক ৬/৮ সংখ্যার কোড দিন।" }, 400);
       const { data: request, error } = await admin.from("customer_access_requests").select("*").eq("id", id).eq("request_type", "device_login").eq("status", "code_sent").maybeSingle();
       if (error || !request || request.mobile_number !== phone || request.email.toLowerCase() !== email) return json({ error: "লগইন যাচাইয়ের অনুরোধ মেলেনি।" }, 403);
       if (!request.code_expires_at || new Date(request.code_expires_at).getTime() < Date.now()) return json({ error: "কোডের মেয়াদ শেষ। নতুন কোডের অনুরোধ করুন।" }, 410);
