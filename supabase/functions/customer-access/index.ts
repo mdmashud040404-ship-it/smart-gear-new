@@ -1,0 +1,177 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Content-Type": "application/json",
+};
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: cors });
+const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+const publicClient = createClient(supabaseUrl, anonKey, { auth: { autoRefreshToken: false, persistSession: false } });
+const digits = (s: unknown) => String(s ?? "").replace(/\D/g, "");
+const normPhone = (s: unknown) => {
+  let p = digits(s);
+  if (p.startsWith("8801")) p = "0" + p.slice(3);
+  if (p.startsWith("008801")) p = "0" + p.slice(5);
+  return p;
+};
+const validPhone = (p: string) => /^01[3-9]\d{8}$/.test(p);
+const validEmail = (e: string) => /^[^\s@]+@gmail\.com$/i.test(e);
+const hashCode = async (id: string, code: string) => {
+  const bytes = new TextEncoder().encode(id + ":" + code + ":" + serviceKey);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
+};
+async function ownerFrom(req: Request) {
+  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!token) return null;
+  const { data: { user }, error } = await publicClient.auth.getUser(token);
+  if (error || !user) return null;
+  const { data: profile } = await admin.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  return profile?.role === "owner" ? user : null;
+}
+async function findUser(email: string) {
+  const { data } = await admin.from("profiles").select("id,email").ilike("email", email).maybeSingle();
+  if (!data?.id) return null;
+  const { data: authData } = await admin.auth.admin.getUserById(data.id);
+  return authData?.user || null;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!supabaseUrl || !anonKey || !serviceKey) return json({ error: "Server configuration missing" }, 500);
+  try {
+    const body = await req.json();
+    const action = String(body.action || "");
+    if (action === "register") {
+      const phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
+      if (!validPhone(phone) || !validEmail(email)) return json({ error: "সঠিক বাংলাদেশি মোবাইল নম্বর ও Gmail লিখুন।" }, 400);
+      const { data: old } = await admin.from("customer_access_requests").select("id,status,created_at").eq("mobile_number", phone).ilike("email", email).in("status", ["pending", "code_sent", "approved"]).order("created_at", { ascending: false }).limit(1).maybeSingle();
+      if (old) return json({ request_id: old.id, status: old.status, message: old.status === "approved" ? "এই অ্যাকাউন্ট অনুমোদিত। অন্য ডিভাইসে লগইনের অনুরোধ দিন।" : "আপনার আবেদন আগে থেকেই জমা আছে।" });
+      const { data, error } = await admin.from("customer_access_requests").insert({ request_type: "registration", mobile_number: phone, email }).select("id,status,created_at").single();
+      if (error) throw error;
+      return json({ request_id: data.id, status: data.status, message: "রেজিস্ট্রেশন আবেদন জমা হয়েছে। ৪৮ ঘণ্টা পর্যন্ত লগইন ছাড়াই অর্ডার করতে পারবেন।" });
+    }
+
+    if (action === "device_request") {
+      const phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
+      if (!validPhone(phone) || !validEmail(email)) return json({ error: "সঠিক মোবাইল নম্বর ও Gmail লিখুন।" }, 400);
+      const user = await findUser(email);
+      if (!user || normPhone(user.user_metadata?.mobile_number || user.phone) !== phone) return json({ error: "অনুমোদিত কাস্টমার অ্যাকাউন্ট পাওয়া যায়নি।" }, 404);
+      const { data, error } = await admin.from("customer_access_requests").insert({ request_type: "device_login", mobile_number: phone, email }).select("id,status").single();
+      if (error) throw error;
+      return json({ request_id: data.id, status: data.status, message: "লগইন যাচাই হচ্ছে... Admin-এর অনুমোদনের অপেক্ষা করুন।" });
+    }
+
+    if (action === "guest_order") {
+      const requestId = String(body.request_id || ""), phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
+      if (!requestId || !validPhone(phone) || !validEmail(email)) return json({ error: "রেজিস্ট্রেশন, মোবাইল ও Gmail যাচাই করুন।" }, 400);
+      const { data: access, error: accessError } = await admin.from("customer_access_requests").select("id,mobile_number,email,status,created_at,request_type").eq("id", requestId).maybeSingle();
+      if (accessError || !access || access.request_type !== "registration" || access.mobile_number !== phone || access.email.toLowerCase() !== email || !["pending", "approved"].includes(access.status) || Date.now() - new Date(access.created_at).getTime() > 48 * 60 * 60 * 1000) return json({ error: "রেজিস্ট্রেশনের ৪৮ ঘণ্টার অর্ডার-সুযোগ পাওয়া যায়নি। আগে Admin-এর অনুমোদন নিন।" }, 403);
+      const name = String(body.customer_name || "").trim().slice(0, 120);
+      const address = String(body.address || "").trim().slice(0, 600);
+      const district = String(body.district || "").trim();
+      const method = String(body.payment_method || "cod");
+      if (!name || !address || !district || !["cod", "bkash_manual", "nagad_manual", "bank_manual"].includes(method)) return json({ error: "অর্ডারের নাম, ঠিকানা, জেলা বা পেমেন্ট তথ্য অসম্পূর্ণ।" }, 400);
+      const rawItems = Array.isArray(body.items) ? body.items : [];
+      const counts = new Map<string, number>();
+      for (const item of rawItems) {
+        const id = String(item.product_id || "");
+        const qty = Number(item.quantity);
+        if (!id || !Number.isInteger(qty) || qty < 1 || qty > 20) return json({ error: "কার্টের পণ্যের পরিমাণ সঠিক নয়।" }, 400);
+        counts.set(id, (counts.get(id) || 0) + qty);
+      }
+      if (!counts.size || counts.size > 30) return json({ error: "কার্ট খালি অথবা পণ্যের সংখ্যা সীমা ছাড়িয়েছে।" }, 400);
+      const { data: products, error: productError } = await admin.from("products").select("id,name,price,discount_percent,free_delivery,bogo_offer,is_active").in("id", [...counts.keys()]);
+      if (productError || !products || products.length !== counts.size || products.some(p => !p.is_active)) return json({ error: "কার্টের একটি বা একাধিক পণ্য আর পাওয়া যাচ্ছে না।" }, 400);
+      let originalSubtotal = 0, subtotal = 0, discountTotal = 0;
+      const orderItems = products.map(p => {
+        const qty = counts.get(p.id) || 0, rate = Math.min(99, Math.max(0, Number(p.discount_percent || 0)));
+        const unit = Number(p.price) * (100 - rate) / 100;
+        const freeQty = p.bogo_offer === "buy1get1" ? qty : p.bogo_offer === "buy2get1" ? Math.floor(qty / 2) : 0;
+        originalSubtotal += Number(p.price) * qty; subtotal += unit * qty; discountTotal += Number(p.price) * qty - unit * qty;
+        return { product_id: p.id, name: p.name, free_delivery: !!p.free_delivery, bogo_offer: p.bogo_offer || "none", free_quantity: freeQty, total_quantity: qty + freeQty, unit_price: unit, original_unit_price: Number(p.price), discount_percent: rate, quantity: qty };
+      });
+      let coupon: any = null, couponDiscount = 0, deliveryDiscount = 0;
+      if (body.coupon_code) {
+        const { data } = await admin.from("coupons").select("id,code,discount_type,discount_value,min_order,usage_limit,used_count,expires_at,is_active,delivery_discount_type,delivery_discount_value").eq("code", String(body.coupon_code).trim().toUpperCase()).maybeSingle();
+        if (!data || !data.is_active || (data.expires_at && new Date(data.expires_at).getTime() <= Date.now()) || (data.usage_limit && data.used_count >= data.usage_limit) || subtotal < Number(data.min_order || 0)) return json({ error: "কুপনটি আর ব্যবহার করা যাচ্ছে না।" }, 400);
+        coupon = data;
+        couponDiscount = data.discount_type === "percent" ? Math.round(subtotal * Number(data.discount_value) / 100 * 100) / 100 : Math.min(subtotal, Number(data.discount_value));
+      }
+      const deliveryBase = products.every(p => !!p.free_delivery) ? 0 : district === "চট্টগ্রাম" ? 80 : 150;
+      if (coupon) {
+        const type = coupon.delivery_discount_type || "none", value = Number(coupon.delivery_discount_value || 0);
+        deliveryDiscount = type === "free" ? deliveryBase : type === "percent" ? Math.min(deliveryBase, deliveryBase * value / 100) : type === "fixed" ? Math.min(deliveryBase, value) : 0;
+      }
+      const delivery = Math.max(0, deliveryBase - deliveryDiscount);
+      const total = Math.max(0, subtotal - couponDiscount) + delivery;
+      const { data: order, error: orderError } = await admin.from("orders").insert({
+        customer_id: null, customer_email: email, guest_request_id: requestId, customer_name: name, phone, address,
+        items: orderItems, total, delivery_charge: delivery, payment_method: method, delivery_discount: deliveryDiscount,
+        ...(coupon ? { coupon_code: coupon.code, coupon_discount: couponDiscount } : {})
+      }).select("id,order_number").single();
+      if (orderError) throw orderError;
+      if (coupon) {
+        const { data: updated, error: couponError } = await admin.from("coupons").update({ used_count: Number(coupon.used_count) + 1 }).eq("id", coupon.id).eq("used_count", Number(coupon.used_count)).select("id").maybeSingle();
+        if (couponError || !updated) {
+          await admin.from("orders").delete().eq("id", order.id);
+          return json({ error: "কুপনটি একই সময়ে অন্য অর্ডারে ব্যবহৃত হয়েছে। আবার চেষ্টা করুন।" }, 409);
+        }
+      }
+      return json({ id: order.id, order_number: order.order_number, total, subtotal: Math.max(0, subtotal - couponDiscount), delivery, message: "অর্ডার সফলভাবে গ্রহণ করা হয়েছে।" });
+    }
+
+    const owner = await ownerFrom(req);
+    if (!owner) return json({ error: "শুধু Owner Admin এই কাজ করতে পারবেন।" }, 403);
+
+    if (action === "approve_registration") {
+      const id = String(body.request_id || "");
+      const { data: request, error } = await admin.from("customer_access_requests").select("*").eq("id", id).eq("request_type", "registration").maybeSingle();
+      if (error || !request || request.status === "rejected") return json({ error: "আবেদন পাওয়া যায়নি বা বাতিল করা হয়েছে।" }, 404);
+      let user = await findUser(request.email);
+      if (!user) {
+        const password = crypto.randomUUID() + crypto.randomUUID() + "aA1!";
+        const { data, error: createError } = await admin.auth.admin.createUser({ email: request.email, password, email_confirm: true, user_metadata: { mobile_number: request.mobile_number, customer_registration: true } });
+        if (createError) throw createError;
+        user = data.user;
+      }
+      const { error: cpError } = await admin.from("customer_profiles").upsert({ user_id: user.id }, { onConflict: "user_id" });
+      if (cpError) throw cpError;
+      const { data: cp } = await admin.from("customer_profiles").select("customer_id").eq("user_id", user.id).single();
+      const { error: orderLinkError } = await admin.from("orders").update({ customer_id: user.id }).eq("guest_request_id", id);
+      if (orderLinkError) throw orderLinkError;
+      const { error: updateError } = await admin.from("customer_access_requests").update({ status: "approved", customer_id: cp?.customer_id || null, reviewed_at: new Date().toISOString(), reviewed_by: owner.id }).eq("id", id);
+      if (updateError) throw updateError;
+      return json({ message: "কাস্টমার অনুমোদিত হয়েছে।", customer_id: cp?.customer_id || null });
+    }
+
+    if (action === "issue_code") {
+      const id = String(body.request_id || ""), length = Number(body.length) === 8 ? 8 : 6;
+      const { data: request, error } = await admin.from("customer_access_requests").select("id,request_type,status").eq("id", id).eq("request_type", "device_login").maybeSingle();
+      if (error || !request || request.status !== "pending") return json({ error: "লগইন অনুরোধটি পাওয়া যায়নি বা ইতিমধ্যে প্রক্রিয়াধীন।" }, 404);
+      const code = Array.from({ length }, () => Math.floor(Math.random() * 10)).join("");
+      const hash = await hashCode(id, code);
+      const { error: updateError } = await admin.from("customer_access_requests").update({ status: "code_sent", verification_code_hash: hash, code_expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(), code_attempts: 0, reviewed_by: owner.id }).eq("id", id);
+      if (updateError) throw updateError;
+      return json({ code, expires_in_minutes: 10, message: "কোডটি একবারই দেখানো হবে। কাস্টমারকে নিরাপদ মাধ্যমে পাঠান।" });
+    }
+
+    if (action === "reject_request") {
+      const id = String(body.request_id || "");
+      const { error } = await admin.from("customer_access_requests").update({ status: "rejected", reviewed_at: new Date().toISOString(), reviewed_by: owner.id, verification_code_hash: null }).eq("id", id);
+      if (error) throw error;
+      return json({ message: "আবেদন বাতিল করা হয়েছে।" });
+    }
+
+    return json({ error: "Unknown action" }, 400);
+  } catch (e) {
+    console.error("customer-access:", e);
+    return json({ error: e?.message || "সার্ভার ত্রুটি হয়েছে।" }, 500);
+  }
+});
