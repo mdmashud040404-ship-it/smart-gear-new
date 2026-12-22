@@ -1,19 +1,15 @@
 <!doctype html>
 <html lang="bn">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>আমার অ্যাকাউন্ট | SMART GEAR</title><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>আমার অ্যাকাউন্ট | SMART GEAR</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="top"><a class="brand" href="/">SMART GEAR</a><a href="/">হোম</a><a href="/orders.html">আমার অর্ডার</a></header>
 <main class="panel form" style="max-width:520px;margin:32px auto">
 <h1>আমার অ্যাকাউন্ট</h1>
 <p id="accountMsg" class="muted" role="status" aria-live="polite">অ্যাকাউন্ট লোড হচ্ছে...</p>
 <section id="accountInfo" hidden>
-<p id="approvalStatus"></p>
-<p id="approvalDeadline" class="muted"></p>
-<div id="customerIdArea" hidden style="padding:16px;border:1px solid var(--line);border-radius:12px;margin:16px 0">
-<p>আপনার স্থায়ী Customer ID:</p><h2 id="customerId" style="letter-spacing:1px"></h2><p class="muted">এই ID আপনার অ্যাকাউন্টের জন্য নির্ধারিত।</p>
-</div>
-<a id="adminLink" href="/admin.html" hidden>Admin Panel খুলুন</a>
-<button id="retryAccount" type="button">আবার তথ্য লোড করুন</button>
+<p>আপনার স্থায়ী Customer ID:</p>
+<h2 id="customerId" style="letter-spacing:1px"></h2>
+<p class="muted">এই ID আপনার অ্যাকাউন্টের জন্য নির্দিষ্ট। ভবিষ্যতে লগইন পদ্ধতি বদলালেও একই Supabase user থাকলে ID একই থাকবে।</p>
 </section>
 <button id="signOut" type="button" hidden>লগআউট</button>
 <a href="/login.html" id="loginLink" hidden>লগইন করুন</a>
@@ -24,51 +20,17 @@ const cfg=window.SG_CONFIG||{};
 const db=window.supabase&&cfg.SUPABASE_URL?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
 const msg=document.getElementById('accountMsg');
 async function loadAccount(){
- msg.textContent='অ্যাকাউন্ট লোড হচ্ছে...';
- document.getElementById('accountInfo').hidden=true;
- document.getElementById('customerIdArea').hidden=true;
- document.getElementById('adminLink').hidden=true;
  if(!db){msg.textContent='Supabase সংযোগ পাওয়া যায়নি।';return}
  const {data:{session},error:sessionError}=await db.auth.getSession();
- if(sessionError){msg.textContent='লগইন তথ্য পাওয়া যায়নি: '+sessionError.message;return}
- if(!session){msg.textContent='আপনার অ্যাকাউন্ট দেখতে লগইন করুন।';document.getElementById('loginLink').hidden=false;return}
- const {data:p,error}=await db.from('profiles').select('role,approval_status,created_at').eq('id',session.user.id).maybeSingle();
- if(error||!p){msg.textContent='অ্যাকাউন্টের অবস্থা লোড হয়নি: '+(error?.message||'তথ্য পাওয়া যায়নি');return}
- msg.textContent='';
+ if(sessionError||!session){msg.textContent='আপনার অ্যাকাউন্ট দেখতে লগইন করুন।';document.getElementById('loginLink').hidden=false;return}
+ const {data,error}=await db.from('customer_profiles').select('customer_id').eq('user_id',session.user.id).maybeSingle();
+ if(error){msg.textContent='Customer ID এখনো তৈরি/লোড হয়নি। Supabase-এ customer-ids.sql সেটআপ সম্পন্ন হয়েছে কি না দেখুন।';return}
+ if(!data){msg.textContent='Customer ID পাওয়া যায়নি। ডেটাবেস সেটআপ প্রয়োজন।';return}
+ msg.textContent='আপনার অ্যাকাউন্ট সক্রিয়।';
+ document.getElementById('customerId').textContent=data.customer_id;
  document.getElementById('accountInfo').hidden=false;
  document.getElementById('signOut').hidden=false;
- const status=document.getElementById('approvalStatus'),deadline=document.getElementById('approvalDeadline');
- if(p.role==='owner'||p.role==='admin'){
-  status.textContent=p.role==='owner'?'এটি SMART GEAR Owner অ্যাকাউন্ট।':'এটি SMART GEAR Admin অ্যাকাউন্ট।';
-  deadline.textContent='এটি Customer অ্যাকাউন্ট নয়, তাই এখানে Customer Approval বা Customer ID দেখানো হবে না।';
-  document.getElementById('adminLink').hidden=false;
-  return;
- }
- if(p.role!=='customer'){
-  status.textContent='এই অ্যাকাউন্টের ধরন শনাক্ত করা যায়নি। Admin-এর সঙ্গে যোগাযোগ করুন।';
-  return;
- }
- if(p.approval_status==='approved'){
-  status.textContent='অ্যাকাউন্ট অনুমোদিত — আপনি নিয়মিত অর্ডার করতে পারবেন।';
-  deadline.textContent='';
-  const {data:customerId,error:idError}=await db.rpc('sg_get_my_customer_id');
-  if(idError){deadline.textContent='Customer ID লোড হয়নি। আবার চেষ্টা করুন। ('+idError.message+')';return}
-  if(customerId){
-   document.getElementById('customerId').textContent=customerId;
-   document.getElementById('customerIdArea').hidden=false;
-  }else{
-   deadline.textContent='অ্যাকাউন্ট অনুমোদিত, কিন্তু Customer ID পাওয়া যায়নি। Admin-এর সঙ্গে যোগাযোগ করুন।';
-  }
- }else if(p.approval_status==='rejected'){
-  status.textContent='অ্যাকাউন্ট অনুমোদিত হয়নি। Admin-এর সঙ্গে যোগাযোগ করুন।';
-  deadline.textContent='এই অ্যাকাউন্ট দিয়ে অর্ডার করা যাবে না।';
- }else{
-  const until=new Date(new Date(p.created_at).getTime()+48*60*60*1000),left=until.getTime()-Date.now();
-  status.textContent='অ্যাকাউন্ট Pending Approval — Admin যাচাই করছেন।';
-  deadline.textContent=left>0?'অস্থায়ী অর্ডারের সময় বাকি: '+Math.floor(left/3600000)+' ঘণ্টা '+Math.floor(left%3600000/60000)+' মিনিট। শেষ সময়: '+until.toLocaleString('bn-BD'):'৪৮ ঘণ্টার অস্থায়ী সময় শেষ। Admin অনুমোদন করলে আবার অর্ডার করতে পারবেন।';
- }
 }
-document.getElementById('retryAccount').addEventListener('click',()=>loadAccount().catch(e=>msg.textContent='লোড করা যায়নি: '+e.message));
 document.getElementById('signOut').addEventListener('click',async()=>{if(!db)return;const {error}=await db.auth.signOut();if(error){msg.textContent='লগআউট করা যায়নি। আবার চেষ্টা করুন।';return}location.href='login.html'});
-loadAccount().catch(e=>msg.textContent='অ্যাকাউন্ট লোড করা যায়নি: '+e.message);
+loadAccount();
 </script></body></html>
