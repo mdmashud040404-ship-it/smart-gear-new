@@ -40,9 +40,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
 <button class="pick" data-game="kidscolor" data-cat="kids puzzle"><span class="emoji">🧸</span><b>Kids Color Match</b><small>Color matching</small></button>
 
 </div>
-<section class="gamebox"><div class="gamehead"><h2 id="gameTitle">🚇 Metro Dash Runner</h2><div class="score" id="score">স্কোর: 0</div></div><div class="stage"><div id="threeStage" class="hidden" style="width:100%;max-width:720px;height:clamp(260px,58vw,430px);border-radius:13px;overflow:hidden;background:linear-gradient(#071a35,#020814)"></div><canvas id="board" width="420" height="300"></canvas><div id="memory" class="memory hidden"></div><div id="ttt" class="ttt hidden"></div><div id="grid2048" class="grid2048 hidden"></div></div>
-<div class="controls" id="controls"><button class="btn alt" data-dir="up">▲</button><button class="btn alt" data-dir="left">◀</button><button class="btn alt" data-dir="down">▼</button><button class="btn alt" data-dir="right">▶</button></div>
-<div class="controls" style="margin-top:12px"><button class="btn" id="start">▶ শুরু / আবার খেলুন</button><button class="btn alt" id="pause">Ⅱ বিরতি</button></div><p class="hint" id="hint">তীর চিহ্ন বা নিচের বোতাম দিয়ে সাপ চালান।</p></section>
 <section class="website-section" aria-label="Gaming websites">
   <div class="website-heading"><h2>🌐 গেমিং ওয়েবসাইট</h2><small>১৬টি সাইট</small></div>
   <input class="website-search" id="websiteSearch" type="search" placeholder="ওয়েবসাইটের নাম লিখে খুঁজুন..." aria-label="ওয়েবসাইট খুঁজুন">
@@ -65,6 +62,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opa
     <article class="website-card" data-search="jigsaw planet"><strong>Jigsaw Planet</strong><span>জিগস পাজল</span><a href="https://www.jigsawplanet.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
   </div>
 </section>
+<section class="gamebox"><div class="gamehead"><h2 id="gameTitle">🚇 Metro Dash Runner</h2><div class="score" id="score">স্কোর: 0</div></div><div class="stage"><div id="threeStage" class="hidden" style="width:100%;max-width:720px;height:clamp(260px,58vw,430px);border-radius:13px;overflow:hidden;background:linear-gradient(#071a35,#020814)"></div><canvas id="board" width="420" height="300"></canvas><div id="memory" class="memory hidden"></div><div id="ttt" class="ttt hidden"></div><div id="grid2048" class="grid2048 hidden"></div></div>
+<div class="controls" id="controls"><button class="btn alt" data-dir="up">▲</button><button class="btn alt" data-dir="left">◀</button><button class="btn alt" data-dir="down">▼</button><button class="btn alt" data-dir="right">▶</button></div>
+<div class="controls" style="margin-top:12px"><button class="btn" id="start">▶ শুরু / আবার খেলুন</button><button class="btn alt" id="pause">Ⅱ বিরতি</button></div><p class="hint" id="hint">তীর চিহ্ন বা নিচের বোতাম দিয়ে সাপ চালান।</p></section>
+
 <div class="footer">SMART GEAR GAME ZONE · NEW GAME COLLECTION · 12 GAMES · ফ্রি গেম</div></div>
 <script>
 const $=s=>document.querySelector(s),canvas=$('#board'),ctx=canvas.getContext('2d');let game='subway',timer=null,score=0,snake=[],dir={x:1,y:0},nextDir=dir,food,carX=1,obstacles=[],frame=0,opened=[],matched=0,turn='X',cells=[],tiles=[],ball={x:210,y:150,vx:3,vy:2},paddle=130,bricks=[],catchX=200,stars=[],paused=false;
