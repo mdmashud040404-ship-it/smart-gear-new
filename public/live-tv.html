@@ -1285,3 +1285,35 @@ html body.sg-live-tv-theme .sg-tv-mode-switch:not([hidden]){
 
 </body>
 </html>
+
+
+<style id="sg-public-tv-black-screen-fix">
+/* Fix: the Torongo iframe was fixed over the whole Public TV page and could
+   show a blank/blocked frame, hiding the working channel player underneath. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoShell{
+  display:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+  position:fixed!important;inset:0!important;z-index:9998!important;
+  display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  max-width:none!important;margin:0!important;padding:62px 12px 24px!important;
+  box-sizing:border-box!important;background:#031323!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-player{
+  display:block!important;position:relative!important;width:100%!important;
+  max-width:1200px!important;margin:0 auto 12px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicVideo{
+  display:block!important;width:100%!important;max-height:62vh!important;
+  min-height:180px!important;aspect-ratio:16/9!important;background:#000!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels{
+  display:grid!important;position:relative!important;
+  width:100%!important;max-width:1200px!important;margin:12px auto 20px!important;
+  padding-bottom:20px!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTvBackPublic{
+  position:fixed!important;top:10px!important;left:10px!important;z-index:10001!important;
+}
+</style>
