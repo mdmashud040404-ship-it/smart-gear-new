@@ -1317,3 +1317,38 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTvBackPublic{
   position:fixed!important;top:10px!important;left:10px!important;z-index:10001!important;
 }
 </style>
+
+
+<style id="sg-public-tv-black-screen-fix-v2">
+/* The Torongo container uses a class, not the assumed ID. Hide the blank embed
+   and expose the native public-channel player and its controls. */
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-torongo-shell,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgTorongoFrame{
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:fixed!important;inset:0!important;z-index:9998!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  max-width:none!important;min-height:0!important;margin:0!important;
+  padding:62px 12px 24px!important;box-sizing:border-box!important;
+  overflow-y:auto!important;overflow-x:hidden!important;background:#031323!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-player,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicCategoryChips{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:2!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels{
+  display:grid!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicVideo{
+  display:block!important;width:100%!important;max-width:1200px!important;
+  max-height:62vh!important;min-height:180px!important;aspect-ratio:16/9!important;
+  margin:0 auto!important;background:#000!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTvBackPublic{
+  display:block!important;position:fixed!important;top:10px!important;left:10px!important;z-index:10001!important;
+}
+</style>
