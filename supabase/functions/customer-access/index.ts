@@ -69,10 +69,9 @@ Deno.serve(async (req) => {
     }
 
     if (action === "guest_order") {
-      const requestId = String(body.request_id || ""), phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
-      if (!requestId || !validPhone(phone) || !validEmail(email)) return json({ error: "রেজিস্ট্রেশন, মোবাইল ও Gmail যাচাই করুন।" }, 400);
-      const { data: access, error: accessError } = await admin.from("customer_access_requests").select("id,mobile_number,email,status,created_at,request_type").eq("id", requestId).maybeSingle();
-      if (accessError || !access || access.request_type !== "registration" || access.mobile_number !== phone || access.email.toLowerCase() !== email || !["pending", "approved"].includes(access.status) || Date.now() - new Date(access.created_at).getTime() > 48 * 60 * 60 * 1000) return json({ error: "রেজিস্ট্রেশনের ৪৮ ঘণ্টার অর্ডার-সুযোগ পাওয়া যায়নি। আগে Admin-এর অনুমোদন নিন।" }, 403);
+      const phone = normPhone(body.phone);
+      const email = String(body.email || "").trim().toLowerCase();
+      if (!validPhone(phone)) return json({ error: "সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।" }, 400);
       const name = String(body.customer_name || "").trim().slice(0, 120);
       const address = String(body.address || "").trim().slice(0, 600);
       const district = String(body.district || "").trim();
@@ -112,7 +111,7 @@ Deno.serve(async (req) => {
       const delivery = Math.max(0, deliveryBase - deliveryDiscount);
       const total = Math.max(0, subtotal - couponDiscount) + delivery;
       const { data: order, error: orderError } = await admin.from("orders").insert({
-        customer_id: null, customer_email: email, guest_request_id: requestId, customer_name: name, phone, address,
+        customer_id: null, ...(validEmail(email) ? { customer_email: email } : {}), customer_name: name, phone, address,
         items: orderItems, total, delivery_charge: delivery, payment_method: method, delivery_discount: deliveryDiscount,
         ...(coupon ? { coupon_code: coupon.code, coupon_discount: couponDiscount } : {})
       }).select("id,order_number").single();
