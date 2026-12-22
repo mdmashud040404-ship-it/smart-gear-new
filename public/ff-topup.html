@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Fire Diamond Top-Up | SMART GEAR</title><link rel="stylesheet" href="style.css"><style>
+.ff-wrap{max-width:850px;margin:24px auto;padding:16px}.ff-card{background:#fff;border:1px solid #e4eaf0;border-radius:16px;padding:18px;margin:14px 0}.ff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.ff-package{border:1px solid #dce5ec;border-radius:12px;padding:14px;text-align:center;cursor:pointer;background:#fff}.ff-package.selected{border:2px solid #087f70;background:#effaf7}.ff-package strong{display:block;font-size:20px}.ff-field{display:block;width:100%;padding:12px;border:1px solid #d9e1e8;border-radius:9px;font:inherit;margin:7px 0 13px}.ff-submit{width:100%;padding:13px;background:#087f70;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:800}.ff-note{background:#f1f7fb;border-radius:10px;padding:12px;font-size:14px}.ff-muted{color:#687386;font-size:13px}
+</style></head><body><header class="top"><a class="brand" href="/">SMART GEAR</a><a href="/">হোম</a><a href="/account.html">আমার অ্যাকাউন্ট</a></header>
+<main class="ff-wrap"><h1>💎 Free Fire Diamond Top-Up</h1><p class="ff-muted">শুধুমাত্র Free Fire UID দিয়ে ম্যানুয়ালি টপ-আপ করা হবে।</p>
+<section class="ff-card"><h2>১. প্যাকেজ বাছাই করুন</h2><div id="ffPackages" class="ff-grid">প্যাকেজ লোড হচ্ছে...</div><p id="ffPackageMsg" class="ff-muted"></p></section>
+<section class="ff-card"><h2>২. অর্ডারের তথ্য</h2><form id="ffForm"><label>Free Fire UID<input class="ff-field" id="ffUid" inputmode="numeric" pattern="[0-9]{5,20}" maxlength="20" required placeholder="আপনার Free Fire UID"></label>
+<label>পেমেন্ট মাধ্যম<select class="ff-field" id="ffMethod" required><option value="">বাছাই করুন</option><option value="bkash">bKash</option><option value="nagad">Nagad</option></select></label>
+<div id="ffPayInfo" class="ff-note">পেমেন্ট নম্বর জানতে SMART GEAR-এর প্রকাশিত পেমেন্ট নির্দেশনা দেখুন। টাকা পাঠানোর পর TrxID দিন।</div>
+<label>যে নম্বর থেকে টাকা পাঠিয়েছেন<input class="ff-field" id="ffSender" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" required></label>
+<label>Transaction ID (TrxID)<input class="ff-field" id="ffTrx" maxlength="120" required placeholder="পেমেন্টের TrxID"></label>
+<button class="ff-submit" type="submit" id="ffSubmit">অর্ডার জমা দিন</button><p id="ffMsg" role="status"></p></form></section>
+<section class="ff-card"><h3>অর্ডার কীভাবে সম্পন্ন হবে?</h3><p class="ff-muted">অর্ডার জমা হলে Admin আপনার পেমেন্ট যাচাই করবেন। এরপর আপনার দেওয়া UID-তে ম্যানুয়ালি Diamond পাঠানো হবে। ভুল UID দিলে সমস্যা হতে পারে—জমা দেওয়ার আগে UID মিলিয়ে নিন।</p></section>
+</main><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ff-topup.js"></script></body></html>
