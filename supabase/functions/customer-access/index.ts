@@ -149,6 +149,16 @@ Deno.serve(async (req) => {
       return json({ session: verified.session, message: "Login Successful" });
     }
 
+    if (action === "guest_orders") {
+      const requestId = String(body.request_id || ""), phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
+      if (!requestId || !validPhone(phone) || !validEmail(email)) return json({ error: "অর্ডার দেখার তথ্য সঠিক নয়।" }, 400);
+      const { data: access } = await admin.from("customer_access_requests").select("id,mobile_number,email,request_type").eq("id", requestId).maybeSingle();
+      if (!access || access.request_type !== "registration" || access.mobile_number !== phone || access.email.toLowerCase() !== email) return json({ error: "কাস্টমার যাচাই করা যায়নি।" }, 403);
+      const { data: orders, error } = await admin.from("orders").select("id,order_number,customer_name,phone,address,items,total,payment_method,payment_status,transaction_id,status,created_at,confirmed_at").eq("guest_request_id", requestId).order("created_at", { ascending: false }).limit(100);
+      if (error) throw error;
+      return json({ orders: orders || [] });
+    }
+
     const owner = await ownerFrom(req);
     if (!owner) return json({ error: "শুধু Owner Admin এই কাজ করতে পারবেন।" }, 403);
 
