@@ -24,7 +24,7 @@ let locationData=null;async function loadLocations(){const district=document.get
 document.getElementById('district').addEventListener('change',()=>{const chosen=locationData?.divisions.flatMap(d=>d.districts).find(d=>d.id===document.getElementById('district').value);const u=document.getElementById('upazila');u.innerHTML='<option value="">উপজেলা / থানা নির্বাচন করুন</option>'+(chosen?.upazilas||[]).map(x=>'<option value="'+x.id+'">'+x.bn+' ('+x.en+')</option>').join('');u.disabled=!chosen;const inside=document.getElementById('district').selectedOptions[0]?.dataset.zone==='inside';document.getElementById('deliveryHint').textContent=inside?'চট্টগ্রাম জেলা: ডেলিভারি চার্জ ৳৮০':'অন্যান্য জেলা: ডেলিভারি চার্জ ৳১৫০';totals()});
 document.getElementById('mapSearch').addEventListener('click',()=>{const d=document.getElementById('district').selectedOptions[0]?.textContent||'',u=document.getElementById('upazila').selectedOptions[0]?.textContent||'',a=document.getElementById('areaName').value.trim();const q=[a,u,d,'Bangladesh'].filter(Boolean).join(', ');window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),'_blank','noopener')});
 document.getElementById('placeOrder').addEventListener('click',async()=>{
- const msg=document.getElementById('message'),btn=document.getElementById('placeOrder');
+ const msg=document.getElementById('message'),btn=document.getElementById('placeOrder'),waWindow=window.open('about:blank','_blank');
  if(!db){msg.textContent='Supabase সংযোগ নেই।';return}
  const {data:{session}}=await db.auth.getSession();
  let guestRequest=null;
@@ -53,7 +53,7 @@ document.getElementById('placeOrder').addEventListener('click',async()=>{
  const paymentLabel=method==='cod'?'Cash on Delivery':method==='nagad_manual'?'Nagad Manual':method==='bkash_manual'?'bKash Manual':method;
  const paymentState=method==='cod'?'Cash on Delivery — পেমেন্ট ডেলিভারির সময়':'পেমেন্ট হয়নি — Transaction ID (TrxID) এখনো জমা হয়নি';
  const waText=['SMART GEAR — নতুন অর্ডার','অর্ডার ID: SG-'+String(data.order_number).padStart(8,'0'),'Name: '+name,'Number: '+displayPhone,'','Product:',itemLines,'','Address: '+address,'Payment: '+paymentLabel,'Payment Status: '+paymentState,'পণ্যের দাম: '+money(payableSubtotal),'Coupon: '+(appliedCoupon?appliedCoupon.code+' (-'+money(couponDiscount)+')':'নেই'),'Delivery Charge: '+money(delivery),'Total Amount: '+money(total)].join('\n');
- const waWindow=window.open('about:blank','_blank');if(waWindow)waWindow.location.href='https://wa.me/8801854673321?text='+encodeURIComponent(waText);
+ if(waWindow)waWindow.location.href='https://wa.me/8801854673321?text='+encodeURIComponent(waText);
  if(method==='cod'){location.href='/orders.html?new='+encodeURIComponent(data.id)}
  else{location.href='/payment.html?order='+encodeURIComponent(data.id)+'&amount='+total+'&subtotal='+payableSubtotal+'&shipping='+delivery+'&zone='+(document.getElementById('district').selectedOptions[0]?.dataset.zone||'outside')+'&method='+method}
 });
