@@ -1,63 +1,17 @@
-const c=window.SG_CONFIG;
-const client=window.supabase&&c&&c.SUPABASE_URL&&!c.SUPABASE_URL.includes('YOUR-')?window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY):null;
+const cfg=window.SG_CONFIG||{};
+const client=window.supabase&&cfg.SUPABASE_URL?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
 const msg=document.getElementById('msg');
-const nextUrl=()=>{const n=new URLSearchParams(location.search).get('next');return n&&/^[a-z0-9_-]+\.html$/i.test(n)&&n!=='admin.html'?'/'+n:'/'};
-function show(t){if(msg)msg.textContent=t}
-function normalizePhone(v){let n=v.replace(/[\s()-]/g,'');if(n.startsWith('01'))n='+88'+n;else if(n.startsWith('8801'))n='+'+n;return n}
-if(client){
-  client.auth.onAuthStateChange((event,session)=>{
-    // Only redirect after an OAuth provider returns to this page.
-    // Do not redirect merely because an existing session is restored.
-    if(session&&location.pathname.endsWith('/login.html')){
-      const hasOAuthCode=new URLSearchParams(location.search).has('code')||location.hash.includes('access_token');
-      if(hasOAuthCode)location.replace(nextUrl());
-    }
-  });
-}
-async function act(kind){
-  if(!client){show('Supabase সেটআপ পাওয়া যায়নি।');return}
-  const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
-  if(!email||password.length<8){show('সঠিক ইমেইল ও কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দাও।');return}
-  try{
-    const r=kind==='login'?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/login.html'}});
-    show(r.error?r.error.message:'সফল! ইমেইল যাচাই প্রয়োজন হতে পারে।');
-    if(!r.error&&kind==='login')location.href=nextUrl();
-  }catch(e){show('সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করো।')}
-}
-async function oauth(provider){
-  if(!client){show('Supabase সেটআপ পাওয়া যায়নি।');return}
-  show(provider==='google'?'Google-এ সংযোগ করা হচ্ছে...':'Facebook-এ সংযোগ করা হচ্ছে...');
-  try{const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+'/login.html'}});if(error)show('লগইন চালু হয়নি: '+error.message)}
-  catch(e){show('লগইন সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করো।')}
-}
-document.getElementById('googleLogin').onclick=()=>oauth('google');
-document.getElementById('facebookLogin').onclick=()=>oauth('facebook');
-document.getElementById('sendOtp').onclick=async()=>{
-  if(!client){show('Supabase সেটআপ পাওয়া যায়নি।');return}
-  const phone=normalizePhone(document.getElementById('phone').value);
-  if(!/^\+8801[3-9]\d{8}$/.test(phone)){show('বাংলাদেশের সঠিক নম্বর লিখুন, যেমন +8801XXXXXXXXX');return}
-  show('WhatsApp-এ OTP পাঠানো হচ্ছে...');
-  try{
-    const {error}=await client.auth.signInWithOtp({phone,options:{channel:'whatsapp',shouldCreateUser:true}});
-    if(error)show('OTP পাঠানো যায়নি: '+error.message);
-    else{show('WhatsApp-এ OTP পাঠানো হয়েছে।');document.getElementById('otpBox').hidden=false}
-  }catch(e){show('OTP পাঠাতে সংযোগে সমস্যা হয়েছে।')}
-};
-document.getElementById('verifyOtp').onclick=async()=>{
-  if(!client){show('Supabase সেটআপ পাওয়া যায়নি।');return}
-  const phone=normalizePhone(document.getElementById('phone').value),token=document.getElementById('otp').value.trim();
-  if(!/^\+8801[3-9]\d{8}$/.test(phone)){show('আগে সঠিক WhatsApp নম্বর লিখুন।');return}
-  if(!/^\d{6}$/.test(token)){show('৬ সংখ্যার OTP লিখুন।');return}
-  show('OTP যাচাই করা হচ্ছে...');
-  try{const {error}=await client.auth.verifyOtp({phone,token,type:'sms'});if(error)show('OTP যাচাই হয়নি: '+error.message);else location.replace(nextUrl())}
-  catch(e){show('OTP যাচাই করতে সংযোগে সমস্যা হয়েছে।')}
-};
-document.getElementById('login').onclick=()=>act('login');
-document.getElementById('signup').onclick=()=>act('signup');
-document.getElementById('forgot').onclick=async()=>{
-  if(!client){show('Supabase সেটআপ পাওয়া যায়নি।');return}
-  const email=document.getElementById('email').value.trim();
-  if(!email){show('আগে ইমেইল ঘরে অ্যাকাউন্টের ইমেইল লেখো।');return}
-  try{const r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/update-password.html'});if(r.error){const detail=String(r.error.message||'').toLowerCase();show(detail.includes('rate limit')||detail.includes('email rate')?'Supabase ইমেইল পাঠানোর সীমা শেষ হয়েছে। কিছুক্ষণ অপেক্ষা করুন; বারবার চেষ্টা করবেন না। স্থায়ী সমাধানের জন্য Supabase Auth-এ নিজের SMTP ইমেইল সার্ভার সেটআপ প্রয়োজন।':'রিকভারি ইমেইল পাঠানো যায়নি: '+r.error.message)}else show('পাসওয়ার্ড পরিবর্তনের লিংক পাঠানো হয়েছে। Inbox ও Spam ফোল্ডার দেখুন।')}
-  catch(e){show('রিকভারি ইমেইল পাঠাতে সমস্যা হয়েছে।')}
-};
+const nextUrl=()=>{const n=new URLSearchParams(location.search).get('next');return n&&/^[a-z0-9_-]+\\.html$/i.test(n)&&n!=='admin.html'?'/'+n:'/'};
+const show=t=>{if(msg)msg.textContent=t};
+const normPhone=v=>{let p=String(v||'').replace(/\\D/g,'');if(p.startsWith('8801'))p='0'+p.slice(3);return p};
+async function call(action,body={}){if(!client)throw new Error('Supabase সংযোগ পাওয়া যায়নি।');const {data,error}=await client.functions.invoke('customer-access',{body:{action,...body}});if(error)throw new Error(data?.error||error.message||'অনুরোধ সম্পন্ন হয়নি।');if(data?.error)throw new Error(data.error);return data}
+function switchTab(which){const reg=which==='register';document.getElementById('registerPanel').hidden=!reg;document.getElementById('devicePanel').hidden=reg;document.getElementById('registerTab').classList.toggle('active',reg);document.getElementById('deviceTab').classList.toggle('active',!reg);show('')}
+document.getElementById('registerTab').onclick=()=>switchTab('register');
+document.getElementById('deviceTab').onclick=()=>switchTab('device');
+document.getElementById('registerButton').onclick=async()=>{const phone=normPhone(document.getElementById('registerPhone').value),email=document.getElementById('registerEmail').value.trim().toLowerCase();if(!/^01[3-9]\\d{8}$/.test(phone)||!/^\\S+@gmail\\.com$/i.test(email)){show('সঠিক বাংলাদেশি মোবাইল নম্বর ও Gmail লিখুন।');return}const b=document.getElementById('registerButton');b.disabled=true;show('রেজিস্ট্রেশন আবেদন জমা হচ্ছে...');try{const r=await call('register',{phone,email});localStorage.setItem('sg_customer_request',JSON.stringify({request_id:r.request_id,phone,email,created_at:Date.now()}));show(r.message||'রেজিস্ট্রেশন আবেদন জমা হয়েছে।')}catch(e){show(e.message)}finally{b.disabled=false}};
+document.getElementById('requestLogin').onclick=async()=>{const phone=normPhone(document.getElementById('devicePhone').value),email=document.getElementById('deviceEmail').value.trim().toLowerCase();if(!/^01[3-9]\\d{8}$/.test(phone)||!/^\\S+@gmail\\.com$/i.test(email)){show('সঠিক বাংলাদেশি মোবাইল নম্বর ও Gmail লিখুন।');return}const b=document.getElementById('requestLogin');b.disabled=true;show('লগইন যাচাই হচ্ছে...');try{const r=await call('device_request',{phone,email});localStorage.setItem('sg_device_login',JSON.stringify({request_id:r.request_id,phone,email}));document.getElementById('codePanel').hidden=false;show(r.message||'লগইন যাচাই হচ্ছে...')}catch(e){show(e.message)}finally{b.disabled=false}};
+document.getElementById('verifyCode').onclick=async()=>{let req;try{req=JSON.parse(localStorage.getItem('sg_device_login')||'null')}catch{}const code=document.getElementById('loginCode').value.trim();if(!req?.request_id||!/^\\d{6,8}$/.test(code)){show('৬/৮ সংখ্যার কোড লিখুন।');return}const b=document.getElementById('verifyCode');b.disabled=true;show('কোড যাচাই হচ্ছে...');try{const r=await call('verify_code',{request_id:req.request_id,phone:req.phone,email:req.email,code});const {error}=await client.auth.setSession({access_token:r.session.access_token,refresh_token:r.session.refresh_token});if(error)throw error;localStorage.removeItem('sg_device_login');show('Login Successful');location.replace(nextUrl())}catch(e){show(e.message)}finally{b.disabled=false}};
+document.getElementById('ownerLogin').onclick=async()=>{if(!client){show('Supabase সংযোগ পাওয়া যায়নি。');return}const email=document.getElementById('ownerEmail').value.trim(),password=document.getElementById('ownerPassword').value;if(!email||!password){show('Owner ইমেইল ও পাসওয়ার্ড লিখুন।');return}const b=document.getElementById('ownerLogin');b.disabled=true;show('Owner অনুমতি যাচাই হচ্ছে...');try{const {error}=await client.auth.signInWithPassword({email,password});if(error)throw error;location.replace(nextUrl())}catch(e){show('Owner লগইন হয়নি: '+e.message)}finally{b.disabled=false}};
+async function oauth(provider){if(!client){show('Supabase সংযোগ পাওয়া যায়নি।');return}show('Owner লগইন চালু হচ্ছে...');const {error}=await client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+'/login.html'}});if(error)show(error.message)}
+document.getElementById('googleLogin').onclick=()=>oauth('google');document.getElementById('facebookLogin').onclick=()=>oauth('facebook');
+if(new URLSearchParams(location.search).has('code')||location.hash.includes('access_token')){client?.auth.getSession().then(({data})=>{if(data.session)location.replace(nextUrl())})}
