@@ -35,6 +35,7 @@ document.getElementById('placeOrder').addEventListener('click',async()=>{
  const result=await db.functions.invoke('customer-access',{body:{action:'guest_order',phone,customer_name:name,address,district,payment_method:method,items:[...counts.entries()].map(([product_id,quantity])=>({product_id,quantity})),coupon_code:appliedCoupon?.code||null}});
  if(result.error||result.data?.error){msg.textContent='অর্ডার হয়নি: '+(result.data?.error||result.error?.message||'সার্ভার ত্রুটি');btn.disabled=false;return}
  const data=result.data;const total=Number(data.total),payableSubtotal=Number(data.subtotal),delivery=Number(data.delivery);
+ localStorage.setItem('sg_last_order',JSON.stringify({order_id:data.id,phone}));
  localStorage.removeItem('sg_cart');
  const itemLines=items.map(x=>'• '+x.name+' × '+x.quantity+' = '+money(x.unit_price*x.quantity)+(x.free_quantity?' + '+x.free_quantity+'টি ফ্রি':'')+(x.free_delivery?' (ফ্রি ডেলিভারি)':'')).join('\n');
  const displayPhone=String(phone).replace(/[^0-9]/g,'');
