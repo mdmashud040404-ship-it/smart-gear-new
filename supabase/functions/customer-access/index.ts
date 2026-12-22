@@ -127,6 +127,28 @@ Deno.serve(async (req) => {
       return json({ id: order.id, order_number: order.order_number, total, subtotal: Math.max(0, subtotal - couponDiscount), delivery, message: "অর্ডার সফলভাবে গ্রহণ করা হয়েছে।" });
     }
 
+    if (action === "verify_code") {
+      const id = String(body.request_id || ""), code = digits(body.code), phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
+      if (!id || !/^\\d{6,8}$/.test(code) || !validPhone(phone) || !validEmail(email)) return json({ error: "মোবাইল, Gmail ও সঠিক ৬/৮ সংখ্যার কোড দিন।" }, 400);
+      const { data: request, error } = await admin.from("customer_access_requests").select("*").eq("id", id).eq("request_type", "device_login").eq("status", "code_sent").maybeSingle();
+      if (error || !request || request.mobile_number !== phone || request.email.toLowerCase() !== email) return json({ error: "লগইন যাচাইয়ের অনুরোধ মেলেনি।" }, 403);
+      if (!request.code_expires_at || new Date(request.code_expires_at).getTime() < Date.now()) return json({ error: "কোডের মেয়াদ শেষ। নতুন কোডের অনুরোধ করুন।" }, 410);
+      if (Number(request.code_attempts || 0) >= 5) return json({ error: "অনেকবার ভুল কোড দেওয়া হয়েছে। Admin-এর কাছে নতুন কোড চান।" }, 429);
+      const expected = await hashCode(id, code);
+      if (expected !== request.verification_code_hash) {
+        await admin.from("customer_access_requests").update({ code_attempts: Number(request.code_attempts || 0) + 1 }).eq("id", id);
+        return json({ error: "কোডটি সঠিক নয়। আবার চেষ্টা করুন।" }, 400);
+      }
+      const user = await findUser(email);
+      if (!user || normPhone(user.user_metadata?.mobile_number || user.phone) !== phone) return json({ error: "কাস্টমার অ্যাকাউন্ট যাচাই করা যায়নি।" }, 403);
+      const { data: link, error: linkError } = await admin.auth.admin.generateLink({ type: "magiclink", email });
+      if (linkError || !link?.properties?.hashed_token) throw linkError || new Error("Login link could not be created");
+      const { data: verified, error: verifyError } = await publicClient.auth.verifyOtp({ token_hash: link.properties.hashed_token, type: "magiclink" });
+      if (verifyError || !verified.session) throw verifyError || new Error("Login session could not be created");
+      await admin.from("customer_access_requests").update({ status: "approved", verification_code_hash: null, reviewed_at: new Date().toISOString() }).eq("id", id);
+      return json({ session: verified.session, message: "Login Successful" });
+    }
+
     const owner = await ownerFrom(req);
     if (!owner) return json({ error: "শুধু Owner Admin এই কাজ করতে পারবেন।" }, 403);
 
