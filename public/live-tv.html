@@ -1352,3 +1352,40 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTvBackPublic{
   display:block!important;position:fixed!important;top:10px!important;left:10px!important;z-index:10001!important;
 }
 </style>
+
+
+<!-- sg-public-tv-torongo-restore-v1: restore TorongoPlus above the native free-channel fallback -->
+<style id="sg-public-tv-torongo-restore-v1">
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;inset:auto!important;z-index:5!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ max-width:1200px!important;margin:0 auto 14px!important;padding:10px!important;
+ overflow:hidden!important;box-sizing:border-box!important;
+ border:1px solid #43dcca!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#08233c,#075b61)!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel>.sg-torongo-shell .sg-torongo-head{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;inset:auto!important;z-index:1!important;
+ width:100%!important;height:350px!important;min-height:350px!important;
+ max-height:350px!important;max-width:none!important;margin:0!important;
+ border:1px solid #5ce9d5!important;border-radius:10px!important;
+ background:#000!important;pointer-events:auto!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel .sg-public-player,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels,
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicCategoryChips{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:2!important;
+}
+html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannels{display:grid!important;}
+@media(min-width:700px){
+ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgTorongoFrame{
+  height:390px!important;min-height:390px!important;max-height:390px!important;
+ }
+}
+</style>
