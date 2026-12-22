@@ -366,7 +366,7 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
   <button type="button" class="sg-tv-back" id="sgTvBackPublic" aria-label="টিভি মেনুতে ফিরে যান" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button>
   <div id="sgPublicSpeedIndicator" class="sg-wifi-speed-indicator" role="status" aria-live="polite" title="লাইভ ইন্টারনেট ডাউনলোড স্পিড"><span class="sg-wifi-speed-icon" aria-hidden="true">◉</span><span class="sg-wifi-speed-copy"><strong id="sgPublicSpeedLabel">নেটওয়ার্ক দেখা হচ্ছে</strong><small id="sgPublicSpeedValue">স্পিড তথ্য লোড হচ্ছে</small></span></div>
   <section class="sg-torongo-shell" id="sgTorongoShell" aria-label="TorongoPlus TV">
-   <div class="sg-torongo-head"><div><strong>SMART GEAR IP TV</strong></div></div>
+   <div class="sg-torongo-head"><div><strong>SMART GEAR IP TV</strong></div><button type="button" id="sgExternalRotate" aria-pressed="false" style="border:1px solid #8ffff0;border-radius:999px;padding:9px 14px;background:#073c4a;color:#eafffb;font-weight:800;cursor:pointer">⟳ Rotate Screen</button></div>
    <iframe id="sgTorongoFrame" class="sg-torongo-frame" data-src="https://torongoplus.vercel.app/" title="TorongoPlus TV" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
   </section>
   <div class="sg-public-tv-intro" style="margin:14px 0 16px;text-align:center"><strong>🌐 SMART GEAR PUBLIC TV</strong></div>
@@ -1389,3 +1389,39 @@ html body.sg-live-tv-theme.sg-torongo-fullscreen #sgPublicPanel #sgPublicChannel
  }
 }
 </style>
+
+<style id="sg-torongo-parent-rotate-fix">
+/* Optional in-page rotation control; does not alter browser or site settings. */
+html body.sg-live-tv-theme.sg-torongo-screen-rotated #sgPublicPanel #sgTorongoShell{
+  overflow:visible!important;
+}
+html body.sg-live-tv-theme.sg-torongo-screen-rotated #sgPublicPanel #sgTorongoFrame{
+  position:fixed!important;
+  left:50%!important;top:50%!important;
+  width:100dvh!important;height:100vw!important;
+  min-height:0!important;max-height:none!important;
+  margin:0!important;z-index:10020!important;
+  transform:translate(-50%,-50%) rotate(90deg)!important;
+  transform-origin:center center!important;
+  border-radius:0!important;
+}
+html body.sg-live-tv-theme.sg-torongo-screen-rotated #sgPublicPanel #sgExternalRotate{
+  position:fixed!important;top:12px!important;right:12px!important;z-index:10030!important;
+}
+</style>
+<script id="sg-torongo-parent-rotate-fix-js">
+(()=> {
+ const button=document.getElementById('sgExternalRotate');
+ const frame=document.getElementById('sgTorongoFrame');
+ if(!button||!frame||button.dataset.rotateReady)return;
+ button.dataset.rotateReady='1';
+ const setRotated=(on)=>{
+  document.body.classList.toggle('sg-torongo-screen-rotated',on);
+  button.setAttribute('aria-pressed',String(on));
+  button.textContent=on?'⤺ ফিরিয়ে আনুন':'⟳ Rotate Screen';
+ };
+ button.addEventListener('click',()=>setRotated(!document.body.classList.contains('sg-torongo-screen-rotated')));
+ document.getElementById('sgTvBackPublic')?.addEventListener('click',()=>setRotated(false));
+ window.addEventListener('keydown',e=>{if(e.key==='Escape')setRotated(false);});
+})();
+</script>
