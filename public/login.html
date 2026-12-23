@@ -1,62 +1,20 @@
 <!doctype html>
-<html lang="bn">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#075f55">
-  <title>লগইন | SMART GEAR</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body class="login-page">
-  <main class="login-wrap">
-    <a class="login-brand" href="/" aria-label="SMART GEAR হোম">
-      <span class="login-brand-mark">SG</span>
-      <span>SMART GEAR</span>
-    </a>
-    <section class="login-card" aria-labelledby="loginTitle">
-      <div class="login-welcome">
-        <span class="login-kicker">WELCOME BACK</span>
-        <h1 id="loginTitle">আপনার অ্যাকাউন্টে লগইন করুন</h1>
-        <p>সহজে ও নিরাপদে কেনাকাটা চালিয়ে যেতে লগইন করুন।</p>
-      </div>
-
-      <div class="auth-providers">
-        <button id="googleLogin" type="button" class="auth-google"><span class="provider-symbol">G</span><span>Google দিয়ে চালিয়ে যান</span></button>
-        <button id="facebookLogin" type="button" class="auth-facebook"><span class="provider-symbol">f</span><span>Facebook দিয়ে চালিয়ে যান</span></button>
-      </div>
-
-      <div class="auth-divider"><span>অথবা WhatsApp নম্বর দিয়ে</span></div>
-
-      <div class="phone-login">
-        <label for="phone">WhatsApp নম্বর</label>
-        <input id="phone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
-        <button id="sendOtp" type="button">WhatsApp-এ OTP পাঠান</button>
-      </div>
-
-      <div id="otpBox" class="otp-box" hidden>
-        <label for="otp">৬ সংখ্যার OTP</label>
-        <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="৬ সংখ্যার কোড লিখুন">
-        <button id="verifyOtp" type="button">OTP যাচাই করে লগইন</button>
-      </div>
-
-      <details class="email-login">
-        <summary>ইমেইল ও পাসওয়ার্ড দিয়ে লগইন</summary>
-        <label for="email">ইমেইল</label>
-        <input id="email" type="email" placeholder="আপনার ইমেইল" autocomplete="email">
-        <label for="password">পাসওয়ার্ড</label>
-        <input id="password" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
-        <button id="login" type="button">লগইন</button>
-        <button id="signup" type="button" class="email-secondary">নতুন অ্যাকাউন্ট তৈরি</button>
-        <button id="forgot" type="button" class="email-link">পাসওয়ার্ড ভুলে গেছেন?</button>
-      </details>
-
-      <p id="msg" class="login-message muted" role="status" aria-live="polite"></p>
-      <p class="login-footnote">লগইন করতে সমস্যা হলে পরে আবার চেষ্টা করুন।</p>
-    </section>
-    <a class="login-home" href="/">← হোমপেজে ফিরে যান</a>
-  </main>
-  <script src="config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth.js"></script>
-</body>
-</html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#075f55"><title>কাস্টমার অ্যাকাউন্ট | SMART GEAR</title><link rel="stylesheet" href="/style.css">
+<style>
+.sg-auth-wrap{max-width:560px;margin:24px auto;padding:12px}.sg-auth-card{background:#fff;border:1px solid #dce5e8;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 28px #102a3a0b}.sg-auth-card h2{margin:0 0 8px;font-size:19px}.sg-auth-card p{color:#65727c;font-size:13px;line-height:1.6}.sg-auth-card label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}.sg-auth-card input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cfd9df;border-radius:9px;font:inherit}.sg-auth-card button{width:100%;padding:12px;border:0;border-radius:9px;background:#087e6d;color:white;font-weight:700;margin-top:12px}.sg-auth-card button:disabled{opacity:.6}.sg-auth-card button.secondary{background:#e9f3f1;color:#075f55}.sg-auth-message{min-height:30px;padding:10px;background:#eef7f5;border-radius:9px;color:#075f55;font-size:13px;overflow-wrap:anywhere}.sg-auth-foot{font-size:12px;color:#697680;text-align:center}.sg-admin-login summary{font-weight:700;cursor:pointer;color:#58656e}
+</style></head><body class="login-page"><main class="sg-auth-wrap">
+<a class="login-brand" href="/"><span class="login-brand-mark">SG</span><span>SMART GEAR</span></a>
+<section class="sg-auth-card"><h1>কাস্টমার অ্যাকাউন্ট</h1><p>নতুন অ্যাকাউন্ট খুলতে শুধু মোবাইল নম্বর ও Gmail দিন। পাসওয়ার্ড বা OTP লাগবে না। Admin অনুমোদনের পর Customer ID পাবেন।</p>
+<label for="customerPhone">মোবাইল নম্বর</label><input id="customerPhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel">
+<label for="customerEmail">Gmail</label><input id="customerEmail" type="email" placeholder="yourname@gmail.com" autocomplete="email">
+<button id="registerBtn" type="button">নতুন অ্যাকাউন্টের আবেদন</button><button id="registrationStatusBtn" class="secondary" type="button" hidden>রেজিস্ট্রেশনের অবস্থা দেখুন</button>
+</section>
+<section class="sg-auth-card"><h2>অন্য ডিভাইসে লগইন</h2><p>আপনার নিবন্ধিত মোবাইল নম্বর ও Gmail দিন। Admin-এর কাছ থেকে পাওয়া কোড দিয়ে যাচাই সম্পন্ন করুন।</p>
+<label for="devicePhone">নিবন্ধিত মোবাইল নম্বর</label><input id="devicePhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX">
+<label for="deviceEmail">নিবন্ধিত Gmail</label><input id="deviceEmail" type="email" placeholder="yourname@gmail.com">
+<button id="deviceRequestBtn" type="button">লগইন অনুরোধ পাঠান</button>
+<div id="deviceCodeBox" hidden><label for="deviceCode">৬/৮ সংখ্যার কোড</label><input id="deviceCode" inputmode="numeric" maxlength="8" placeholder="Admin-এর দেওয়া কোড"><p>আপনার WhatsApp, imo, Gmail অথবা SMS-এ পাওয়া ৬/৮ সংখ্যার কোডটি এখানে দিন।</p><button id="verifyCodeBtn" type="button">কোড যাচাই করুন</button><button id="approvalBtn" class="secondary" type="button" hidden>Admin অনুমোদন যাচাই করে লগইন</button></div>
+</section>
+<details class="sg-auth-card sg-admin-login"><summary>Admin Login (শুধু অ্যাডমিন)</summary><label for="adminEmail">Admin Gmail</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin Gmail"><label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin Password"><button id="adminLoginBtn" type="button">Admin Login</button><button id="forgotBtn" class="secondary" type="button">পাসওয়ার্ড ভুলে গেছেন?</button></details>
+<p id="msg" class="sg-auth-message" role="status" aria-live="polite"></p><p class="sg-auth-foot">পণ্য অর্ডার করতে কাস্টমার লগইন বাধ্যতামূলক নয়।</p><a class="login-home" href="/">← হোমপেজে ফিরে যান</a>
+</main><script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth.js?v=customer-access-v1"></script></body></html>
