@@ -20,43 +20,54 @@
 <script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const params=new URLSearchParams(location.search);const presetAmount=params.get('amount'),orderId=params.get('order'),presetMethod=params.get('method'),presetPhone=params.get('phone'),presetOrderNumber=params.get('order_number');if(presetPhone)document.getElementById('customerPhone').value=presetPhone;if(presetAmount&&Number(presetAmount)>0)document.getElementById('amount').value=presetAmount;if(presetMethod==='bkash_manual')document.getElementById('method').value='bKash';if(presetMethod==='nagad_manual')document.getElementById('method').value='Nagad';if(presetMethod==='bank_manual')document.getElementById('method').value='Bank';
+function syncPaymentMethod(){
+  const selected=document.getElementById('method').value,bank=selected==='Bank';
+  document.getElementById('receiverBlock').hidden=bank;
+  document.getElementById('copyActions').hidden=bank;
+  document.getElementById('bankDetails').hidden=!bank;
+  document.getElementById('paymentIntro').textContent=bank?'ব্যাংক অ্যাকাউন্টে টাকা ট্রান্সফার করুন।':selected+' Personal Account · Send Money';
+  document.getElementById('walletSenderFields').hidden=bank;
+  document.getElementById('bankSenderFields').hidden=!bank;
+  document.getElementById('sender').required=!bank;
+  document.getElementById('senderBankName').required=bank;
+  document.getElementById('senderAccountName').required=bank;
+  document.getElementById('senderAccountNumber').required=bank;
+  if(!bank)document.getElementById('receiver').textContent=selected==='Upay'?'01893486034':'01854673321';
+}
+document.getElementById('method').addEventListener('change',syncPaymentMethod);
 async function loadBankInfo(){
+  const details=document.getElementById('bankDetails'),opt=document.querySelector('#method option[value="Bank"]');
   const cfg=window.SG_CONFIG||{};
   const client=window.supabase?.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-  if(!client)return;
-  const {data}=await client.from('store_settings').select('value').eq('key','bank_payment').maybeSingle();
-  const v=data?.value||{};
-  const opt=document.querySelector('#method option[value="Bank"]');
-  if(!v.enabled){
-    opt.disabled=true;
-    opt.textContent='ব্যাংক ট্রান্সফার (এখন বন্ধ)';
-    if(presetMethod==='bank_manual'){
-      document.getElementById('paymentForm').hidden=true;
-      const m=document.createElement('p');
-      m.className='pay-note';
-      m.textContent='ব্যাংক পেমেন্ট বর্তমানে বন্ধ। দোকানের সঙ্গে যোগাযোগ করুন।';
-      document.getElementById('paymentForm').after(m);
+  if(!client){opt.disabled=true;opt.textContent='ব্যাংক ট্রান্সফার (সেটিংস লোড হয়নি)';details.textContent='ব্যাংকের তথ্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।';syncPaymentMethod();return;}
+  try{
+    const {data,error}=await client.from('store_settings').select('value').eq('key','bank_payment').maybeSingle();
+    if(error)throw error;
+    const v=data?.value||{};
+    if(!v.enabled||!v.account_number||!v.account_name||!v.bank_name){
+      opt.disabled=true;opt.textContent='ব্যাংক ট্রান্সফার (এখন বন্ধ)';
+      details.textContent='ব্যাংক ট্রান্সফার বর্তমানে চালু নেই অথবা Admin Panel-এ ব্যাংক তথ্য অসম্পূর্ণ।';
+      if(presetMethod==='bank_manual'){document.getElementById('paymentForm').hidden=true;details.hidden=false;}
+      syncPaymentMethod();return;
     }
-    return;
+    details.replaceChildren();
+    const info=document.createElement('div');
+    info.textContent='ব্যাংক: '+v.bank_name+' · অ্যাকাউন্টের নাম: '+v.account_name+' · অ্যাকাউন্ট নম্বর: '+v.account_number+(v.branch?' · শাখা: '+v.branch:'');
+    details.appendChild(info);
+    const bankCopy=document.createElement('button');
+    bankCopy.type='button';bankCopy.textContent='ব্যাংক অ্যাকাউন্ট নম্বর কপি করুন';
+    bankCopy.style.cssText='display:block;margin-top:12px;padding:10px 14px;border:0;border-radius:9px;background:#1d4ed8;color:white;font-weight:700;cursor:pointer';
+    bankCopy.addEventListener('click',async()=>{const status=document.getElementById('copyStatus');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(String(v.account_number));else{const t=document.createElement('textarea');t.value=String(v.account_number);t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy failed');}status.textContent='ব্যাংক অ্যাকাউন্ট নম্বর কপি হয়েছে।';}catch(e){status.textContent='কপি করা যায়নি। নম্বরটি চেপে ধরে কপি করুন।';}});
+    details.appendChild(bankCopy);
+    syncPaymentMethod();
+  }catch(e){
+    console.warn('Bank settings load failed:',e);
+    opt.disabled=true;opt.textContent='ব্যাংক ট্রান্সফার (তথ্য পাওয়া যায়নি)';
+    details.textContent='Admin Panel-এর ব্যাংক সেটিংস পাওয়া যায়নি। ব্যাংক পেমেন্ট আপাতত নির্বাচন করা যাবে না।';
+    syncPaymentMethod();
   }
-  const details=document.getElementById('bankDetails');
-  details.textContent='ব্যাংক: '+(v.bank_name||'')+' · অ্যাকাউন্টের নাম: '+(v.account_name||'')+' · অ্যাকাউন্ট নম্বর: '+(v.account_number||'')+(v.branch?' · শাখা: '+v.branch:'');
-  const bankCopy=document.createElement('button');
-  bankCopy.type='button';bankCopy.textContent='ব্যাংক অ্যাকাউন্ট নম্বর কপি করুন';
-  bankCopy.style.cssText='display:block;margin-top:12px;padding:10px 14px;border:0;border-radius:9px;background:#1d4ed8;color:white;font-weight:700;cursor:pointer';
-  bankCopy.addEventListener('click',async()=>{const status=document.getElementById('copyStatus');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(String(v.account_number||''));}else{const t=document.createElement('textarea');t.value=String(v.account_number||'');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy failed');}status.textContent='ব্যাংক অ্যাকাউন্ট নম্বর কপি হয়েছে।';}catch(e){status.textContent='কপি করা যায়নি। অ্যাকাউন্ট নম্বরটি চেপে ধরে কপি করুন।';}});
-  details.appendChild(bankCopy);
-  function sync(){
-    const selected=document.getElementById('method').value;const bank=selected==='Bank';
-    document.getElementById('receiverBlock').hidden=bank;
-    document.querySelector('.pay-actions').hidden=bank;
-    details.hidden=!bank;
-    document.getElementById('paymentIntro').textContent=bank?'ব্যাংক অ্যাকাউন্টে টাকা ট্রান্সফার করুন।':selected+' Personal Account · Send Money';document.getElementById('walletSenderFields').hidden=bank;document.getElementById('bankSenderFields').hidden=!bank;document.getElementById('sender').required=!bank;document.getElementById('senderBankName').required=bank;document.getElementById('senderAccountName').required=bank;document.getElementById('senderAccountNumber').required=bank;if(!bank)document.getElementById('receiver').textContent=selected==='Upay'?'01893486034':'01854673321';
-  }
-  document.getElementById('method').addEventListener('change',sync);
-  sync();
 }
-loadBankInfo().catch(e=>console.warn('Payment settings load failed:',e));document.getElementById('method').addEventListener('change',function(){const bank=this.value==='Bank';document.getElementById('receiver').textContent=this.value==='Upay'?'01893486034':'01854673321';document.getElementById('walletSenderFields').hidden=bank;document.getElementById('bankSenderFields').hidden=!bank;document.getElementById('sender').required=!bank;document.getElementById('senderBankName').required=bank;document.getElementById('senderAccountName').required=bank;document.getElementById('senderAccountNumber').required=bank;});
+loadBankInfo();
 const cardNote=document.createElement('p');cardNote.className='pay-note';cardNote.textContent='ডেবিট কার্ড পেমেন্ট: অনুমোদিত ব্যাংক/পেমেন্ট গেটওয়ের নিরাপদ checkout সংযোগ না হওয়া পর্যন্ত এই মাধ্যমটি বন্ধ থাকবে। এই পেজে কখনো কার্ড নম্বর, PIN, OTP বা CVV লিখবেন না।';document.getElementById('method').insertAdjacentElement('afterend',cardNote);
 let orderDisplayId=presetOrderNumber||orderId||'ম্যানুয়াল পেমেন্ট';if(orderId){const note=document.createElement('p');note.className='pay-note';note.textContent='অর্ডার নম্বর: '+orderDisplayId+' · পেমেন্ট সম্পন্ন হলে TrxID পাঠান।';document.getElementById('paymentForm').prepend(note)}
 async function copyReceiver(provider){const n=provider==='Upay'?'01893486034':'01854673321';const status=document.getElementById('copyStatus');document.getElementById('receiver').textContent=n;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(n)}else{const t=document.createElement('textarea');t.value=n;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy failed')}status.textContent=(provider||'পেমেন্ট')+' নম্বর কপি হয়েছে: '+n}catch(e){status.textContent='নম্বরটি কপি করা যায়নি। নম্বরটি চেপে ধরে কপি করুন: '+n}}
