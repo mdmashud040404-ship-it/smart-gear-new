@@ -15,6 +15,11 @@
 <button id="deviceRequestBtn" type="button">লগইন অনুরোধ পাঠান</button>
 <div id="deviceCodeBox" hidden><label for="deviceCode">৬/৮ সংখ্যার কোড</label><input id="deviceCode" inputmode="numeric" maxlength="8" placeholder="Admin-এর দেওয়া কোড"><p>আপনার WhatsApp, imo, Gmail অথবা SMS-এ পাওয়া ৬/৮ সংখ্যার কোডটি এখানে দিন।</p><button id="verifyCodeBtn" type="button">কোড যাচাই করুন</button><button id="approvalBtn" class="secondary" type="button" hidden>Admin অনুমোদন যাচাই করে লগইন</button></div>
 </section>
+<section class="sg-auth-card"><h2>Admin Access আবেদন</h2><p>শুধু আপনার নাম ও মোবাইল নম্বর দিন। Owner অনুমোদন করলে আপনার Gmail যুক্ত করে Admin Login চালু করবেন।</p>
+<label for="adminRequestName">আপনার নাম</label><input id="adminRequestName" type="text" maxlength="100" placeholder="আপনার নাম" autocomplete="name">
+<label for="adminRequestPhone">মোবাইল নম্বর</label><input id="adminRequestPhone" type="tel" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" autocomplete="tel">
+<button id="adminRequestBtn" type="button">Admin Access আবেদন পাঠান</button>
+</section>
 <details class="sg-auth-card sg-admin-login"><summary>Admin Login (শুধু অ্যাডমিন)</summary><label for="adminEmail">Admin Gmail</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin Gmail"><label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin Password"><button id="adminLoginBtn" type="button">Admin Login</button><button id="forgotBtn" class="secondary" type="button">পাসওয়ার্ড ভুলে গেছেন?</button></details>
 <p id="msg" class="sg-auth-message" role="status" aria-live="polite"></p><p class="sg-auth-foot">পণ্য অর্ডার করতে কাস্টমার লগইন বাধ্যতামূলক নয়।</p><a class="login-home" href="/">← হোমপেজে ফিরে যান</a>
-</main><script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth.js?v=customer-access-v1"></script></body></html>
+</main><script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth.js?v=admin-access-v1"></script></body></html>
