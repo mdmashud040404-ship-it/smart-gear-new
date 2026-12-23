@@ -27,3 +27,5 @@ SMART GEAR is a static HTML/CSS/JavaScript storefront with a Supabase backend.
 - Admin invitations use the server-side Supabase Edge Function.
 - This is a starter, not a production-ready checkout. Cart is currently a browser demo; order creation, payment gateway, tracking and AI integration still need implementation and testing.
 - GitHub Pages must be enabled once in repository Settings → Pages with **GitHub Actions** selected. The workflow cannot change this repository setting itself.
+## Payment deployment note
+- Checkout supports bKash, Nagad, Upay and configured bank transfer with required transaction reference.
