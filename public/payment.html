@@ -41,6 +41,11 @@ async function loadBankInfo(){
   }
   const details=document.getElementById('bankDetails');
   details.textContent='ব্যাংক: '+(v.bank_name||'')+' · অ্যাকাউন্টের নাম: '+(v.account_name||'')+' · অ্যাকাউন্ট নম্বর: '+(v.account_number||'')+(v.branch?' · শাখা: '+v.branch:'');
+  const bankCopy=document.createElement('button');
+  bankCopy.type='button';bankCopy.textContent='ব্যাংক অ্যাকাউন্ট নম্বর কপি করুন';
+  bankCopy.style.cssText='display:block;margin-top:12px;padding:10px 14px;border:0;border-radius:9px;background:#1d4ed8;color:white;font-weight:700;cursor:pointer';
+  bankCopy.addEventListener('click',async()=>{const status=document.getElementById('copyStatus');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(String(v.account_number||''));}else{const t=document.createElement('textarea');t.value=String(v.account_number||'');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy failed');}status.textContent='ব্যাংক অ্যাকাউন্ট নম্বর কপি হয়েছে।';}catch(e){status.textContent='কপি করা যায়নি। অ্যাকাউন্ট নম্বরটি চেপে ধরে কপি করুন।';}});
+  details.appendChild(bankCopy);
   function sync(){
     const selected=document.getElementById('method').value;const bank=selected==='Bank';
     document.getElementById('receiverBlock').hidden=bank;
