@@ -32,7 +32,7 @@ document.getElementById('placeOrder').addEventListener('click',async()=>{
  btn.disabled=true;msg.textContent='অর্ডার তৈরি হচ্ছে...';
  const counts={};cartIds.forEach(id=>counts[id]=(counts[id]||0)+1);
  const items=products.map(x=>({product_id:x.id,name:x.name,free_delivery:!!x.free_delivery,bogo_offer:x.bogo_offer||'none',free_quantity:x.bogo_offer==='buy1get1'?(counts[x.id]||0):x.bogo_offer==='buy2get1'?Math.floor((counts[x.id]||0)/2):0,total_quantity:(counts[x.id]||0)+(x.bogo_offer==='buy1get1'?(counts[x.id]||0):x.bogo_offer==='buy2get1'?Math.floor((counts[x.id]||0)/2):0),unit_price:Number(x.price)*(100-Number(x.discount_percent||0))/100,original_unit_price:Number(x.price),discount_percent:Number(x.discount_percent||0),quantity:counts[x.id]||0}));
- const result=await db.functions.invoke('customer-access',{body:{action:'guest_order',phone,customer_name:name,address,district,payment_method:method,items:[...counts.entries()].map(([product_id,quantity])=>({product_id,quantity})),coupon_code:appliedCoupon?.code||null}});
+ const result=await db.functions.invoke('customer-access',{body:{action:'guest_order',phone,customer_name:name,address,district,payment_method:method,items:Object.entries(counts).map(([product_id,quantity])=>({product_id,quantity})),coupon_code:appliedCoupon?.code||null}});
  if(result.error||result.data?.error){msg.textContent='অর্ডার হয়নি: '+(result.data?.error||result.error?.message||'সার্ভার ত্রুটি');btn.disabled=false;return}
  const data=result.data;const total=Number(data.total),payableSubtotal=Number(data.subtotal),delivery=Number(data.delivery);
  localStorage.setItem('sg_last_order',JSON.stringify({order_id:data.id,phone}));
