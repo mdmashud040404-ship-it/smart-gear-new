@@ -6,7 +6,7 @@
 <header class="top"><a class="brand" href="/">SMART GEAR</a><a href="/">হোম</a><a href="login.html">লগইন</a></header>
 <main class="pay-wrap"><div class="pay-card">
 <h1>পেমেন্ট করুন</h1><p class="muted" id="paymentIntro">bKash / Nagad Personal Account · Send Money</p>
-<div id="receiverBlock"><label>যে নম্বরে Send Money করবেন</label><div class="pay-number" id="receiver">01893486034</div></div><div id="bankDetails" hidden class="pay-note"></div>
+<div id="receiverBlock"><label>যে নম্বরে Send Money করবেন</label><div class="pay-number" id="receiver">01854673321</div></div><div id="bankDetails" hidden class="pay-note"></div>
 <div class="pay-actions"><button class="bk" type="button" onclick="copyReceiver()">bKash নম্বর কপি</button><button class="ng" type="button" onclick="copyReceiver()">Nagad নম্বর কপি</button></div><div class="copy-status" id="copyStatus" aria-live="polite"></div>
 <div class="pay-note">অ্যাপে নিজে গিয়ে Send Money নির্বাচন করে নম্বরটি বসান। পাঠানোর আগে প্রাপকের নাম ও নম্বর ভালোভাবে মিলিয়ে নিন। PIN বা OTP কাউকে দেবেন না।</div>
 <form class="pay-form" id="paymentForm" novalidate>
@@ -70,7 +70,7 @@ document.getElementById('paymentForm').addEventListener('submit',async function(
  if(saved.error||saved.data?.error){paymentStatus.hidden=false;paymentStatus.textContent='পেমেন্ট তথ্য জমা হয়নি: '+(saved.data?.error||saved.error?.message||'আবার চেষ্টা করুন।');submit.disabled=false;submit.textContent='WhatsApp-এ পেমেন্ট তথ্য পাঠান';return}
  paymentStatus.hidden=false;paymentStatus.textContent=saved.data?.message||'TrxID জমা হয়েছে — পেমেন্ট যাচাই অপেক্ষমাণ। টাকা যাচাই না হওয়া পর্যন্ত Paid হবে না।';
  const subtotal=params.get('subtotal'),shipping=params.get('shipping'),zone=params.get('zone'),zoneText=zone==='inside'?'চট্টগ্রামের ভিতরে':zone==='outside'?'চট্টগ্রামের বাইরে':'ম্যানুয়ালি দেওয়া';
- const msg='SMART GEAR payment submission%0Aঅর্ডার আইডি: '+encodeURIComponent(orderDisplayId)+'%0Aপেমেন্ট মাধ্যম: '+encodeURIComponent(method)+'%0Aপ্রাপক: '+encodeURIComponent(method==='Bank'?'Bank account (see details on checkout)':'01893486034')+'%0Aপণ্যের মোট: '+encodeURIComponent(subtotal||'—')+' টাকা%0Aডেলিভারি এলাকা: '+encodeURIComponent(zoneText)+'%0Aডেলিভারি চার্জ: '+encodeURIComponent(shipping||'—')+' টাকা%0Aসর্বমোট: '+encodeURIComponent(amount)+' টাকা%0Aপ্রেরকের নম্বর: '+encodeURIComponent(sender)+'%0ATrxID: '+encodeURIComponent(trx);
+ const msg='SMART GEAR payment submission%0Aঅর্ডার আইডি: '+encodeURIComponent(orderDisplayId)+'%0Aপেমেন্ট মাধ্যম: '+encodeURIComponent(method)+'%0Aপ্রাপক: '+encodeURIComponent(method==='Bank'?'Bank account (see details on checkout)':'01854673321')+'%0Aপণ্যের মোট: '+encodeURIComponent(subtotal||'—')+' টাকা%0Aডেলিভারি এলাকা: '+encodeURIComponent(zoneText)+'%0Aডেলিভারি চার্জ: '+encodeURIComponent(shipping||'—')+' টাকা%0Aসর্বমোট: '+encodeURIComponent(amount)+' টাকা%0Aপ্রেরকের নম্বর: '+encodeURIComponent(sender)+'%0ATrxID: '+encodeURIComponent(trx);
  submit.textContent='তথ্য জমা হয়েছে';
  location.href='https://wa.me/8801854673321?text='+msg;
 });
