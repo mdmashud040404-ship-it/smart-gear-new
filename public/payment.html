@@ -42,7 +42,7 @@ async function loadBankInfo(){
   const details=document.getElementById('bankDetails');
   details.textContent='ব্যাংক: '+(v.bank_name||'')+' · অ্যাকাউন্টের নাম: '+(v.account_name||'')+' · অ্যাকাউন্ট নম্বর: '+(v.account_number||'')+(v.branch?' · শাখা: '+v.branch:'');
   function sync(){
-    const bank=document.getElementById('method').value==='Bank';
+    const selected=document.getElementById('method').value;const bank=selected==='Bank';
     document.getElementById('receiverBlock').hidden=bank;
     document.querySelector('.pay-actions').hidden=bank;
     details.hidden=!bank;
