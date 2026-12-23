@@ -13,6 +13,7 @@ async function init(){const msg=document.getElementById('msg'),area=document.get
   out.innerHTML='<article class="order-card"><div class="order-head"><strong>'+esc(sgOrderCode(o.order_number))+'</strong><span class="status">'+esc(labels[o.status]||o.status)+'</span></div><p>'+esc(o.customer_name)+' · '+esc(o.phone)+'</p><p>তারিখ: '+new Date(o.created_at).toLocaleString('bn-BD')+'</p><ul class="order-lines">'+items+'</ul><p><strong>মোট: '+money(o.total)+'</strong></p><p>ঠিকানা: '+esc(o.address)+'</p><p>পেমেন্ট: '+(o.payment_method==='cod'?'Cash on Delivery':esc(o.payment_method))+' · '+(o.payment_status==='paid'?'Paid':o.transaction_id?'যাচাই অপেক্ষমাণ':'পেমেন্ট হয়নি')+'</p></article>';
  }catch(e){out.textContent=e.message}finally{btn.disabled=false}
 });
+const trackingParams=new URLSearchParams(location.search);if(trackingParams.get('order_number')&&trackingParams.get('phone')){document.getElementById('guestOrderNo').value=trackingParams.get('order_number');document.getElementById('guestOrderPhone').value=trackingParams.get('phone');setTimeout(()=>document.getElementById('guestLookupBtn').click(),150)}
 init();return}await init()}))}
 init();
 </script></body></html>
