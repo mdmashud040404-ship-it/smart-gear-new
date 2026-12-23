@@ -48,6 +48,27 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json();
     const action = String(body.action || "");
+    if (action === "service_request" || action === "complaint_submit") {
+      const phone = normPhone(body.phone);
+      const name = String(body.full_name || "").trim().slice(0, 100);
+      const details = String(body.details || "").trim().slice(0, action === "complaint_submit" ? 2000 : 1500);
+      if (!validPhone(phone) || name.length < 2 || details.length < 2) return json({ error: "নাম, সঠিক মোবাইল নম্বর ও বিস্তারিত লিখুন।" }, 400);
+      const isComplaint = action === "complaint_submit";
+      const topic = String(body.topic || "").trim().slice(0, 80);
+      const serviceType = String(body.service_type || "").trim().slice(0, 80);
+      if (isComplaint ? topic.length < 2 : serviceType.length < 2) return json({ error: "বিষয় বা সার্ভিস নির্বাচন করুন।" }, 400);
+      const table = isComplaint ? "sg_complaints" : "sg_service_requests";
+      const { count, error: countError } = await admin.from(table).select("id", { count: "exact", head: true }).eq("mobile_number", phone).gte("created_at", new Date(Date.now() - 10 * 60 * 1000).toISOString());
+      if (countError) throw countError;
+      if ((count || 0) >= 3) return json({ error: "অনেকগুলো আবেদন জমা হয়েছে। ১০ মিনিট পর আবার চেষ্টা করুন।" }, 429);
+      const record = isComplaint
+        ? { full_name: name, mobile_number: phone, topic, details }
+        : { full_name: name, mobile_number: phone, service_type: serviceType, details };
+      const { data, error } = await admin.from(table).insert(record).select("id,created_at").single();
+      if (error) throw error;
+      return json({ id: data.id, created_at: data.created_at, message: isComplaint ? "অভিযোগ জমা হয়েছে।" : "সার্ভিস আবেদন জমা হয়েছে।" });
+    }
+
     if (action === "register") {
       const phone = normPhone(body.phone), email = String(body.email || "").trim().toLowerCase();
       if (!validPhone(phone) || !validEmail(email)) return json({ error: "সঠিক বাংলাদেশি মোবাইল নম্বর ও Gmail লিখুন।" }, 400);
