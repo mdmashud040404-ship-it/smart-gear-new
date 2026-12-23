@@ -48,6 +48,28 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json();
     const action = String(body.action || "");
+    if (action === "guest_ff_order") {
+      const uid = digits(body.ff_uid), sender = normPhone(body.sender_phone);
+      const packageId = String(body.package_id || ""), method = String(body.payment_method || "").toLowerCase();
+      const trx = String(body.transaction_id || "").trim().replace(/\s+/g, "");
+      if (!/^\d{5,20}$/.test(uid) || !validPhone(sender) || !packageId || !trx || trx.length > 120 || !["bkash","nagad"].includes(method)) return json({ error: "UID, পেমেন্ট মাধ্যম, প্রেরকের নম্বর ও TrxID সঠিকভাবে দিন।" }, 400);
+      const { data: pack, error: packError } = await admin.from("ff_topup_packages").select("id,diamonds,price,title,is_active").eq("id", packageId).eq("is_active", true).maybeSingle();
+      if (packError || !pack) return json({ error: "এই Diamond প্যাকেজটি এখন পাওয়া যাচ্ছে না।" }, 400);
+      const [{ data: dupOrder, error: d1 }, { data: dupFf, error: d2 }] = await Promise.all([
+        admin.from("orders").select("id").eq("transaction_id", trx).limit(1).maybeSingle(),
+        admin.from("ff_topup_orders").select("id").eq("transaction_id", trx).limit(1).maybeSingle()
+      ]);
+      if (d1) throw d1; if (d2) throw d2;
+      if (dupOrder || dupFf) return json({ error: "এই Transaction ID আগে ব্যবহার হয়েছে।" }, 409);
+      const { data: saved, error } = await admin.from("ff_topup_orders").insert({
+        customer_id: null, ff_uid: uid, package_id: pack.id, package_title: pack.title || "Free Fire Diamond",
+        diamonds: pack.diamonds, amount: pack.price, payment_method: method,
+        payment_sender_phone: sender, transaction_id: trx, payment_status: "pending", status: "pending"
+      }).select("id,created_at").single();
+      if (error) throw error;
+      return json({ id: saved.id, message: "Free Fire Top-Up অর্ডার জমা হয়েছে। পেমেন্ট Admin যাচাই করবেন।" });
+    }
+
     if (action === "service_request" || action === "complaint_submit") {
       const phone = normPhone(body.phone);
       const name = String(body.full_name || "").trim().slice(0, 100);
