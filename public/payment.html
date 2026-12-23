@@ -12,13 +12,13 @@
 <form class="pay-form" id="paymentForm" novalidate>
 <label for="method">পেমেন্ট মাধ্যম</label><select id="method" required><option value="bKash">bKash Personal</option><option value="Nagad">Nagad Personal</option><option value="Bank">Bank Transfer</option></select>
 <label for="amount">টাকার পরিমাণ (৳)</label><input id="amount" type="number" min="1" step="0.01" placeholder="যেমন 1500" required>
-<label for="sender">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="sender" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
+<label for="customerPhone">অর্ডারের মোবাইল নম্বর</label><input id="customerPhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required><label for="sender">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="sender" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" required>
 <label for="trx">Transaction ID (TrxID)</label><input id="trx" type="text" maxlength="40" placeholder="TrxID লিখুন" required autocomplete="off">
 <p class="pay-note">তথ্য জমা দিলে WhatsApp-এ পেমেন্টের তথ্য পাঠানোর বার্তা তৈরি হবে। টাকা পাওয়া ও TrxID যাচাই না হওয়া পর্যন্ত অর্ডার Paid হিসেবে গণ্য হবে না।</p>
 <button class="pay-submit" type="submit">WhatsApp-এ পেমেন্ট তথ্য পাঠান</button>
 </form></div></main>
 <script>
-const params=new URLSearchParams(location.search);const presetAmount=params.get('amount'),orderId=params.get('order'),presetMethod=params.get('method');if(presetAmount&&Number(presetAmount)>0)document.getElementById('amount').value=presetAmount;if(presetMethod==='bkash_manual')document.getElementById('method').value='bKash';if(presetMethod==='nagad_manual')document.getElementById('method').value='Nagad';if(presetMethod==='bank_manual')document.getElementById('method').value='Bank';
+const params=new URLSearchParams(location.search);const presetAmount=params.get('amount'),orderId=params.get('order'),presetMethod=params.get('method'),presetPhone=params.get('phone'),presetOrderNumber=params.get('order_number');if(presetPhone)document.getElementById('customerPhone').value=presetPhone;if(presetAmount&&Number(presetAmount)>0)document.getElementById('amount').value=presetAmount;if(presetMethod==='bkash_manual')document.getElementById('method').value='bKash';if(presetMethod==='nagad_manual')document.getElementById('method').value='Nagad';if(presetMethod==='bank_manual')document.getElementById('method').value='Bank';
 async function loadBankInfo(){
   const cfg=window.SG_CONFIG||{};
   const client=window.supabase?.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
@@ -51,7 +51,7 @@ async function loadBankInfo(){
   sync();
 }
 loadBankInfo().catch(e=>console.warn('Payment settings load failed:',e));
-let orderDisplayId=orderId||'ম্যানুয়াল পেমেন্ট';if(orderId){const note=document.createElement('p');note.className='pay-note';note.textContent='অর্ডার নম্বর লোড হচ্ছে... · পেমেন্ট সম্পন্ন হলে TrxID পাঠান।';document.getElementById('paymentForm').prepend(note);(async()=>{try{const cfg=window.SG_CONFIG||{},client=window.supabase?.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);if(!client)return;const {data}=await client.from('orders').select('order_number').eq('id',orderId).maybeSingle();if(data?.order_number){orderDisplayId='SG-'+String(data.order_number).padStart(8,'0');note.textContent='অর্ডার নম্বর: '+orderDisplayId+' · পেমেন্ট সম্পন্ন হলে TrxID পাঠান।'}else note.textContent='অর্ডার নম্বর পাওয়া যায়নি। দোকানের সঙ্গে যোগাযোগ করুন।'}catch(e){note.textContent='অর্ডার নম্বর লোড হয়নি।'}})()}
+let orderDisplayId=presetOrderNumber||orderId||'ম্যানুয়াল পেমেন্ট';if(orderId){const note=document.createElement('p');note.className='pay-note';note.textContent='অর্ডার নম্বর: '+orderDisplayId+' · পেমেন্ট সম্পন্ন হলে TrxID পাঠান।';document.getElementById('paymentForm').prepend(note)}
 function copyReceiver(){const n=document.getElementById('receiver').textContent;navigator.clipboard?.writeText(n).then(()=>{document.getElementById('copyStatus').textContent='নম্বর কপি হয়েছে: '+n}).catch(()=>{document.getElementById('copyStatus').textContent='নম্বরটি নির্বাচন করে কপি করুন: '+n})}
 const paymentStatus=document.createElement('p');paymentStatus.className='pay-note';paymentStatus.setAttribute('role','status');paymentStatus.setAttribute('aria-live','polite');paymentStatus.hidden=true;document.getElementById('trx').insertAdjacentElement('afterend',paymentStatus);document.getElementById('trx').addEventListener('input',()=>{if(document.getElementById('trx').value.trim()){paymentStatus.hidden=true;paymentStatus.textContent=''}});
 document.getElementById('paymentForm').addEventListener('submit',async function(e){
@@ -62,13 +62,12 @@ document.getElementById('paymentForm').addEventListener('submit',async function(
  if(!orderId){paymentStatus.hidden=false;paymentStatus.textContent='অর্ডার আইডি পাওয়া যায়নি। অর্ডার পেজ থেকে আবার চেষ্টা করুন।';return}
  const cfg=window.SG_CONFIG||{},client=window.supabase?.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
  if(!client){paymentStatus.hidden=false;paymentStatus.textContent='ডেটাবেজ সংযোগ পাওয়া যায়নি।';return}
- const {data:{session}}=await client.auth.getSession();
- if(!session){paymentStatus.hidden=false;paymentStatus.textContent='পেমেন্ট তথ্য জমা দিতে আগে লগইন করুন।';return}
- const methodMap={bKash:'bkash_manual',Nagad:'nagad_manual',Bank:'bank_manual'};
+ const customerPhone=document.getElementById('customerPhone').value.replace(/[^0-9]/g,'');
+ if(!/^01[0-9]{9}$/.test(customerPhone)){paymentStatus.hidden=false;paymentStatus.textContent='অর্ডারের সঠিক মোবাইল নম্বর লিখুন।';return}
  const submit=document.querySelector('.pay-submit');submit.disabled=true;submit.textContent='তথ্য জমা হচ্ছে...';
- const saved=await client.rpc('sg_submit_payment_details',{p_order_id:orderId,p_method:method,p_amount:amount,p_sender_phone:sender,p_transaction_id:trx});
- if(saved.error){paymentStatus.hidden=false;paymentStatus.textContent='পেমেন্ট তথ্য জমা হয়নি: '+saved.error.message;submit.disabled=false;submit.textContent='WhatsApp-এ পেমেন্ট তথ্য পাঠান';return}
- paymentStatus.hidden=false;paymentStatus.textContent='TrxID জমা হয়েছে — পেমেন্ট যাচাই অপেক্ষমাণ। টাকা যাচাই না হওয়া পর্যন্ত Paid হবে না।';
+ const saved=await client.functions.invoke('customer-access',{body:{action:'guest_payment_submit',order_id:orderId,phone:customerPhone,method,amount,sender_phone:sender,transaction_id:trx}});
+ if(saved.error||saved.data?.error){paymentStatus.hidden=false;paymentStatus.textContent='পেমেন্ট তথ্য জমা হয়নি: '+(saved.data?.error||saved.error?.message||'আবার চেষ্টা করুন।');submit.disabled=false;submit.textContent='WhatsApp-এ পেমেন্ট তথ্য পাঠান';return}
+ paymentStatus.hidden=false;paymentStatus.textContent=saved.data?.message||'TrxID জমা হয়েছে — পেমেন্ট যাচাই অপেক্ষমাণ। টাকা যাচাই না হওয়া পর্যন্ত Paid হবে না।';
  const subtotal=params.get('subtotal'),shipping=params.get('shipping'),zone=params.get('zone'),zoneText=zone==='inside'?'চট্টগ্রামের ভিতরে':zone==='outside'?'চট্টগ্রামের বাইরে':'ম্যানুয়ালি দেওয়া';
  const msg='SMART GEAR payment submission%0Aঅর্ডার আইডি: '+encodeURIComponent(orderDisplayId)+'%0Aপেমেন্ট মাধ্যম: '+encodeURIComponent(method)+'%0Aপ্রাপক: '+encodeURIComponent(method==='Bank'?'Bank account (see details on checkout)':'01893486034')+'%0Aপণ্যের মোট: '+encodeURIComponent(subtotal||'—')+' টাকা%0Aডেলিভারি এলাকা: '+encodeURIComponent(zoneText)+'%0Aডেলিভারি চার্জ: '+encodeURIComponent(shipping||'—')+' টাকা%0Aসর্বমোট: '+encodeURIComponent(amount)+' টাকা%0Aপ্রেরকের নম্বর: '+encodeURIComponent(sender)+'%0ATrxID: '+encodeURIComponent(trx);
  submit.textContent='তথ্য জমা হয়েছে';
