@@ -17,6 +17,7 @@
 <p class="pay-note">তথ্য জমা দিলে WhatsApp-এ পেমেন্টের তথ্য পাঠানোর বার্তা তৈরি হবে। টাকা পাওয়া ও TrxID যাচাই না হওয়া পর্যন্ত অর্ডার Paid হিসেবে গণ্য হবে না।</p>
 <button class="pay-submit" type="submit">WhatsApp-এ পেমেন্ট তথ্য পাঠান</button>
 </form></div></main>
+<script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const params=new URLSearchParams(location.search);const presetAmount=params.get('amount'),orderId=params.get('order'),presetMethod=params.get('method'),presetPhone=params.get('phone'),presetOrderNumber=params.get('order_number');if(presetPhone)document.getElementById('customerPhone').value=presetPhone;if(presetAmount&&Number(presetAmount)>0)document.getElementById('amount').value=presetAmount;if(presetMethod==='bkash_manual')document.getElementById('method').value='bKash';if(presetMethod==='nagad_manual')document.getElementById('method').value='Nagad';if(presetMethod==='bank_manual')document.getElementById('method').value='Bank';
 async function loadBankInfo(){
