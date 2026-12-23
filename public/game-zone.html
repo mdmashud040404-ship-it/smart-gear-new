@@ -210,7 +210,7 @@ body:before,body:after,.wrap:before{display:none!important;content:none!importan
 <button class="filter" data-filter="hill">হিল ক্লাইম্ব</button>
 <button class="filter" data-filter="runner">রানার</button>
 <button class="filter" data-filter="flight">ফ্লাইট</button>
-<button class="filter" data-filter="sports">স্পোর্টস</button>
+<button class="filter" data-filter="sports">স্পোর্টস</button><button class="filter" data-filter="kids">কিডস</button>
 <button class="filter" data-filter="board">বোর্ড ও কার্ড</button>
 <button class="filter" data-filter="puzzle">পাজল</button>
 </div>
@@ -296,17 +296,17 @@ const games = [
 {n:"Canyon Glide",s:"canyon-glide",c:"flight",t:"AIR GLIDE",e:"🪂",d:"ক্যানিয়নের আকাশপথে নির্দিষ্ট গেটের মধ্যে দিয়ে যাও।"},
 {n:"Spot Kick Duel",s:"spot-kick-duel",c:"sports",t:"FOOTBALL",e:"⚽",d:"পেনাল্টি শুটআউটে শট নাও এবং গোলকিপার হয়ে সেভ করো।"},
 {n:"Putt Park",s:"putt-park",c:"sports",t:"MINI GOLF",e:"⛳",d:"বিভিন্ন বাধা পেরিয়ে কম শটে বল গর্তে ফেলো।"},
-{n:"Reversi",s:"reversi",c:"board",t:"BOARD GAME",e:"⚫",d:"কম্পিউটার প্রতিপক্ষের বিরুদ্ধে কৌশলভিত্তিক বোর্ড গেম খেলো।"},
-{n:"Klondike Solitaire",s:"klondike-solitaire",c:"board",t:"CARD GAME",e:"🃏",d:"ক্লাসিক সলিটেয়ার কার্ড সাজানোর গেম।"},
+{n:"Reversi",s:"reversi",c:"board",k:true,t:"BOARD GAME",e:"⚫",d:"কম্পিউটার প্রতিপক্ষের বিরুদ্ধে কৌশলভিত্তিক বোর্ড গেম খেলো।"},
+{n:"Klondike Solitaire",s:"klondike-solitaire",c:"board",k:true,t:"CARD GAME",e:"🃏",d:"ক্লাসিক সলিটেয়ার কার্ড সাজানোর গেম।"},
 {n:"Plankfolk",s:"plankfolk",c:"board",t:"CARD STRATEGY",e:"🂡",d:"কার্ড ব্যবহার করে কৌশলে বোর্ডের পথ তৈরি করো।"},
-{n:"Sudoku",s:"sudoku",c:"puzzle",t:"NUMBER PUZZLE",e:"🔢",d:"সহজ থেকে কঠিন—সংখ্যার লজিক পাজল সমাধান করো।"},
-{n:"Marble Maze",s:"marble-maze",c:"puzzle",t:"MARBLE PUZZLE",e:"🔮",d:"বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।"},
-{n:"Tide Pipes",s:"tide-pipes",c:"puzzle",t:"LOGIC PUZZLE",e:"🌊",d:"পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।"}
+{n:"Sudoku",s:"sudoku",c:"puzzle",k:true,t:"NUMBER PUZZLE",e:"🔢",d:"সহজ থেকে কঠিন—সংখ্যার লজিক পাজল সমাধান করো।"},
+{n:"Marble Maze",s:"marble-maze",c:"puzzle",k:true,t:"MARBLE PUZZLE",e:"🔮",d:"বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।"},
+{n:"Tide Pipes",s:"tide-pipes",c:"puzzle",k:true,t:"LOGIC PUZZLE",e:"🌊",d:"পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।"}
 ];
 const grid=document.getElementById("gameGrid"),search=document.getElementById("gameSearch"),count=document.getElementById("gameCount"),empty=document.getElementById("gameEmpty");
 const filters=[...document.querySelectorAll("#gameFilters .filter")];let category="all";
 grid.innerHTML=games.map((g,i)=>'<article class="game" data-cat="'+g.c+'" data-search="'+(g.n+" "+g.t+" "+g.d).toLowerCase()+'"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">'+g.t+'</span><span class="emoji">'+g.e+'</span></div><div class="game-body"><h3>'+g.n+'</h3><p>'+g.d+'</p><div class="meta"><span class="free">FREE • BROWSER</span><button class="play" type="button" data-index="'+i+'">PLAY ▶</button></div></div></article>').join("");
-function applyFilter(){const q=search.value.trim().toLowerCase();let shown=0;[...grid.children].forEach(card=>{const visible=(category==="all"||card.dataset.cat===category)&&(!q||card.dataset.search.includes(q));card.style.display=visible?"":"none";if(visible)shown++;});count.textContent=shown+"টি গেম";empty.style.display=shown?"none":"block";}
+function applyFilter(){const q=search.value.trim().toLowerCase();let shown=0;[...grid.children].forEach(card=>{const visible=(category==="all"||(category==="kids"?card.dataset.kids==="true":card.dataset.cat===category))&&(!q||card.dataset.search.includes(q));card.style.display=visible?"":"none";if(visible)shown++;});count.textContent=shown+"টি গেম";empty.style.display=shown?"none":"block";}
 filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(x=>x.classList.toggle("active",x===btn));category=btn.dataset.filter;applyFilter();}));
 search.addEventListener("input",applyFilter);applyFilter();
 const player=document.getElementById("gamePlayer"),frame=document.getElementById("gameFrame");
