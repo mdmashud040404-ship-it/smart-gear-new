@@ -1,45 +1,97 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087f70"><title>Smart Gear স্পেশাল সার্ভিস</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d20">
+<meta name="description" content="SMART GEAR Special Service — gaming, top-up, connectivity and device support.">
+<title>SMART GEAR | Special Service</title>
 <link rel="stylesheet" href="style.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#eef8ff,#effff9);color:#173d48;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-.sg-wrap{width:min(100% - 24px,980px);margin:22px auto 40px}
-.sg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#fff;border-radius:16px;box-shadow:0 5px 18px #1234}
-.sg-head a{color:#087f70;text-decoration:none;font-weight:800}
-.sg-title{text-align:center;padding:24px 10px 18px}.sg-title small{color:#168a80;font-weight:900;letter-spacing:2px}.sg-title h1{font-size:clamp(25px,5vw,38px);margin:7px 0;color:#126c66}
-.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.sg-card{display:flex;align-items:center;gap:13px;min-height:112px;padding:17px;border-radius:17px;background:#fff;border:1px solid #d8e9e6;color:#173d48;text-decoration:none;box-shadow:0 5px 0 #d9e9e5,0 10px 22px #1231;transition:transform .18s}
-.sg-card:active{transform:translateY(2px);box-shadow:0 2px 0 #d9e9e5}
-.sg-card b{font-size:30px;flex:0 0 auto}.sg-card strong{display:block;font-size:clamp(15px,2.5vw,19px)}.sg-card small{display:block;margin-top:5px;color:#657b80;font-size:13px}
-.sg-complaint{margin-top:18px;padding:18px;background:#fff;border:1px solid #dcebe8;border-radius:17px}
-.sg-complaint h2{margin:0 0 12px;color:#a33b45}.sg-complaint input,.sg-complaint textarea{display:block;width:100%;margin:9px 0;padding:12px;border:1px solid #d4e1e5;border-radius:10px;font:inherit}.sg-complaint textarea{min-height:100px;resize:vertical}
-.sg-complaint button{width:100%;padding:13px;border:0;border-radius:11px;background:#087f70;color:#fff;font:inherit;font-weight:800}
-@media(min-width:700px){.sg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:420px){.sg-card{padding:12px;gap:9px;min-height:104px}.sg-card b{font-size:24px}.sg-card strong{font-size:14px}.sg-card small{font-size:11px}}
-</style></head>
+:root{color-scheme:dark;--bg:#070b18;--panel:#101a31;--line:rgba(139,178,255,.18);--cyan:#43e7ff;--violet:#a879ff;--pink:#ff69c9;--muted:#aab8d4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f4f7ff;background:radial-gradient(ellipse at 12% 0%,rgba(36,102,190,.23),transparent 38%),radial-gradient(ellipse at 90% 15%,rgba(142,62,203,.2),transparent 34%),linear-gradient(145deg,#070b18,#0a1226 55%,#080d1b);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(128,167,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(128,167,255,.12) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+.sg-wrap{position:relative;width:min(100% - 28px,1080px);margin:18px auto 48px}
+.sg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(12,21,42,.78);backdrop-filter:blur(14px);box-shadow:0 12px 35px #0005}
+.sg-head a{color:#c7f7ff;text-decoration:none;font-weight:800;font-size:14px}.sg-head a:hover{color:var(--cyan)}
+.sg-head strong{font-size:13px;letter-spacing:.4px;color:#e8eaff}
+.sg-status{display:inline-flex;align-items:center;gap:7px;color:#9eeedb;font-size:11px;font-weight:800}.sg-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#4df5bd;box-shadow:0 0 12px #4df5bd}
+.sg-title{text-align:center;padding:48px 12px 30px}
+.sg-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid rgba(75,222,255,.28);border-radius:99px;background:rgba(38,178,222,.08);color:#a9f5ff;font-size:11px;font-weight:900;letter-spacing:2px}
+.sg-title h1{margin:17px 0 10px;font-size:clamp(30px,6vw,54px);line-height:1.16;font-weight:950;letter-spacing:-1.2px;background:linear-gradient(90deg,#fff 5%,#61edff 35%,#b99aff 68%,#ff8bd7 95%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbflow 7s linear infinite;filter:drop-shadow(0 0 18px #5b9bff35)}
+.sg-title p{max-width:620px;margin:0 auto;color:var(--muted);font-size:clamp(13px,2.4vw,16px);line-height:1.8}
+.sg-sub{margin-top:17px;color:#7f91b5;font-size:11px;letter-spacing:1.8px;font-weight:800}
+@keyframes rgbflow{to{background-position:220% center}}
+.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.sg-card{--accent:var(--cyan);position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;min-height:126px;padding:17px;border-radius:21px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(23,37,68,.96),rgba(12,20,40,.96));color:#f4f7ff;text-decoration:none;box-shadow:0 13px 26px #0004,inset 0 1px 0 #ffffff12;overflow:hidden;transform:translateY(0);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.sg-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 0% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 55%);opacity:.8}
+.sg-card:after{content:"";position:absolute;top:-70%;right:-28%;width:130px;height:230%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,#ffffff0c,transparent);transition:transform .6s ease}
+.sg-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 65%,white 5%);box-shadow:0 18px 38px #0006,0 0 22px color-mix(in srgb,var(--accent) 16%,transparent),inset 0 1px 0 #ffffff20}
+.sg-card:hover:after{transform:translateX(-220px) rotate(28deg)}
+.sg-card:nth-child(2){--accent:#b58aff}.sg-card:nth-child(3){--accent:#5ef2b6}.sg-card:nth-child(4){--accent:#ff9c67}.sg-card:nth-child(5){--accent:#ff79b9}.sg-card:nth-child(6){--accent:#8ba8ff}.sg-card:nth-child(7){--accent:#66e8ff}
+.sg-icon{display:grid;place-items:center;flex:0 0 62px;width:62px;height:62px;border-radius:19px;font-size:31px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 28%,#172542),#0d1730);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);box-shadow:0 8px 18px #0005,inset 2px 2px 5px #ffffff18,inset -4px -5px 10px #0005;text-shadow:0 4px 9px #0008;transform:perspective(120px) rotateY(-8deg)}
+.sg-copy{min-width:0;flex:1}.sg-copy strong{display:block;font-size:clamp(14px,2.3vw,18px);line-height:1.4;font-weight:900}.sg-copy small{display:block;margin-top:5px;color:#a9b8d3;font-size:12px;line-height:1.55}
+.sg-go{align-self:center;color:var(--accent);font-size:22px;font-weight:900;opacity:.8}
+.sg-complaint{position:relative;margin-top:23px;padding:22px;border:1px solid rgba(255,113,161,.24);border-radius:22px;background:linear-gradient(145deg,rgba(35,23,48,.9),rgba(15,21,42,.95));box-shadow:0 15px 34px #0004}
+.sg-complaint h2{margin:0 0 6px;color:#ffb2d0;font-size:21px}.sg-complaint p{margin:0 0 15px;color:#aebbd2;font-size:13px}
+.sg-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sg-complaint input,.sg-complaint textarea{display:block;width:100%;margin:0;padding:13px 14px;border:1px solid #ffffff1b;border-radius:12px;background:#090f20;color:#fff;font:inherit;outline:none}
+.sg-complaint input:focus,.sg-complaint textarea:focus{border-color:#ff8fbd;box-shadow:0 0 0 3px #ff8fbd18}
+.sg-complaint textarea{grid-column:1/-1;min-height:108px;resize:vertical}
+.sg-complaint input::placeholder,.sg-complaint textarea::placeholder{color:#8290ac}
+.sg-complaint button{width:100%;margin-top:11px;padding:14px;border:1px solid #ffadd0;border-radius:13px;background:linear-gradient(100deg,#bd397d,#8c4dc4);color:white;font:inherit;font-weight:900;box-shadow:0 8px 20px #a63a7738;cursor:pointer;transition:transform .2s,filter .2s}
+.sg-complaint button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.sg-foot{text-align:center;padding:22px 8px 0;color:#7283a5;font-size:11px;letter-spacing:.7px}
+@media(min-width:720px){.sg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sg-title{padding-top:58px}.sg-card{min-height:145px;padding:19px}}
+@media(max-width:430px){.sg-wrap{width:min(100% - 20px,1080px);margin-top:10px}.sg-head{padding:11px 12px}.sg-head strong{font-size:12px}.sg-title{padding:36px 5px 23px}.sg-grid{gap:10px}.sg-card{gap:9px;min-height:112px;padding:11px;border-radius:17px}.sg-icon{width:48px;height:48px;flex-basis:48px;border-radius:15px;font-size:25px}.sg-copy strong{font-size:13px}.sg-copy small{font-size:10px}.sg-go{font-size:17px}.sg-complaint{padding:16px}.sg-fields{grid-template-columns:1fr}.sg-complaint textarea{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
 <body>
 <main class="sg-wrap">
-<header class="sg-head"><a href="/">← SMART GEAR হোম</a><strong>⭐ স্পেশাল সার্ভিস</strong></header>
-<section class="sg-title"><small>SMART GEAR SERVICES</small><h1>⭐ Smart Gear স্পেশাল সার্ভিস</h1><p>আপনার প্রয়োজনীয় সার্ভিস বেছে নিন</p></section>
-<section class="sg-grid" aria-label="বিশেষ সার্ভিস">
-<a class="sg-card" href="game-zone.html"><b>🎮</b><span><strong>Smart Gear Game Zone</strong><small>গেম খেলুন</small></span></a>
-<a class="sg-card" href="ff-topup.html"><b>💎</b><span><strong>Free Fire Diamond Top-Up</strong><small>UID দিয়ে অর্ডার করুন</small></span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Smart%20Gear%20থেকে%20নতুন%20WiFi%20সংযোগ%20নিতে%20চাই"><b>🌐</b><span><strong>নতুন WiFi নিতে</strong><small>সংযোগের তথ্য ও আবেদন</small></span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Smart%20Gear%20থেকে%20নতুন%20Dish%20সংযোগ%20নিতে%20চাই"><b>📡</b><span><strong>নতুন Dish নিতে</strong><small>সংযোগের তথ্য ও আবেদন</small></span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=নিজের%20ডিভাইসের%20Mobile%20Lock%20সংক্রান্ত%20বৈধ%20সার্ভিস%20জানতে%20চাই"><b>🔒</b><span><strong>Mobile Lock সার্ভিস</strong><small>নিজের ডিভাইসের সহায়তা</small></span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=নিজের%20iPhone-এর%20বৈধ%20সার্ভিস%20ও%20সমস্যা%20সমাধান%20সম্পর্কে%20জানতে%20চাই"><b>📱</b><span><strong>iPhone সার্ভিস</strong><small>মালিকানা যাচাই সাপেক্ষে</small></span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Software%20সংক্রান্ত%20তথ্য%20ও%20সার্ভিস%20জানতে%20চাই"><b>💻</b><span><strong>Software তথ্য ও সার্ভিস</strong><small>প্রশ্ন করুন</small></span></a>
+<header class="sg-head">
+<a href="/">← SMART GEAR হোম</a>
+<strong>✦ SPECIAL SERVICE</strong>
+<span class="sg-status">সার্ভিস অনলাইন</span>
+</header>
+<section class="sg-title">
+<span class="sg-kicker">✧ SMART GEAR EXPERIENCE ✧</span>
+<h1>Special Service</h1>
+<p>আপনার প্রয়োজনীয় ডিজিটাল, গেমিং ও ডিভাইস-সংক্রান্ত সার্ভিস—এক জায়গায়, সহজ ও দ্রুত যোগাযোগের সুবিধাসহ।</p>
+<div class="sg-sub">EXPLORE OUR PREMIUM SERVICES</div>
 </section>
-<form class="sg-complaint" id="sgComplaintForm"><h2>📝 অভিযোগ বক্স</h2>
-<input id="sgComplaintName" placeholder="আপনার নাম" required>
-<input id="sgComplaintPhone" type="tel" placeholder="মোবাইল নম্বর" required>
-<textarea id="sgComplaintText" placeholder="আপনার অভিযোগ লিখুন..." required></textarea>
-<button type="submit">WhatsApp-এ অভিযোগ পাঠান</button></form>
+<section class="sg-grid" aria-label="বিশেষ সার্ভিস">
+<a class="sg-card" href="game-zone.html"><span class="sg-icon">🎮</span><span class="sg-copy"><strong>Smart Gear Game Zone</strong><small>গেমিং জগৎ ঘুরে দেখুন</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="ff-topup.html"><span class="sg-icon">💎</span><span class="sg-copy"><strong>Free Fire Diamond Top-Up</strong><small>UID দিয়ে টপ-আপ অর্ডার করুন</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Smart%20Gear%20থেকে%20নতুন%20WiFi%20সংযোগ%20নিতে%20চাই"><span class="sg-icon">🌐</span><span class="sg-copy"><strong>নতুন WiFi নিতে</strong><small>নতুন সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Smart%20Gear%20থেকে%20নতুন%20Dish%20সংযোগ%20নিতে%20চাই"><span class="sg-icon">📡</span><span class="sg-copy"><strong>নতুন Dish নিতে</strong><small>Dish সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="https://wa.me/8801854673321?text=নিজের%20ডিভাইসের%20Mobile%20Lock%20সংক্রান্ত%20বৈধ%20সার্ভিস%20জানতে%20চাই"><span class="sg-icon">🔒</span><span class="sg-copy"><strong>Mobile Lock সার্ভিস</strong><small>নিজের ডিভাইসের বৈধ সহায়তা</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="https://wa.me/8801854673321?text=নিজের%20iPhone-এর%20বৈধ%20সার্ভিস%20ও%20সমস্যা%20সমাধান%20সম্পর্কে%20জানতে%20চাই"><span class="sg-icon">📱</span><span class="sg-copy"><strong>iPhone সার্ভিস</strong><small>মালিকানা যাচাই সাপেক্ষে সহায়তা</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Software%20সংক্রান্ত%20তথ্য%20ও%20সার্ভিস%20জানতে%20চাই"><span class="sg-icon">💻</span><span class="sg-copy"><strong>Software তথ্য ও সার্ভিস</strong><small>সফটওয়্যার বিষয়ে প্রশ্ন করুন</small></span><span class="sg-go">›</span></a>
+</section>
+<form class="sg-complaint" id="sgComplaintForm">
+<h2>📝 অভিযোগ ও মতামত</h2>
+<p>কোনো সমস্যা বা পরামর্শ থাকলে নিচের ফর্মটি পূরণ করে WhatsApp-এ পাঠান।</p>
+<div class="sg-fields">
+<input id="sgComplaintName" placeholder="আপনার নাম" autocomplete="name" required>
+<input id="sgComplaintPhone" type="tel" placeholder="মোবাইল নম্বর" autocomplete="tel" required>
+<textarea id="sgComplaintText" placeholder="আপনার অভিযোগ বা মতামত লিখুন..." required></textarea>
+</div>
+<button type="submit">WhatsApp-এ পাঠান&nbsp; ↗</button>
+</form>
+<footer class="sg-foot">SMART GEAR · SMART SERVICE · BETTER EXPERIENCE</footer>
 </main>
 <script>
-document.getElementById('sgComplaintForm').addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('sgComplaintName').value.trim(),p=document.getElementById('sgComplaintPhone').value.trim(),m=document.getElementById('sgComplaintText').value.trim();if(!n||!p||!m)return;const msg='SMART GEAR অভিযোগ\nনাম: '+n+'\nমোবাইল: '+p+'\nঅভিযোগ: '+m;window.open('https://wa.me/8801854673321?text='+encodeURIComponent(msg),'_blank','noopener');});
+document.getElementById('sgComplaintForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const n=document.getElementById('sgComplaintName').value.trim();
+ const p=document.getElementById('sgComplaintPhone').value.trim();
+ const m=document.getElementById('sgComplaintText').value.trim();
+ if(!n||!p||!m)return;
+ const msg='SMART GEAR অভিযোগ / মতামত\nনাম: '+n+'\nমোবাইল: '+p+'\nবিস্তারিত: '+m;
+ window.open('https://wa.me/8801854673321?text='+encodeURIComponent(msg),'_blank','noopener');
+});
 </script>
-</body></html>
+</body>
+</html>
