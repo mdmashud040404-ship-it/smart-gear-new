@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bn">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087f70"><meta name="description" content="SMART GEAR — আপনার প্রয়োজনীয় গ্যাজেট, এক জায়গায়।"><title>SMART GEAR | Online Store</title><link rel="stylesheet" href="style.css?v=product-swipe-gallery-1"><style>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087f70"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/manifest.webmanifest"><meta name="description" content="SMART GEAR — আপনার প্রয়োজনীয় গ্যাজেট, এক জায়গায়।"><title>SMART GEAR | Online Store</title><link rel="stylesheet" href="style.css?v=product-swipe-gallery-1"><style>
 .owner-corner{display:none!important}
 .owner-banner{position:relative;isolation:isolate;display:flex;align-items:center;gap:clamp(12px,3vw,28px);margin:16px auto 20px;padding:clamp(12px,2.4vw,24px);width:min(100% - 24px,1200px);min-height:150px;overflow:hidden;border-radius:20px;background:linear-gradient(115deg,#062b45,#075f70 55%,#061d35);color:#fff;box-shadow:0 14px 30px #062b4540;transform-style:preserve-3d;animation:ownerFloat 5s ease-in-out infinite}
 .owner-banner:before{content:"";position:absolute;inset:-45%;z-index:-1;background:linear-gradient(115deg,transparent 35%,#ffffff18 48%,transparent 60%);transform:translateX(-60%) rotateY(18deg);animation:ownerShine 7s ease-in-out infinite}
@@ -42,7 +42,7 @@
 </head>
 <body>
 
-<div class="deal-ribbon"><span>✦ SMART GEAR</span><span>সারা বাংলাদেশে ডেলিভারি</span><span>চট্টগ্রামে ৳৮০ · অন্যান্য জেলায় ৳১৫০</span></div>
+<div id="sgOfflineStatus" role="status" aria-live="polite" style="display:none;position:sticky;top:0;z-index:1000;padding:7px 12px;text-align:center;background:#fff3cd;color:#704d00;font-weight:700;font-size:13px">অফলাইন মোড: সংরক্ষিত তথ্য দেখছেন</div><div class="deal-ribbon"><span>✦ SMART GEAR</span><span>সারা বাংলাদেশে ডেলিভারি</span><span>চট্টগ্রামে ৳৮০ · অন্যান্য জেলায় ৳১৫০</span></div>
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><input id="search" type="search" placeholder="পণ্য খুঁজুন..." aria-label="পণ্য খুঁজুন"><a class="sg-top-live-tv" href="/live-tv.html"><span class="sg-tv-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m8 2 4 3 4-3M8 10h8M8 14h5"/></svg></span><span>LIVE TV</span></a><a class="head-action" href="cart.html">🛒 <span>কার্ট</span></a></header>
 <nav aria-label="প্রধান মেনু"><a href="special-services.html">⭐ Smart Gear স্পেশাল সার্ভিস</a><a href="#products">সব পণ্য</a><a href="#categories">ক্যাটাগরি</a><a href="/orders.html">আমার অর্ডার</a><a href="/account.html">আমার অ্যাকাউন্ট</a><a href="#contact">যোগাযোগ</a></nav>
 <main>
@@ -72,4 +72,4 @@
 </section>
 <footer>© SMART GEAR · আপনার বিশ্বস্ত অনলাইন স্টোর</footer>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js?v=product-swipe-gallery-1"></script><script src="mithi-tts.js"></script><script src="voice-download.js"></script><script src="assistant.js"></script>
-</body></html>
+<script id="sg-register-sw">(function(){function update(){var el=document.getElementById("sgOfflineStatus");if(el){el.style.display=navigator.onLine?"none":"block";el.textContent=navigator.onLine?"":"অফলাইন মোড: আগে সংরক্ষিত পণ্য ও পেজ দেখছেন";}}window.addEventListener("online",update);window.addEventListener("offline",update);update();if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(e){console.warn("Offline cache unavailable",e);});});}})();</script></body></html>
