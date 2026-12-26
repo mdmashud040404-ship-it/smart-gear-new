@@ -982,3 +982,6 @@ body.sg-modal-open{overflow:hidden}
 
 
 .sg-product-spec-block{margin:14px 0;padding:14px;border-radius:12px;background:#f4f6f8}.sg-product-spec-block h3{margin:0 0 10px;font-size:16px}.sg-product-spec-block ul{margin:0;padding-left:20px;display:grid;gap:7px}.sg-product-spec-block li{padding:7px 10px;background:#fff;border-radius:8px}.sg-compatible-tags{display:flex;flex-wrap:wrap;gap:8px}.sg-compatible-tags span{display:inline-flex;padding:7px 13px;border-radius:20px;background:#111;color:#fff;font-size:13px}
+
+/* Product image recognition control */
+.sg-ai-image-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #8bd9c6!important;border-radius:10px!important;padding:8px 11px!important;background:linear-gradient(135deg,#e8fff7,#d8f2ff)!important;color:#075f55!important;font-size:12px!important;font-weight:800!important;cursor:pointer;white-space:nowrap}.sg-ai-tools{flex-wrap:wrap;align-items:center}.sg-ai-tools #sgAiImageStatus{font-size:11px;color:#176b5d;max-width:100%;overflow-wrap:anywhere}
