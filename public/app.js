@@ -63,15 +63,25 @@ load();
    if(!response.ok)throw new Error(payload.error||'ছবি বিশ্লেষণ করা যায়নি।');
    const identified=String(payload.answer||'').trim();
    if(!identified)throw new Error('ছবি থেকে পণ্য শনাক্ত করা যায়নি।');
-   const words=identified.toLocaleLowerCase().match(/[a-z0-9\u0980-\u09ff]{3,}/g)||[];
-   const stop=new Set(['the','and','with','this','that','product','image','photo','ছবিতে','পণ্যটি','একটি','হলো','হতে','পারে','এটি','এর','জন্য','সাথে','দেখা','যাচ্ছে']);
+   const cleanText=identified
+    .replace(/আসসালামু আলাইকুম!?/gi,'')
+    .replace(/আমি\s+SMART\s+GEAR\s+Assistant[^\n.!?]*[.!?]?/gi,'')
+    .replace(/ওয়েবসাইট ও অন্যান্য বিষয়ে কী জানতে চান\??/gi,'')
+    .trim();
+   const detailOnly=cleanText||identified;
+   const modelMatch=detailOnly.match(/(?:মডেল\s*[:：-]?\s*|\bmodel\s*[:：-]?\s*)([A-Z0-9][A-Z0-9._/-]{1,})/i);
+   const modelCode=modelMatch?.[1]?.toLocaleLowerCase()||'';
+   const words=detailOnly.toLocaleLowerCase().match(/[a-z0-9\u0980-\u09ff]{3,}/g)||[];
+   const stop=new Set(['the','and','with','this','that','product','image','photo','brand','model','charger','পণ্যটি','একটি','হলো','হতে','পারে','এটি','এর','জন্য','সাথে','দেখা','যাচ্ছে','ব্র্যান্ড','মডেল','পণ্য','চার্জার','মোবাইল']);
    const terms=[...new Set(words.filter(w=>!stop.has(w)))];
    const ranked=(products||[]).map(p=>{
     const hay=[p.name,p.category,p.description,p.quick_overview,p.product_compatible].join(' ').toLocaleLowerCase();
+    const modelFound=modelCode ? hay.includes(modelCode) : false;
     const score=terms.reduce((n,w)=>n+(hay.includes(w)?1:0),0);
-    return {p,score};
-   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12);
-   const detailText=identified.replace(/\*\*/g,'').replace(/\*/g,'').replace(/^\s*[-•]\s*/gm,'• ');
+    return {p,score,modelFound};
+   }).filter(x=>modelCode ? x.modelFound : x.score>=2)
+     .sort((a,b)=>Number(b.modelFound)-Number(a.modelFound)||b.score-a.score).slice(0,6);
+   const detailText=detailOnly.replace(/\*\*/g,'').replace(/\*/g,'').replace(/^\s*[-•]\s*/gm,'• ');
     const detailHtml=esc(detailText).replace(/\r?\n/g,'<br>');
     box.innerHTML='<h3>📷 ছবি দিয়ে খোঁজার ফলাফল</h3><p class="sg-scan-status">AI শনাক্ত করেছে</p><div class="sg-scan-identification"><strong>পণ্যের শনাক্তকরণের বিস্তারিত</strong><div>'+detailHtml+'</div></div>'+(ranked.length?'<div class="grid">'+ranked.map(x=>card(x.p)).join('')+'</div>':'<article class="sg-stock-alert" role="status" aria-live="polite"><div class="sg-stock-orbit sg-stock-orbit-one"></div><div class="sg-stock-orbit sg-stock-orbit-two"></div><div class="sg-stock-alert-top"><span class="sg-stock-icon" aria-hidden="true">✦</span><span class="sg-stock-status-pill"><i></i> PRODUCT STATUS</span></div><div class="sg-stock-visual" aria-hidden="true"><div class="sg-stock-cube"><span>SG</span></div><span class="sg-stock-spark sg-stock-spark-one">✦</span><span class="sg-stock-spark sg-stock-spark-two">✧</span></div><h4>🔍 পণ্যটি সফলভাবে শনাক্ত করা হয়েছে!</h4><p>💙 এই মুহূর্তে পণ্যটি আমাদের স্টকে উপলভ্য নেই।</p><div class="sg-stock-next"><span class="sg-stock-next-icon">↗</span><span><strong>তবে চিন্তার কিছু নেই!</strong><small>পরবর্তী স্টক আপডেটে পণ্যটি SMART GEAR-এ যুক্ত হতে পারে।</small></span></div><div class="sg-stock-footer">📢 নতুন স্টক ও পণ্যের আপডেট জানতে আমাদের ওয়েবসাইটে চোখ রাখুন।</div><b class="sg-stock-brand">SMART GEAR <span>— আপনার পছন্দ, আমাদের অগ্রাধিকার!</span></b></article>');
    box.scrollIntoView({behavior:'smooth',block:'start'});
