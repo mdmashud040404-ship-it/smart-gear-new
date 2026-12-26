@@ -4,14 +4,18 @@
  input.required=false;
  let lastAnswer='';
  let selectedImage=null;
- const imagePicker=document.createElement('input');
+ const imagePicker=document.getElementById('sgAiImagePicker')||document.createElement('input');
  imagePicker.type='file'; imagePicker.accept='image/jpeg,image/png,image/webp'; imagePicker.hidden=true;
  imagePicker.setAttribute('aria-label','পণ্যের ছবি নির্বাচন করুন');
- const imageButton=document.createElement('button');
- imageButton.type='button'; imageButton.textContent='📷 ছবি দিন'; imageButton.className='sg-ai-read-btn';
- imageButton.style.margin='6px 4px'; imageButton.addEventListener('click',()=>imagePicker.click());
- const imageStatus=document.createElement('span'); imageStatus.style.fontSize='12px'; imageStatus.style.margin='4px';
- form.appendChild(imageButton); form.appendChild(imagePicker); form.appendChild(imageStatus);
+ imagePicker.id='sgAiImagePicker';
+ const imageButton=document.getElementById('sgAiImageButton')||document.createElement('button');
+ imageButton.type='button'; imageButton.textContent='📷 ছবি দিন'; imageButton.className='sg-ai-image-btn';
+ imageButton.addEventListener('click',()=>imagePicker.click());
+ const imageStatus=document.getElementById('sgAiImageStatus')||document.createElement('span');
+ imageStatus.id='sgAiImageStatus'; imageStatus.style.fontSize='12px'; imageStatus.style.margin='4px';
+ if(!document.getElementById('sgAiImageButton'))form.appendChild(imageButton);
+ if(!document.getElementById('sgAiImagePicker'))form.appendChild(imagePicker);
+ if(!document.getElementById('sgAiImageStatus'))form.appendChild(imageStatus);
  imagePicker.addEventListener('change',()=>{
   const file=imagePicker.files&&imagePicker.files[0];
   if(!file){selectedImage=null;imageStatus.textContent='';return;}
