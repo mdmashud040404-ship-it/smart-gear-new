@@ -40,3 +40,40 @@ window.orderNow=(id,qty=1)=>{const count=Math.max(1,Math.min(99,Number(qty)||1))
 document.addEventListener('click',async e=>{const copy=e.target.closest('[data-copy-coupon]');if(copy){const code=copy.dataset.copyCoupon;try{await navigator.clipboard.writeText(code);copy.textContent='কপি হয়েছে ✓'}catch(err){const t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();try{document.execCommand('copy');copy.textContent='কপি হয়েছে ✓'}catch(e){copy.textContent=code}t.remove()}return}const b=e.target.closest('[data-order]');if(b){orderNow(b.dataset.order);return}const x=e.target.closest('[data-social]');if(!x){const productCard=e.target.closest('.product[data-product]');if(productCard&&!e.target.closest('button,a'))showProductDetails(productCard.dataset.product);return}const id=x.dataset.id,act=x.dataset.social,s=getSocial(id);if(act==='like'){s.liked=!s.liked;s.likes=Math.max(0,Number(s.likes||0)+(s.liked?1:-1));localStorage.setItem(socialKey(id),JSON.stringify(s));render()}else if(act==='save'){s.saved=!s.saved;localStorage.setItem(socialKey(id),JSON.stringify(s));render()}else if(act==='comment'){renderCommentModal(id)}else if(act==='share'){const p=products.find(v=>String(v.id)===String(id));const url=location.origin+'/#products';try{if(navigator.share)await navigator.share({title:p?.name||'SMART GEAR',text:'SMART GEAR-এ পণ্যটি দেখুন',url});else{await navigator.clipboard.writeText(url);alert('লিংক কপি হয়েছে')}}catch(err){}}});
 document.getElementById('search')?.addEventListener('input',render);
 load();
+
+/* SMART GEAR Product Scan: identify a photo, then match only active catalog items */
+(function(){
+ const button=document.getElementById('sgProductScanBtn'),picker=document.getElementById('sgProductScanFile');
+ if(!button||!picker)return;
+ button.addEventListener('click',()=>picker.click());
+ picker.addEventListener('change',async()=>{
+  const file=picker.files&&picker.files[0];if(!file)return;
+  if(!/^image\//.test(file.type)||file.size>5*1024*1024){alert('৫ MB-এর মধ্যে একটি ছবি নির্বাচন করুন।');picker.value='';return;}
+  let box=document.getElementById('sgProductScanResults');
+  if(!box){box=document.createElement('section');box.id='sgProductScanResults';box.className='sg-scan-results';document.getElementById('products')?.prepend(box);}
+  box.innerHTML='<p class="sg-scan-status">ছবি বিশ্লেষণ করে SMART GEAR-এর পণ্য খোঁজা হচ্ছে…</p>';
+  button.disabled=true;
+  try{
+   const reader=new FileReader();
+   const dataUrl=await new Promise((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file)});
+   const cfg=window.SG_CONFIG||{};
+   if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw new Error('AI সংযোগের কনফিগারেশন পাওয়া যায়নি।');
+   const response=await fetch(cfg.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/quick-processor',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY},body:JSON.stringify({message:'ছবিতে থাকা পণ্যটির সংক্ষিপ্ত সঠিক নাম, ব্র্যান্ড, মডেল ও প্রধান বৈশিষ্ট্য শনাক্ত করো। শুধু শনাক্তকরণের তথ্য দাও।',image:{mimeType:file.type,data:dataUrl.split(',')[1]||''}})});
+   const payload=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(payload.error||'ছবি বিশ্লেষণ করা যায়নি।');
+   const identified=String(payload.answer||'').trim();
+   if(!identified)throw new Error('ছবি থেকে পণ্য শনাক্ত করা যায়নি।');
+   const words=identified.toLocaleLowerCase().match(/[a-z0-9\u0980-\u09ff]{3,}/g)||[];
+   const stop=new Set(['the','and','with','this','that','product','image','photo','ছবিতে','পণ্যটি','একটি','হলো','হতে','পারে','এটি','এর','জন্য','সাথে','দেখা','যাচ্ছে']);
+   const terms=[...new Set(words.filter(w=>!stop.has(w)))];
+   const ranked=(products||[]).map(p=>{
+    const hay=[p.name,p.category,p.description,p.quick_overview,p.product_compatible].join(' ').toLocaleLowerCase();
+    const score=terms.reduce((n,w)=>n+(hay.includes(w)?1:0),0);
+    return {p,score};
+   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12);
+   box.innerHTML='<h3>📷 ছবি দিয়ে খোঁজার ফলাফল</h3><p class="sg-scan-status">AI শনাক্ত করেছে: '+esc(identified)+'</p>'+(ranked.length?'<div class="grid">'+ranked.map(x=>card(x.p)).join('')+'</div>':'<p>শনাক্ত করা বর্ণনার সঙ্গে SMART GEAR-এর সক্রিয় পণ্যের সরাসরি মিল পাওয়া যায়নি। অন্য কোণ থেকে পরিষ্কার ছবি দিয়ে চেষ্টা করুন।');
+   box.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){box.innerHTML='<p class="sg-scan-status">'+esc(err.message||'সমস্যা হয়েছে। আবার চেষ্টা করুন।')+'</p>';}
+  finally{button.disabled=false;picker.value='';}
+ });
+})();
