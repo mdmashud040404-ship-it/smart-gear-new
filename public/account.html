@@ -33,4 +33,4 @@ async function loadAccount(){
 }
 document.getElementById('signOut').addEventListener('click',async()=>{if(!db)return;const {error}=await db.auth.signOut();if(error){msg.textContent='লগআউট করা যায়নি। আবার চেষ্টা করুন।';return}location.href='login.html'});
 loadAccount();
-</script></body></html>
+</script><script src="/network-mode.js?v=1"></script></body></html>
