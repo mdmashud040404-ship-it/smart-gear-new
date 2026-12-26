@@ -1106,3 +1106,14 @@ body.sg-modal-open{overflow:hidden}
   .sg-scan-status.sg-scan-loading::after{animation:none!important}
   .sg-scan-status.sg-scan-loading{transform:none;filter:none}
 }
+
+
+/* SMART GEAR personalized recommendation section */
+.sg-recommendations{margin:18px 0 24px;padding:clamp(15px,2.5vw,24px);border:1px solid #c9e5f7;border-radius:22px;background:radial-gradient(ellipse at 8% 0%,#e5f5ff 0,transparent 52%),linear-gradient(135deg,#fff,#f5faff);box-shadow:0 14px 36px rgba(14,77,130,.09);}
+.sg-recommendations[hidden]{display:none!important}
+.sg-recommendations .section-kicker{color:#1676bd}
+.sg-recommendations h2{color:#103b63}
+.sg-recommendations #sgRecommendationGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.sg-recommendations .product{border:1px solid #d8e9f6;box-shadow:0 9px 22px rgba(17,75,121,.09)}
+.sg-recommendations .product:before{background:linear-gradient(90deg,#2387d8,#7c5cff,#23c8b5);opacity:1}
+@media(max-width:520px){.sg-recommendations{padding:13px;border-radius:17px}.sg-recommendations #sgRecommendationGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-recommendations .section-heading{gap:8px}.sg-recommendations .heading-note{max-width:105px}}
