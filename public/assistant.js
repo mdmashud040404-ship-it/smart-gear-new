@@ -1,6 +1,7 @@
 (function(){
  const panel=document.getElementById('sgAiPanel'),open=document.getElementById('sgAiOpen'),close=document.getElementById('sgAiClose');
  const form=document.getElementById('sgAiForm'),input=document.getElementById('sgAiInput'),messages=document.getElementById('sgAiMessages');
+ input.required=false;
  let lastAnswer='';
  let selectedImage=null;
  const imagePicker=document.createElement('input');
