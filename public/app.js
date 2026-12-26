@@ -46,19 +46,39 @@ load();
  const button=document.getElementById('sgProductScanBtn'),picker=document.getElementById('sgProductScanFile');
  if(!button||!picker)return;
  button.addEventListener('click',()=>picker.click());
+ async function prepareScanImage(file){
+  const limit=4.5*1024*1024;
+  if(file.size<=limit)return {blob:file,mimeType:file.type};
+  let bitmap=null,url=null;
+  try{
+   if('createImageBitmap'in window)bitmap=await createImageBitmap(file);
+   else{url=URL.createObjectURL(file);bitmap=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=url});}
+   const sourceWidth=bitmap.width,sourceHeight=bitmap.height;let maxSide=1800;
+   for(let attempt=0;attempt<5;attempt++){
+    const scale=Math.min(1,maxSide/Math.max(sourceWidth,sourceHeight)),canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(sourceWidth*scale));canvas.height=Math.max(1,Math.round(sourceHeight*scale));
+    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('ছবি কমপ্রেস করা যাচ্ছে না।');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    for(let quality=.84;quality>=.48;quality-=.09){const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<=limit)return {blob,mimeType:'image/jpeg'};}
+    maxSide=Math.round(maxSide*.78);
+   }
+   throw new Error('ছবিটি ছোট করা যায়নি। অন্য ছবি নির্বাচন করুন।');
+  }finally{if(bitmap&&typeof bitmap.close==='function')bitmap.close();if(url)URL.revokeObjectURL(url);}
+ }
  picker.addEventListener('change',async()=>{
   const file=picker.files&&picker.files[0];if(!file)return;
-  if(!/^image\//.test(file.type)||file.size>5*1024*1024){alert('৫ MB-এর মধ্যে একটি ছবি নির্বাচন করুন।');picker.value='';return;}
+  if(!/^image\\//.test(file.type)){alert('JPG, PNG বা WEBP ছবি নির্বাচন করুন।');picker.value='';return;}
   let box=document.getElementById('sgProductScanResults');
   if(!box){box=document.createElement('section');box.id='sgProductScanResults';box.className='sg-scan-results';document.getElementById('products')?.prepend(box);}
   box.innerHTML='<p class="sg-scan-status sg-scan-loading" role="status" aria-live="polite">ছবি বিশ্লেষণ করে SMART GEAR-এর পণ্য খোঁজা হচ্ছে…</p>';
   button.disabled=true;
   try{
+   const prepared=await prepareScanImage(file);
    const reader=new FileReader();
-   const dataUrl=await new Promise((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file)});
+   const dataUrl=await new Promise((resolve,reject)=>{reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(prepared.blob)});
    const cfg=window.SG_CONFIG||{};
    if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw new Error('AI সংযোগের কনফিগারেশন পাওয়া যায়নি।');
-   const response=await fetch(cfg.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/quick-processor',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY},body:JSON.stringify({message:'ছবিতে থাকা পণ্যটির সংক্ষিপ্ত সঠিক নাম, ব্র্যান্ড, মডেল ও প্রধান বৈশিষ্ট্য শনাক্ত করো। শুধু শনাক্তকরণের তথ্য দাও।',image:{mimeType:file.type,data:dataUrl.split(',')[1]||''}})});
+   const response=await fetch(cfg.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/quick-processor',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY},body:JSON.stringify({message:'ছবিতে থাকা পণ্যটির সংক্ষিপ্ত সঠিক নাম, ব্র্যান্ড, মডেল ও প্রধান বৈশিষ্ট্য শনাক্ত করো। শুধু শনাক্তকরণের তথ্য দাও।',image:{mimeType:prepared.mimeType,data:dataUrl.split(',')[1]||''}})});
    const payload=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(payload.error||'ছবি বিশ্লেষণ করা যায়নি।');
    const identified=String(payload.answer||'').trim();
