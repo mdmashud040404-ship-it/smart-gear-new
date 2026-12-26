@@ -21,4 +21,4 @@ const trackingParams=new URLSearchParams(location.search);if(trackingParams.get(
 init();return}await init()}))}
 init().catch(error=>{const msg=document.getElementById('msg');if(msg)msg.textContent=!navigator.onLine?'আপনি এখন অফলাইনে আছেন। অর্ডারের তথ্য দেখতে ইন্টারনেট চালু করুন।':'অর্ডার লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';console.warn('SMART GEAR order loading:',error)});
 window.addEventListener('online',()=>{const msg=document.getElementById('msg');if(msg&&msg.textContent.includes('অফলাইনে'))init().catch(()=>{msg.textContent='অর্ডার লোড করা যায়নি। আবার চেষ্টা করুন।'})});
-</script></body></html>
+</script><script src="/network-mode.js?v=1"></script></body></html>
