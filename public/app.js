@@ -67,7 +67,7 @@ load();
  }
  picker.addEventListener('change',async()=>{
   const file=picker.files&&picker.files[0];if(!file)return;
-  if(!/^image\\//.test(file.type)){alert('JPG, PNG বা WEBP ছবি নির্বাচন করুন।');picker.value='';return;}
+  if(!/^image\//.test(file.type)){alert('JPG, PNG বা WEBP ছবি নির্বাচন করুন।');picker.value='';return;}
   let box=document.getElementById('sgProductScanResults');
   if(!box){box=document.createElement('section');box.id='sgProductScanResults';box.className='sg-scan-results';document.getElementById('products')?.prepend(box);}
   box.innerHTML='<p class="sg-scan-status sg-scan-loading" role="status" aria-live="polite">ছবি বিশ্লেষণ করে SMART GEAR-এর পণ্য খোঁজা হচ্ছে…</p>';
