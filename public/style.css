@@ -985,3 +985,79 @@ body.sg-modal-open{overflow:hidden}
 
 /* Product image recognition control */
 .sg-ai-image-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #8bd9c6!important;border-radius:10px!important;padding:8px 11px!important;background:linear-gradient(135deg,#e8fff7,#d8f2ff)!important;color:#075f55!important;font-size:12px!important;font-weight:800!important;cursor:pointer;white-space:nowrap}.sg-ai-tools{flex-wrap:wrap;align-items:center}.sg-ai-tools #sgAiImageStatus{font-size:11px;color:#176b5d;max-width:100%;overflow-wrap:anywhere}
+
+
+/* Product Scan — animated 3D loading highlight (active only while analysing) */
+.sg-scan-status.sg-scan-loading{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:fit-content;
+  max-width:100%;
+  margin:14px auto;
+  padding:13px 18px;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(92,190,255,.72);
+  border-radius:15px;
+  color:#eaf8ff;
+  background:linear-gradient(120deg,#071b3d 0%,#075b91 42%,#123c78 72%,#071b3d 100%);
+  background-size:220% 220%;
+  box-shadow:0 8px 22px rgba(0,119,210,.28),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -5px 12px rgba(0,0,0,.2);
+  font-weight:850;
+  line-height:1.65;
+  text-align:center;
+  text-shadow:0 1px 7px rgba(75,201,255,.65);
+  transform:perspective(650px) rotateX(3deg) translateZ(0);
+  animation:sgScan3DGlow 3s ease-in-out infinite,sgScan3DFloat 2.8s ease-in-out infinite;
+}
+.sg-scan-status.sg-scan-loading::before{
+  content:"";
+  flex:0 0 9px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#8fffe0;
+  box-shadow:0 0 0 4px rgba(143,255,224,.13),0 0 14px 4px #54f5df;
+  animation:sgScanDotPulse 1.15s ease-in-out infinite;
+}
+.sg-scan-status.sg-scan-loading::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-60%;
+  left:-45%;
+  width:34%;
+  height:220%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.27),transparent);
+  transform:skewX(-22deg);
+  animation:sgScanShimmer 2.4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes sgScan3DGlow{
+  0%,100%{background-position:0% 50%;box-shadow:0 7px 18px rgba(0,119,210,.22),inset 0 1px 0 rgba(255,255,255,.2)}
+  50%{background-position:100% 50%;box-shadow:0 10px 28px rgba(0,190,255,.4),0 0 0 2px rgba(77,203,255,.12),inset 0 1px 0 rgba(255,255,255,.34)}
+}
+@keyframes sgScan3DFloat{
+  0%,100%{transform:perspective(650px) rotateX(3deg) translateY(0) translateZ(0)}
+  50%{transform:perspective(650px) rotateX(0deg) translateY(-3px) translateZ(5px)}
+}
+@keyframes sgScanDotPulse{
+  0%,100%{transform:scale(.82);opacity:.78}
+  50%{transform:scale(1.18);opacity:1}
+}
+@keyframes sgScanShimmer{
+  0%,20%{left:-45%;opacity:0}
+  35%{opacity:1}
+  70%,100%{left:125%;opacity:0}
+}
+@media(max-width:480px){
+  .sg-scan-status.sg-scan-loading{width:100%;box-sizing:border-box;padding:12px 13px;font-size:13px;border-radius:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sg-scan-status.sg-scan-loading,
+  .sg-scan-status.sg-scan-loading::before,
+  .sg-scan-status.sg-scan-loading::after{animation:none!important}
+  .sg-scan-status.sg-scan-loading{transform:none}
+}
