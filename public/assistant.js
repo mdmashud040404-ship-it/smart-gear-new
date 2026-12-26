@@ -19,7 +19,7 @@
  imagePicker.addEventListener('change',()=>{
   const file=imagePicker.files&&imagePicker.files[0];
   if(!file){selectedImage=null;imageStatus.textContent='';return;}
-  if(!/^image\\/(jpeg|png|webp)$/.test(file.type)){imagePicker.value='';selectedImage=null;imageStatus.textContent='JPG, PNG বা WEBP ছবি দিন।';return;}
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){imagePicker.value='';selectedImage=null;imageStatus.textContent='JPG, PNG বা WEBP ছবি দিন।';return;}
   if(file.size>5*1024*1024){imagePicker.value='';selectedImage=null;imageStatus.textContent='ছবির সাইজ ৫ MB-এর মধ্যে রাখুন।';return;}
   const reader=new FileReader();
   reader.onload=()=>{selectedImage={mimeType:file.type,data:String(reader.result).split(',')[1]||''};imageStatus.textContent='ছবি প্রস্তুত: '+file.name;};
