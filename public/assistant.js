@@ -2,6 +2,25 @@
  const panel=document.getElementById('sgAiPanel'),open=document.getElementById('sgAiOpen'),close=document.getElementById('sgAiClose');
  const form=document.getElementById('sgAiForm'),input=document.getElementById('sgAiInput'),messages=document.getElementById('sgAiMessages');
  let lastAnswer='';
+ let selectedImage=null;
+ const imagePicker=document.createElement('input');
+ imagePicker.type='file'; imagePicker.accept='image/jpeg,image/png,image/webp'; imagePicker.hidden=true;
+ imagePicker.setAttribute('aria-label','পণ্যের ছবি নির্বাচন করুন');
+ const imageButton=document.createElement('button');
+ imageButton.type='button'; imageButton.textContent='📷 ছবি দিন'; imageButton.className='sg-ai-read-btn';
+ imageButton.style.margin='6px 4px'; imageButton.addEventListener('click',()=>imagePicker.click());
+ const imageStatus=document.createElement('span'); imageStatus.style.fontSize='12px'; imageStatus.style.margin='4px';
+ form.appendChild(imageButton); form.appendChild(imagePicker); form.appendChild(imageStatus);
+ imagePicker.addEventListener('change',()=>{
+  const file=imagePicker.files&&imagePicker.files[0];
+  if(!file){selectedImage=null;imageStatus.textContent='';return;}
+  if(!/^image\\/(jpeg|png|webp)$/.test(file.type)){imagePicker.value='';selectedImage=null;imageStatus.textContent='JPG, PNG বা WEBP ছবি দিন।';return;}
+  if(file.size>5*1024*1024){imagePicker.value='';selectedImage=null;imageStatus.textContent='ছবির সাইজ ৫ MB-এর মধ্যে রাখুন।';return;}
+  const reader=new FileReader();
+  reader.onload=()=>{selectedImage={mimeType:file.type,data:String(reader.result).split(',')[1]||''};imageStatus.textContent='ছবি প্রস্তুত: '+file.name;};
+  reader.onerror=()=>{selectedImage=null;imageStatus.textContent='ছবি পড়া যায়নি। আবার নির্বাচন করুন।';};
+  reader.readAsDataURL(file);
+ });
  let activeSpeechButton=null;
  function stopSpeechPlayback(){try{window.speechSynthesis?.cancel();}catch(_){}try{window.SGMithi?.stop();}catch(_){}}
  function resetSpeechButton(){if(activeSpeechButton){activeSpeechButton.textContent='🔊';activeSpeechButton.title='শুনতে চাপ দিন';activeSpeechButton.dataset.playing='false';activeSpeechButton=null;}}
@@ -10,8 +29,8 @@
  form.addEventListener('submit',async e=>{
   e.preventDefault();
   const message=input.value.trim();
-  if(!message)return;
-  add(message,'user');
+  if(!message&&!selectedImage){return;}
+  add((message||'এই ছবির পণ্যের নাম ও বিস্তারিত বলুন।')+(selectedImage?' [ছবি যুক্ত]':''),'user');
   input.value='';
   const bot=add('','bot');
   bot.textContent='উত্তর আসছে…';
@@ -20,12 +39,13 @@
    const cfg=window.SG_CONFIG||{};
    if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)throw new Error('Supabase public configuration পাওয়া যায়নি।');
    const endpoint=cfg.SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/quick-processor';
-   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY},body:JSON.stringify({message})});
+   const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY},body:JSON.stringify({message:message||'ছবির পণ্যটি শনাক্ত করে নাম, ধরন, দৃশ্যমান বৈশিষ্ট্য ও বিস্তারিত বলুন।',image:selectedImage})});
    const data=await r.json().catch(()=>({}));
    if(!r.ok)throw new Error(data.error||'এই মুহূর্তে উত্তর পাওয়া যাচ্ছে না।');
    answer=String(data.answer||'').trim();
    if(!answer)throw new Error('AI থেকে উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।');
    lastAnswer=answer.trim();
+   selectedImage=null;imagePicker.value='';imageStatus.textContent='';
    bot.textContent=lastAnswer;
    addSpeakControl(bot,lastAnswer);
    const productWords=/\b(review|রিভিউ|পর্যালোচনা|ভিডিও|video|youtube|ইউটিউব)\b/i.test(message);
