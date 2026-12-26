@@ -51,7 +51,7 @@ load();
   if(!/^image\//.test(file.type)||file.size>5*1024*1024){alert('৫ MB-এর মধ্যে একটি ছবি নির্বাচন করুন।');picker.value='';return;}
   let box=document.getElementById('sgProductScanResults');
   if(!box){box=document.createElement('section');box.id='sgProductScanResults';box.className='sg-scan-results';document.getElementById('products')?.prepend(box);}
-  box.innerHTML='<p class="sg-scan-status">ছবি বিশ্লেষণ করে SMART GEAR-এর পণ্য খোঁজা হচ্ছে…</p>';
+  box.innerHTML='<p class="sg-scan-status sg-scan-loading" role="status" aria-live="polite">ছবি বিশ্লেষণ করে SMART GEAR-এর পণ্য খোঁজা হচ্ছে…</p>';
   button.disabled=true;
   try{
    const reader=new FileReader();
