@@ -38,5 +38,5 @@ function setupCustomerChat(){
  launch.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden)startChat()};panel.querySelector('#sgChatClose').onclick=()=>panel.hidden=true;
  form.onsubmit=async e=>{e.preventDefault();const body=input.value.trim();if(!body||!conversationId)return;const send=panel.querySelector('button[type=submit]');send.disabled=true;const {error}=await client.from('sg_chat_messages').insert({conversation_id:conversationId,sender_id:uid,body});send.disabled=false;if(error){alert('মেসেজ পাঠানো যায়নি: '+error.message);return}input.value='';await loadMessages()};
 }
-document.addEventListener('DOMContentLoaded',()=>{setupRecentlyViewed();setupNotifications();setupCustomerChat();setInterval(()=>window.sgRefreshRecentlyViewed?.(),1500)});
+function initSmartFeatures(){setupRecentlyViewed();setupNotifications();setupCustomerChat();setInterval(()=>window.sgRefreshRecentlyViewed?.(),1500)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSmartFeatures);else initSmartFeatures();
 })();
