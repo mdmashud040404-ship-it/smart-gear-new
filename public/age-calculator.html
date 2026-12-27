@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07152f"><title>Age Calculator | SMART GEAR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fc;color:#14233d;font-family:system-ui,"Noto Sans Bengali",sans-serif}.top{position:sticky;top:0;z-index:5;background:#091a37;color:#fff;padding:13px clamp(14px,4vw,34px);display:flex;align-items:center;justify-content:space-between;box-shadow:0 5px 20px #07152f22}.brand{font-weight:950}.top a{color:#eaf4ff;text-decoration:none;padding:8px 12px;background:#ffffff18;border-radius:10px}.hero{padding:30px 16px 26px;text-align:center;background:linear-gradient(120deg,#0a315b,#185c83 55%,#493b83);color:white}.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px}.hero p{margin:0;color:#d7eaff}.wrap{max-width:760px;margin:auto;padding:22px 14px 45px}.backline{display:flex;justify-content:space-between;gap:10px;margin-bottom:18px}.backline a{color:#155b96;text-decoration:none;font-weight:800;background:#eaf3fc;border-radius:10px;padding:9px 12px}.card{background:linear-gradient(155deg,#fff,#f4f8ff);border:1px solid #d5e3f2;border-radius:20px;padding:clamp(16px,4vw,26px);box-shadow:0 14px 36px #163d6815}.kicker{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#2874a9}.card h2{font-size:22px;margin:5px 0}.desc{font-size:13px;color:#64758d;line-height:1.6}.field{margin-top:18px}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:8px}.field input{width:100%;padding:13px;border:1px solid #cad7e7;border-radius:11px;background:#fff;color:#15243a;font:inherit;font-size:16px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:10px;padding:12px 17px;background:#1265a5;color:#fff;font:inherit;font-weight:800;cursor:pointer}.btn.alt{background:#e7eff8;color:#21405f}.result{display:none;margin-top:20px}.result.show{display:block}.result-head{background:#0a1b34;color:#fff;border-radius:14px;padding:16px}.result-head small{color:#a9bfd8}.age{font-size:clamp(25px,6vw,38px);font-weight:900;color:#aee3ff;margin-top:5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.stat{background:#fff;border:1px solid #dce7f2;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:20px;color:#105b96}.stat span{font-size:11px;color:#657991}.next{margin-top:10px;padding:13px;border-radius:12px;background:#eaf2fa;color:#27415f;font-size:13px;line-height:1.7}.error{display:none;margin-top:10px;padding:10px;border-radius:9px;background:#fff0ef;color:#a43d35;font-size:13px}.error.show{display:block}.note{font-size:11px;color:#718198;margin-top:14px;line-height:1.6}.footer{text-align:center;color:#74849a;font-size:12px;padding:22px}@media(max-width:430px){.stats{gap:6px}.stat{padding:10px 5px}.stat b{font-size:17px}.stat span{font-size:10px}}
+</style></head><body>
+<header class="top"><div class="brand">✦ SMART GEAR</div><a href="smart-services.html">সব সার্ভিস</a></header>
+<section class="hero"><h1>🎂 Age Calculator</h1><p>জন্ম তারিখ থেকে সঠিক বয়স নির্ণয় করুন</p></section>
+<main class="wrap"><div class="backline"><a href="smart-services.html">← Smart Gear Services</a><a href="/">হোম</a></div>
+<section class="card"><span class="kicker">SMART GEAR • PERSONAL TOOL</span><h2>বয়স নির্ণয় ক্যালকুলেটর</h2><p class="desc">আপনার জন্ম তারিখ নির্বাচন করুন। আজকের স্থানীয় তারিখ অনুযায়ী বছর, মাস ও দিন হিসেবে বয়স এবং পরবর্তী জন্মদিনের বাকি সময় দেখাবে।</p>
+<div class="field"><label for="birthDate">আপনার জন্ম তারিখ</label><input id="birthDate" type="date" autocomplete="bday" required></div>
+<div class="actions"><button class="btn" id="calculate" type="button">বয়স বের করুন</button><button class="btn alt" id="reset" type="button">রিসেট</button></div>
+<div class="error" id="error" role="alert"></div>
+<div class="result" id="result" aria-live="polite"><div class="result-head"><small>আপনার বর্তমান বয়স</small><div class="age" id="ageText"></div></div><div class="stats"><div class="stat"><b id="years"></b><span>বছর</span></div><div class="stat"><b id="months"></b><span>মাস</span></div><div class="stat"><b id="days"></b><span>দিন</span></div></div><div class="next" id="nextBirthday"></div><div class="actions"><button class="btn alt" id="copy" type="button">ফলাফল কপি করুন</button></div></div>
+<p class="note">আপনার জন্ম তারিখ শুধু এই ব্রাউজারেই হিসাব করা হয়; কোনো সার্ভারে পাঠানো হয় না।</p></section></main><footer class="footer">SMART GEAR · Age Calculator</footer>
+<script>
+const $=id=>document.getElementById(id);
+const bn=n=>new Intl.NumberFormat('bn-BD').format(n);
+function localDate(y,m,d){return new Date(y,m,d)}
+function daysBetween(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000)}
+function calculate(){
+ const value=$('birthDate').value;$('error').classList.remove('show');$('result').classList.remove('show');
+ if(!value){showError('অনুগ্রহ করে জন্ম তারিখ নির্বাচন করুন।');return}
+ const [y,m,d]=value.split('-').map(Number),birth=localDate(y,m-1,d),today=new Date();today.setHours(0,0,0,0);
+ if(birth>today){showError('জন্ম তারিখ ভবিষ্যতের হতে পারে না।');return}
+ let years=today.getFullYear()-y,months=today.getMonth()-(m-1),days=today.getDate()-d;
+ if(days<0){months--;const previousMonth=localDate(today.getFullYear(),today.getMonth(),0);days+=previousMonth.getDate()}
+ if(months<0){years--;months+=12}
+ const totalDays=daysBetween(birth,today);
+ let nextYear=today.getFullYear();let next=localDate(nextYear,m-1,d);
+ if(next<=today){nextYear++;next=localDate(nextYear,m-1,d)}
+ // A 29 February birthday is observed on 28 February in non-leap years.
+ if(m===2&&d===29&&next.getMonth()!==1)next=localDate(nextYear,1,28);
+ const remaining=daysBetween(today,next);
+ $('ageText').textContent=bn(years)+' বছর '+bn(months)+' মাস '+bn(days)+' দিন';
+ $('years').textContent=bn(years);$('months').textContent=bn(months);$('days').textContent=bn(days);
+ $('nextBirthday').textContent='মোট বয়স: '+bn(totalDays)+' দিন। পরবর্তী জন্মদিন: '+next.toLocaleDateString('bn-BD',{year:'numeric',month:'long',day:'numeric'})+' — বাকি '+bn(remaining)+' দিন।';
+ $('result').classList.add('show');
+}
+function showError(message){$('error').textContent=message;$('error').classList.add('show')}
+$('calculate').addEventListener('click',calculate);
+$('reset').addEventListener('click',()=>{$('birthDate').value='';$('result').classList.remove('show');$('error').classList.remove('show')});
+$('copy').addEventListener('click',async()=>{const text='আমার বয়স: '+$('ageText').textContent+'। '+$('nextBirthday').textContent;try{await navigator.clipboard.writeText(text);$('copy').textContent='কপি হয়েছে ✓';setTimeout(()=>$('copy').textContent='ফলাফল কপি করুন',1800)}catch(e){showError('এই ব্রাউজারে কপি করা যাচ্ছে না। ফলাফলটি হাতে কপি করুন।')}});
+</script></body></html>
