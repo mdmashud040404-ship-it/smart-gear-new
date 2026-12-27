@@ -90,6 +90,7 @@ document.addEventListener('click',function(event){
   if(panel)panel.classList.toggle('hidden',name!==tab);
  });
  if(tab==='orders')loadOrders();
+ if(tab==='appcenter')loadLauncherItems();
  if(tab==='customers')loadCustomers();
  if(tab==='coupons')loadCoupons();
 },true);
@@ -105,4 +106,4 @@ async function loadLauncherItems(){
 }
 $('saveLauncherItem')?.addEventListener('click',async()=>{const name=$('launcherName').value.trim(),pkg=$('launcherPackage').value.trim(),url=$('launcherUrl').value.trim();if(!name||(!pkg&&!/^https:\/\//i.test(url))){msg('launcherMsg','অ্যাপের নাম এবং Package Name অথবা HTTPS Link দিন।');return}if(url&&!/^https:\/\//i.test(url)){msg('launcherMsg','শুধু HTTPS লিংক গ্রহণযোগ্য।');return}const payload={name,icon:$('launcherIcon').value.trim()||'📱',package_name:pkg||null,open_url:url||null,sort_order:Number($('launcherOrder').value||100),active:$('launcherActive').checked,updated_at:new Date().toISOString()};const id=$('launcherEditId').value;const r=id?await db.from('sg_app_launcher_items').update(payload).eq('id',id):await db.from('sg_app_launcher_items').insert(payload);if(r.error){msg('launcherMsg','সংরক্ষণ হয়নি: '+r.error.message);return}msg('launcherMsg','অ্যাপ সেটআপ সংরক্ষণ হয়েছে।');$('resetLauncherForm').click();await loadLauncherItems()});
 $('resetLauncherForm')?.addEventListener('click',()=>{['launcherEditId','launcherName','launcherIcon','launcherPackage','launcherUrl'].forEach(id=>$(id).value='');$('launcherOrder').value=100;$('launcherActive').checked=true;});
-document.querySelector('#nav button[data-tab="appcenter"]')?.addEventListener('click',loadLauncherItems);
+
