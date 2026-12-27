@@ -1,2 +1,0 @@
--- Smart feature database setup was applied to the linked Supabase project as migration smart_notifications_chat_and_stock.
--- Adds products.stock_quantity, sg_notifications, sg_chat_conversations, sg_chat_messages, RLS policies, notification triggers and Realtime publication membership.
