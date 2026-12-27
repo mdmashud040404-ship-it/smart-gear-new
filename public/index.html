@@ -113,7 +113,7 @@
   var started=false;
   function loadApp(){
     if(started)return;started=true;
-    ["app.js?v=ai-recommend-menu-1","store-extras.js?v=2","mithi-tts.js","voice-download.js","assistant.js?v=product-image-3"].forEach(function(src){
+    ["app.js?v=ai-recommend-menu-1","mithi-tts.js","voice-download.js","assistant.js?v=product-image-3"].forEach(function(src){
       var s=document.createElement("script");s.src="/"+src;s.async=false;document.body.appendChild(s);
     });
   }
