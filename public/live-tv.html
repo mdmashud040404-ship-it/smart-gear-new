@@ -338,6 +338,13 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
 }
 </style>
 
+<style id="sg-youtube-web-menu-card">
+body.sg-live-tv-theme .sg-tv-mode-switch{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.sg-live-tv-theme .sg-mode-youtube{text-decoration:none!important}
+body.sg-live-tv-theme .sg-mode-youtube .sg-mode-icon{background:linear-gradient(145deg,#ef4444,#9f1239 58%,#450a0a)!important;border-color:#ffaaaa!important}
+body.sg-live-tv-theme .sg-mode-youtube .sg-mode-icon svg{stroke:#fff!important;fill:none!important}
+@media(max-width:640px){body.sg-live-tv-theme .sg-tv-mode-switch{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body class="sg-live-tv-theme">
 <header class="top"><a class="brand" href="/"><span class="brand-mark">S</span> SMART GEAR</a><a class="head-action" href="/">🏠 <span>হোম</span></a><a class="head-action" href="/cart.html">🛒 <span>কার্ট</span></a></header>
@@ -348,6 +355,11 @@ html body.sg-live-tv-theme.sg-wifi-tv-fullscreen #sgWifiSpeedIndicator small{fon
   <div class="sg-tv-mode-switch" hidden role="tablist" aria-label="টিভি নির্বাচন">
     <button type="button" class="sg-tv-mode-btn active sg-mode-wifi" id="sgWifiTab" role="tab" aria-selected="true" aria-controls="sgWifiPanel"><span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="26" rx="4"/><path d="M17 42h14M24 36v6M14 19c5-5 15-5 20 0M18 23c3-3 9-3 12 0M22 27c1-1 3-1 4 0"/><circle cx="24" cy="30" r="1.5"/></svg></span><span class="sg-mode-copy"><strong>SMART GEAR WIFI TV</strong><small>নিজস্ব Wi-Fi নেটওয়ার্ক</small></span><span class="sg-mode-arrow">↗</span></button>
     <button type="button" class="sg-tv-mode-btn sg-mode-public" id="sgPublicTab" role="tab" aria-selected="false" aria-controls="sgPublicPanel"><span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 9 12 9 18s-3 12-9 18M24 6c-6 6-9 12-9 18s3 12 9 18M10 14h28M10 34h28"/></svg></span><span class="sg-mode-copy"><strong>SMART GEAR PUBLIC TV</strong><small>ফ্রি পাবলিক লাইভ চ্যানেল</small></span><span class="sg-mode-arrow">↗</span></button>
+    <a class="sg-tv-mode-btn sg-mode-youtube" href="https://www.youtube.com/?app=desktop" target="_blank" rel="noopener noreferrer" aria-label="YouTube Web Version খুলুন">
+      <span class="sg-mode-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 17 12 7-12 7z"/></svg></span>
+      <span class="sg-mode-copy"><strong>YOUTUBE WEB VERSION</strong><small>YouTube-এর ওয়েব ভার্সন খুলুন</small></span>
+      <span class="sg-mode-arrow">↗</span>
+    </a>
   </div>
   <div id="sgWifiPanel" class="sg-tv-mode-panel sg-wifi-fullscreen" role="tabpanel" aria-labelledby="sgWifiTab">
   <button type="button" class="sg-tv-back" id="sgTvBackWifi" aria-label="Back" title="Back to SMART GEAR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h11"/></svg></button>
