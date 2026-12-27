@@ -96,14 +96,4 @@ document.addEventListener('click',function(event){
 },true);
 
 
-async function loadLauncherItems(){
- const box=$('launcherItemsList');if(!box)return;box.textContent='অ্যাপ লোড হচ্ছে...';
- const r=await db.from('sg_app_launcher_items').select('*').order('sort_order',{ascending:true});
- if(r.error){box.textContent='অ্যাপ লোড হয়নি: '+r.error.message;return}
- const rows=r.data||[];box.innerHTML=rows.length?'<table class="admin-table"><thead><tr><th>অ্যাপ</th><th>Package / Link</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.icon)+' '+esc(x.name)+'</td><td>'+esc(x.package_name||x.open_url||'—')+'</td><td>'+(x.active?'Active':'Inactive')+'</td><td><div class="admin-actions"><button type="button" class="soft" data-launcher-edit="'+esc(x.id)+'">Edit</button><button type="button" class="red" data-launcher-delete="'+esc(x.id)+'">Delete</button></div></td></tr>').join('')+'</tbody></table>':'এখনো কোনো অ্যাপ যোগ করা হয়নি।';
- box.querySelectorAll('[data-launcher-edit]').forEach(b=>b.onclick=()=>{const x=rows.find(v=>v.id===b.dataset.launcherEdit);if(!x)return;$('launcherEditId').value=x.id;$('launcherName').value=x.name;$('launcherIcon').value=x.icon||'📱';$('launcherPackage').value=x.package_name||'';$('launcherUrl').value=x.open_url||'';$('launcherOrder').value=x.sort_order??100;$('launcherActive').checked=!!x.active;});
- box.querySelectorAll('[data-launcher-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('এই অ্যাপ শর্টকাট মুছবেন?'))return;const d=await db.from('sg_app_launcher_items').delete().eq('id',b.dataset.launcherDelete);if(d.error){msg('launcherMsg','মুছতে পারেনি: '+d.error.message);return}await loadLauncherItems();msg('launcherMsg','অ্যাপ শর্টকাট মুছে ফেলা হয়েছে।')});
-}
-$('saveLauncherItem')?.addEventListener('click',async()=>{const name=$('launcherName').value.trim(),pkg=$('launcherPackage').value.trim(),url=$('launcherUrl').value.trim();if(!name||(!pkg&&!/^https:\/\//i.test(url))){msg('launcherMsg','অ্যাপের নাম এবং Package Name অথবা HTTPS Link দিন।');return}if(url&&!/^https:\/\//i.test(url)){msg('launcherMsg','শুধু HTTPS লিংক গ্রহণযোগ্য।');return}const payload={name,icon:$('launcherIcon').value.trim()||'📱',package_name:pkg||null,open_url:url||null,sort_order:Number($('launcherOrder').value||100),active:$('launcherActive').checked,updated_at:new Date().toISOString()};const id=$('launcherEditId').value;const r=id?await db.from('sg_app_launcher_items').update(payload).eq('id',id):await db.from('sg_app_launcher_items').insert(payload);if(r.error){msg('launcherMsg','সংরক্ষণ হয়নি: '+r.error.message);return}msg('launcherMsg','অ্যাপ সেটআপ সংরক্ষণ হয়েছে।');$('resetLauncherForm').click();await loadLauncherItems()});
-$('resetLauncherForm')?.addEventListener('click',()=>{['launcherEditId','launcherName','launcherIcon','launcherPackage','launcherUrl'].forEach(id=>$(id).value='');$('launcherOrder').value=100;$('launcherActive').checked=true;});
 
