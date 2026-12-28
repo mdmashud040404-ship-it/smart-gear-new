@@ -152,7 +152,7 @@ footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
    let href=String(item.url||'').trim();try{const u=new URL(href);if(u.protocol!=='https:'||u.username||u.password)return}catch(_){return}
    const card=document.createElement('section');card.className='card';card.dataset.optionId=item.id;
    const colors=palettes[index%palettes.length];
-   if(item.wallpaper_url){card.style.setProperty('--fun-wallpaper','url("'+item.wallpaper_url.replace(/["\\\\]/g,'')+'")')}
+   if(item.wallpaper_url){card.style.setProperty('--fun-wallpaper','url("'+item.wallpaper_url.replaceAll('"','%22')+'")')}
    else card.style.setProperty('--fun-wallpaper','linear-gradient(135deg,'+colors[0]+','+colors[1]+' 55%,'+colors[2]+')');
    const title=document.createElement('h2');title.textContent=item.title||'Fun Time';
    const desc=document.createElement('p');desc.textContent=item.description||'নতুন অভিজ্ঞতা উপভোগ করুন।';
