@@ -14,6 +14,12 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.URLUtil;
+import android.app.AlertDialog;
+import android.content.pm.PackageInfo;
+import org.json.JSONObject;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
@@ -79,7 +85,7 @@ public class MainActivity extends Activity {
                 request.addRequestHeader("User-Agent", userAgent);
                 request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
                 request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS,
-                        DownloadManager.getFileNameFromUrl(url));
+                        URLUtil.guessFileName(url, contentDisposition, mimeType));
                 ((DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(request);
                 Toast.makeText(this, "ডাউনলোড শুরু হয়েছে", Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
@@ -89,6 +95,68 @@ public class MainActivity extends Activity {
 
         if (state == null) webView.loadUrl(HOME);
         else webView.restoreState(state);
+        checkForAppUpdate();
+    }
+
+
+    private void checkForAppUpdate() {
+        new Thread(() -> {
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) new URL("https://api.github.com/repos/mdmashud040404-ship-it/smart-gear-new/releases/latest").openConnection();
+                connection.setConnectTimeout(5000);
+                connection.setReadTimeout(5000);
+                connection.setRequestProperty("Accept", "application/vnd.github+json");
+                if (connection.getResponseCode() != 200) return;
+                java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(connection.getInputStream()));
+                StringBuilder body = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) body.append(line);
+                reader.close();
+                JSONObject release = new JSONObject(body.toString());
+                String latest = release.optString("tag_name", "").replace("app-v", "");
+                String current = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                if (isNewerVersion(latest, current)) {
+                    runOnUiThread(() -> new AlertDialog.Builder(this)
+                        .setTitle("SMART GEAR আপডেট পাওয়া গেছে")
+                        .setMessage("নতুন সংস্করণ " + latest + " পাওয়া গেছে। এখন ডাউনলোড করবেন?")
+                        .setNegativeButton("পরে", null)
+                        .setPositiveButton("আপডেট", (dialog, which) -> downloadLatestApk())
+                        .show());
+                }
+            } catch (Exception ignored) {
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        }).start();
+    }
+
+    private boolean isNewerVersion(String latest, String current) {
+        try {
+            String[] a = latest.split("\\.");
+            String[] b = current.split("\\.");
+            for (int i = 0; i < Math.max(a.length, b.length); i++) {
+                int x = i < a.length ? Integer.parseInt(a[i]) : 0;
+                int y = i < b.length ? Integer.parseInt(b[i]) : 0;
+                if (x != y) return x > y;
+            }
+        } catch (Exception ignored) { }
+        return false;
+    }
+
+    private void downloadLatestApk() {
+        try {
+            String url = "https://github.com/mdmashud040404-ship-it/smart-gear-new/releases/latest/download/SMART-GEAR.apk";
+            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
+            request.setTitle("SMART GEAR আপডেট");
+            request.setDescription("নতুন APK ডাউনলোড হচ্ছে");
+            request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "SMART-GEAR.apk");
+            ((DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(request);
+            Toast.makeText(this, "ডাউনলোড শুরু হয়েছে। ডাউনলোড শেষ হলে APK খুলে ইনস্টল করুন।", Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "আপডেট ডাউনলোড করা যায়নি", Toast.LENGTH_LONG).show();
+        }
     }
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
