@@ -100,8 +100,7 @@ document.addEventListener('click',function(event){
 
 
 
-const SG_SPECIAL_BLOCKED_HOSTS=new Set(['romstage.com']);
-function normalizeSpecialServiceUrl(raw){try{let value=String(raw||'').trim();if(!value||/^https?:\/\//i.test(value)&&!/^https:\/\//i.test(value)||/^[a-z][a-z0-9+.-]*:\/\//i.test(value)&&!/^https:\/\//i.test(value))return '';if(!/^https:\/\//i.test(value))value='https://'+value;const u=new URL(value);const host=u.hostname.toLowerCase().replace(/\.$/,'');if(u.protocol!=='https:'||u.username||u.password||!host||!host.includes('.')||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||host.endsWith('.internal')||host.endsWith('.test')||SG_SPECIAL_BLOCKED_HOSTS.has(host)||host.endsWith('.romstage.com')||host.startsWith('[')||/^\d{1,3}(\.\d{1,3}){3}$/.test(host))return '';return u.href}catch{return ''}}
+function normalizeSpecialServiceUrl(raw){try{let value=String(raw||'').trim();if(!value||/^https?:\/\//i.test(value)&&!/^https:\/\//i.test(value)||/^[a-z][a-z0-9+.-]*:\/\//i.test(value)&&!/^https:\/\//i.test(value))return '';if(!/^https:\/\//i.test(value))value='https://'+value;const u=new URL(value);const host=u.hostname.toLowerCase().replace(/\.$/,'');if(u.protocol!=='https:'||u.username||u.password||!host||!host.includes('.')||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||host.endsWith('.internal')||host.endsWith('.test')||host.startsWith('[')||/^\d{1,3}(\.\d{1,3}){3}$/.test(host))return '';return u.href}catch{return ''}}
 function resetSpecialServiceLink(){if(!$('specialLinkId'))return;$('specialLinkId').value='';$('specialLinkTitle').value='';$('specialLinkUrl').value='';$('specialLinkDescription').value='';$('specialLinkOrder').value='100';$('saveSpecialLink').textContent='লিংক সংরক্ষণ'}
 async function loadSpecialServiceLinks(){
  const host=$('specialLinksList');if(!host)return;host.textContent='লোড হচ্ছে...';
