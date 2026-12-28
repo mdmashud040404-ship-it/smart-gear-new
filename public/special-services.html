@@ -128,6 +128,11 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
   if(error)throw error;
   const grid=document.querySelector('.sg-grid');if(!grid||!Array.isArray(data))return;
   if(!data.length){const note=document.createElement('p');note.className='sg-dynamic-empty';note.textContent='নতুন সার্ভিস শিগগিরই যুক্ত হবে।';grid.append(note);return;}
+  data.sort((a,b)=>{
+   const ap=String(a.title||'').trim().toLowerCase()==='smart gear tools'?0:1;
+   const bp=String(b.title||'').trim().toLowerCase()==='smart gear tools'?0:1;
+   return ap-bp;
+  });
   data.forEach(item=>{
    try{
     let value=String(item.url||'').trim();if(!value||/^https?:\/\//i.test(value)&&!/^https:\/\//i.test(value)||/^[a-z][a-z0-9+.-]*:\/\//i.test(value)&&!/^https:\/\//i.test(value))return;
@@ -138,7 +143,8 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
     const copy=document.createElement('span');copy.className='sg-copy';
     const strong=document.createElement('strong');strong.textContent=item.title||'Service';
     const small=document.createElement('small');small.textContent=item.description||'বিস্তারিত দেখতে খুলুন';
-    copy.append(strong,small);a.append(copy);grid.append(a);
+    copy.append(strong,small);a.append(copy);
+    if(String(item.title||'').trim().toLowerCase()==='smart gear tools')grid.insertBefore(a,grid.firstChild);else grid.append(a);
    }catch(_){}
   });
  }catch(e){console.warn('Special Service links could not be loaded:',e)}
