@@ -11,11 +11,15 @@ function ensureCommentModal(){if(document.getElementById('sgCommentModal'))retur
 function renderCommentModal(id){ensureCommentModal();const m=document.getElementById('sgCommentModal');m.dataset.productId=id;const p=products.find(x=>String(x.id)===String(id));m.querySelector('#sgCommentProduct').textContent=p?.name||'';const comments=getSocial(id).comments||[];m.querySelector('#sgCommentList').innerHTML=comments.length?comments.map((c,i)=>{const obj=typeof c==='string'?{text:c}:c;return '<article class="sg-comment-item"><p>'+esc(obj.text)+'</p><button type="button" class="sg-comment-delete" data-delete-comment="'+i+'" data-id="'+esc(id)+'">ডিলিট</button></article>'}).join(''):'<p class="sg-comment-empty">এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করুন।</p>';m.querySelectorAll('[data-delete-comment]').forEach(b=>b.addEventListener('click',()=>{const s=getSocial(id);s.comments=(s.comments||[]).filter((_,i)=>i!==Number(b.dataset.deleteComment));localStorage.setItem(socialKey(id),JSON.stringify(s));renderCommentModal(id);render()}));m.hidden=false;m.querySelector('#sgCommentInput').focus();}
 
 function renderProductReviewLinks(p){
- // Use the model/name portion only. Text after a pipe is a category/descriptor,
- // not part of the model (e.g. "Sannai SC-08 | 3-in-1 Cable" -> "Sannai SC-08").
- // Overview and compatibility fields are deliberately excluded.
+ // Prefer the model identity, excluding category and marketing descriptions.
+ // Examples: "Sannai SC-08 | 3-in-1 Cable" -> "Sannai SC-08";
+ // "Sannai SONIVO SE-800T Type-C Wired Earphone..." -> "Sannai SONIVO SE-800T".
+ // Quick Overview and Product Compatible are intentionally not included.
  const rawName=String(p.name||'').replace(/\s+/g,' ').trim();
- const identity=rawName.split(/\s*[|｜]\s*/)[0].trim()||rawName;
+ const namePart=rawName.split(/\s*[|｜]\s*/)[0].trim()||rawName;
+ const words=namePart.split(' ').filter(Boolean);
+ const modelIndex=words.findIndex((word,index)=>index>0&&/[0-9]/.test(word)&&/[A-Za-z]/.test(word));
+ const identity=(modelIndex>=0?words.slice(0,modelIndex+1).join(' '):namePart).trim()||rawName;
  const reviewQuery='"'+identity+'" review';
  const platforms=[
   {name:'YouTube',label:'ভিডিও রিভিউ',url:'https://www.youtube.com/results?search_query='+encodeURIComponent(reviewQuery)},
