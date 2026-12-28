@@ -29,6 +29,17 @@ footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
 .cards-grid .card p{flex:1}
 @media(max-width:760px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards-grid .card{padding:12px}.cards-grid .card h2{font-size:17px}}
 @media(max-width:420px){.cards-grid{grid-template-columns:1fr}}
+
+.service-cards{margin-top:20px;padding-top:22px;border-top:1px solid #ffffff24}
+.extra-feature textarea{width:100%;resize:vertical;border:1px solid #ffffff44;border-radius:11px;padding:10px;background:#071329d9;color:#fff;font:inherit;position:relative;z-index:2}
+.feature-display{font-size:clamp(34px,7vw,48px);font-weight:950;letter-spacing:2px;color:#9ee7ff;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.feature-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.feature-actions button{border:1px solid #ffffff55;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,#2563eb,#7c3aed);color:#fff;font:inherit;font-weight:850;cursor:pointer}
+.extra-feature small{display:block;margin-top:9px;color:#d5e4ff;font-size:11px;position:relative;z-index:2}
+.palette{display:flex;gap:7px;margin:14px 0;position:relative;z-index:2}
+.palette span{display:grid;place-items:end center;flex:1;min-width:0;height:68px;padding:5px 2px;border-radius:9px;border:1px solid #ffffff55;font-size:9px;font-weight:900;color:#fff;text-shadow:0 1px 4px #000}
+@media(max-width:760px){.service-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.service-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -57,8 +68,53 @@ footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
 <a class="play" href="https://meridiandrive.org/" target="_blank" rel="noopener noreferrer">▶ Play BMW Game</a>
 </section>
 </div>
-<p class="note">প্রতিটি অপশন থেকে সংশ্লিষ্ট পেজ সরাসরি খুলবে।</p>
+<div class="cards-grid service-cards" aria-label="Smart Gear Services options">
+<section class="card" aria-label="Smart Calculator Pro"><h2>Smart Calculator Pro</h2><p>সাধারণ ও বৈজ্ঞানিক হিসাব করুন।</p><a class="play" href="/smart-calculator-pro.html">🧮 Open Calculator</a></section>
+<section class="card" aria-label="QR Code Maker"><h2>QR Code Maker</h2><p>লিংক বা লেখা থেকে QR কোড তৈরি করুন।</p><a class="play" href="/qr-code-maker.html">▦ Create QR Code</a></section>
+<section class="card" aria-label="Text Tools"><h2>Text Tools</h2><p>লেখা সম্পাদনা, সাজানো ও পরিসংখ্যান দেখুন।</p><a class="play" href="/text-tools.html">✍️ Open Text Tools</a></section>
+<section class="card" aria-label="Unit Converter"><h2>Unit Converter</h2><p>দৈর্ঘ্য, ওজন ও তাপমাত্রা রূপান্তর করুন।</p><a class="play" href="/unit-converter.html">📏 Convert Units</a></section>
+<section class="card" aria-label="Device Care Guide"><h2>Device Care Guide</h2><p>ফোনের যত্ন ও নিরাপদ সমস্যা সমাধানের গাইড।</p><a class="play" href="/device-care-guide.html">🛠️ Open Device Guide</a></section>
+<section class="card" aria-label="App Finder"><h2>App Finder</h2><p>প্রয়োজনীয় অ্যাপ খুঁজে দেখুন।</p><a class="play" href="/app-finder.html">📲 Find Apps</a></section>
+<section class="card" aria-label="Image Compressor"><h2>Image Compressor</h2><p>ব্রাউজারেই ছবির ফাইল সাইজ কমান।</p><a class="play" href="/image-compressor.html">🖼️ Compress Image</a></section>
+<section class="card" aria-label="Currency Reference"><h2>Currency Reference</h2><p>বিভিন্ন দেশের মুদ্রার রেফারেন্স দেখুন।</p><a class="play" href="/currency-reference.html">💱 Open Currency</a></section>
+<section class="card" aria-label="Bangladesh News"><h2>Bangladesh News</h2><p>বাংলাদেশের সংবাদমাধ্যমের খবরের লিংক।</p><a class="play" href="/bangladesh-news.html">🇧🇩 Read News</a></section>
+<section class="card" aria-label="Smart Learning"><h2>Smart Learning</h2><p>বাংলাদেশের শিক্ষার্থীদের শেখার রিসোর্স।</p><a class="play" href="/smart-learning.html">📚 Start Learning</a></section>
+<section class="card" aria-label="Age Calculator"><h2>Age Calculator</h2><p>জন্মতারিখ থেকে বয়স হিসাব করুন।</p><a class="play" href="/age-calculator.html">🎂 Calculate Age</a></section>
+<section class="card extra-feature" aria-label="Study Focus Timer"><h2>⏱️ Study Focus Timer</h2><p>২৫ মিনিট মনোযোগ দিয়ে পড়ুন, তারপর বিরতি নিন।</p><div class="feature-display" id="focusClock">25:00</div><div class="feature-actions"><button type="button" id="focusStart">Start</button><button type="button" id="focusReset">Reset</button></div></section>
+<section class="card extra-feature" aria-label="Quick Notes"><h2>📝 Quick Notes</h2><p>ছোট নোট এই ডিভাইসের ব্রাউজারে সংরক্ষণ করুন।</p><textarea id="quickNote" rows="4" placeholder="এখানে আপনার নোট লিখুন..."></textarea><div class="feature-actions"><button type="button" id="saveNote">Save Note</button><button type="button" id="clearNote">Clear</button></div><small id="noteStatus" aria-live="polite">নোট শুধু এই ব্রাউজারেই থাকবে।</small></section>
+<section class="card extra-feature" aria-label="Color Palette Studio"><h2>🎨 Color Palette Studio</h2><p>নতুন রঙের সমন্বয় তৈরি করে HEX কোড কপি করুন।</p><div class="palette" id="colorPalette"><span>#2563EB</span><span>#14B8A6</span><span>#F59E0B</span></div><div class="feature-actions"><button type="button" id="newPalette">New Palette</button><button type="button" id="copyPalette">Copy HEX</button></div><small id="paletteStatus" aria-live="polite"></small></section>
+</div>
+<p class="note">Fun Time-এর আগের অপশনগুলো প্রথমে রাখা হয়েছে; এরপর সব Smart Gear Services ও নতুন ফিচার রয়েছে।</p>
 </main>
 <footer>SMART GEAR · Fun Time</footer>
+
+<script>
+(()=> {
+ const clock=document.getElementById('focusClock');
+ const start=document.getElementById('focusStart');
+ const reset=document.getElementById('focusReset');
+ if(clock&&start&&reset){
+  let remaining=1500, interval=null;
+  const render=()=>clock.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+  start.addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;start.textContent='Resume';return;}start.textContent='Pause';interval=setInterval(()=>{remaining--;render();if(remaining<=0){clearInterval(interval);interval=null;start.textContent='Start';alert('২৫ মিনিট শেষ! এবার ছোট বিরতি নিন।');}},1000);});
+  reset.addEventListener('click',()=>{if(interval)clearInterval(interval);interval=null;remaining=1500;start.textContent='Start';render();});
+  render();
+ }
+ const note=document.getElementById('quickNote'),noteStatus=document.getElementById('noteStatus');
+ if(note&&noteStatus){
+  try{note.value=localStorage.getItem('sg-funtime-quick-note')||'';}catch(e){}
+  document.getElementById('saveNote').addEventListener('click',()=>{try{localStorage.setItem('sg-funtime-quick-note',note.value);noteStatus.textContent='এই ব্রাউজারে নোট সংরক্ষিত হয়েছে।';}catch(e){noteStatus.textContent='এই ডিভাইসে সংরক্ষণ করা যায়নি।';}});
+  document.getElementById('clearNote').addEventListener('click',()=>{note.value='';try{localStorage.removeItem('sg-funtime-quick-note');}catch(e){}noteStatus.textContent='নোট মুছে ফেলা হয়েছে।';});
+ }
+ const palette=document.getElementById('colorPalette'),paletteStatus=document.getElementById('paletteStatus');
+ if(palette){
+  const make=()=>Array.from({length:3},()=> '#'+Math.floor(Math.random()*0xFFFFFF).toString(16).padStart(6,'0').toUpperCase());
+  const render=colors=>{palette.innerHTML='';colors.forEach(c=>{const s=document.createElement('span');s.textContent=c;s.style.background=c;palette.appendChild(s);});};
+  document.getElementById('newPalette').addEventListener('click',()=>{render(make());paletteStatus.textContent='নতুন রঙের সমন্বয় তৈরি হয়েছে।';});
+  document.getElementById('copyPalette').addEventListener('click',async()=>{const codes=Array.from(palette.children).map(x=>x.textContent).join(' ');try{await navigator.clipboard.writeText(codes);paletteStatus.textContent='HEX কোড কপি হয়েছে।';}catch(e){paletteStatus.textContent=codes;}});
+ }
+})();
+</script>
+
 </body>
 </html>
