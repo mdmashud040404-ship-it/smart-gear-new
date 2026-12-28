@@ -127,10 +127,12 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
   const {data,error}=await client.from('sg_special_service_links').select('title,description,url,sort_order').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
   if(error)throw error;
   const grid=document.querySelector('.sg-grid');if(!grid||!Array.isArray(data))return;
-  const allowed=new Set(["poki.com","www.poki.com","slowroads.io","www.slowroads.io","meridiandrive.org","www.meridiandrive.org","wa.me","whatsapp.com","www.whatsapp.com","youtube.com","www.youtube.com","support.google.com","apple.com","www.apple.com","support.apple.com","samsung.com","www.samsung.com","mi.com","www.mi.com","realme.com","www.realme.com","oppo.com","www.oppo.com","vivo.com","www.vivo.com"]);
   data.forEach(item=>{
    try{
-    const u=new URL(item.url);if(u.protocol!=='https:'||!allowed.has(u.hostname.toLowerCase()))return;
+    let value=String(item.url||'').trim();if(!value||/^https?:\/\//i.test(value)&&!/^https:\/\//i.test(value)||/^[a-z][a-z0-9+.-]*:\/\//i.test(value)&&!/^https:\/\//i.test(value))return;
+    if(!/^https:\/\//i.test(value))value='https://'+value;
+    const u=new URL(value),host=u.hostname.toLowerCase().replace(/\.$/,'');
+    if(u.protocol!=='https:'||u.username||u.password||!host||!host.includes('.')||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||host.endsWith('.internal')||host.endsWith('.test')||host==='romstage.com'||host.endsWith('.romstage.com')||host.startsWith('[')||/^\d{1,3}(\.\d{1,3}){3}$/.test(host))return;
     const a=document.createElement('a');a.className='sg-card sg-dynamic-card';a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';
     const copy=document.createElement('span');copy.className='sg-copy';
     const strong=document.createElement('strong');strong.textContent=item.title||'Service';
