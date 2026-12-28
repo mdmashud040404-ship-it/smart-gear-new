@@ -13,7 +13,7 @@ function renderCommentModal(id){ensureCommentModal();const m=document.getElement
 function renderProductReviewLinks(p){
  // Review search must use the exact catalog product title only.
  // Never append overview/specification/compatibility text: it can pollute the model query.
- const identity=String(p.name||'').replace(/\\s+/g,' ').trim();
+ const identity=String(p.name||'').replace(/\s+/g,' ').trim();
  const reviewQuery='"'+identity+'" review';
  const platforms=[
   {name:'YouTube',label:'ভিডিও রিভিউ',url:'https://www.youtube.com/results?search_query='+encodeURIComponent(reviewQuery)},
