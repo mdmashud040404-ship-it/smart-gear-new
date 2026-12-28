@@ -116,7 +116,7 @@ async function loadSpecialServiceLinks(){
 if($('saveSpecialLink'))$('saveSpecialLink').onclick=async()=>{
  const id=$('specialLinkId').value,title=$('specialLinkTitle').value.trim(),url=normalizeSpecialServiceUrl($('specialLinkUrl').value),description=$('specialLinkDescription').value.trim(),sort_order=Number($('specialLinkOrder').value||100);
  if(title.length<2||title.length>80){msg('specialLinkMsg','সার্ভিসের নাম ২–৮০ অক্ষরের মধ্যে দিন।');return}
-  if(!validSpecialServiceUrl(url)){msg('specialLinkMsg','সঠিক HTTPS ওয়েবসাইটের লিংক দিন। ডোমেইনের আগে https:// না দিলেও হবে; কিছু নিরাপত্তা-ঝুঁকিপূর্ণ ঠিকানা গ্রহণ করা হয় না।');return}
+  if(!url){msg('specialLinkMsg','সঠিক HTTPS ওয়েবসাইটের লিংক দিন। ডোমেইনের আগে https:// না দিলেও হবে; কিছু নিরাপত্তা-ঝুঁকিপূর্ণ ঠিকানা গ্রহণ করা হয় না।');return}
  if(description.length>180||!Number.isInteger(sort_order)||sort_order<1||sort_order>9999){msg('specialLinkMsg','বিবরণ বা ক্রমের মান সঠিক নয়।');return}
  const btn=$('saveSpecialLink');btn.disabled=true;msg('specialLinkMsg','সংরক্ষণ হচ্ছে...');
  const payload={title,url,description,sort_order,updated_at:new Date().toISOString(),...(!id?{created_by:user.id}:{})};
