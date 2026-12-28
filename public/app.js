@@ -26,7 +26,7 @@ function renderProductReviewLinks(p){
  const platforms=[
   {name:'YouTube',label:'ভিডিও রিভিউ',url:'https://www.youtube.com/results?search_query='+encodeURIComponent(reviewQuery)},
   {name:'Google',label:'ওয়েব রিভিউ',url:'https://www.google.com/search?q='+encodeURIComponent(identity)},
-  {name:'Facebook',label:'পোস্ট ও আলোচনা',url:'https://www.facebook.com/search/top?q='+encodeURIComponent(identity+' review')},
+  {name:'Facebook',label:'পোস্ট ও আলোচনা',url:'https://www.facebook.com/search/top?q='+encodeURIComponent(identity)},
   {name:'TikTok',label:'ছোট ভিডিও রিভিউ',url:'https://www.tiktok.com/search?q='+encodeURIComponent(reviewQuery)},
   {name:'Reddit',label:'ব্যবহারকারীর মতামত',url:'https://www.reddit.com/search/?q='+encodeURIComponent(reviewQuery)},
   {name:'Daraz',label:'পণ্যের রেটিং খুঁজুন',url:'https://www.daraz.com.bd/catalog/?q='+encodeURIComponent(identity)}
