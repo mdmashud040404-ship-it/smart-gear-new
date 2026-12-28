@@ -25,24 +25,21 @@ main{max-width:850px;margin:0 auto;padding:34px 16px 56px}
 .play:active{transform:translateY(4px);box-shadow:0 3px 0 #172b6d}
 .note{margin:19px 0 0;color:#8fa4ca;font-size:12px;text-align:center}
 footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:18px}
+.cards-grid .card{max-width:none;margin:0;padding:16px;display:flex;flex-direction:column}
+.cards-grid .car{height:125px;flex:0 0 125px}
+.cards-grid .car span{font-size:64px}
+.cards-grid .card h2{font-size:20px}
+.cards-grid .card p{flex:1}
+@media(max-width:760px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards-grid .card{padding:12px}.cards-grid .car{height:110px;flex-basis:110px}.cards-grid .car span{font-size:56px}.cards-grid .card h2{font-size:17px}}
+@media(max-width:420px){.cards-grid{grid-template-columns:1fr}.cards-grid .car{height:135px;flex-basis:135px}}
 </style>
 </head>
 <body>
 <header><div class="brand">✨ SMART GEAR FUN TIME</div><a href="/">← হোম পেজ</a></header>
 <main>
 <section class="hero"><h1>Fun Time</h1><p>আপনার বিনোদনের জন্য একটি বিশেষ অভিজ্ঞতা।</p></section>
-<section class="card" aria-label="BMW Game">
-<div class="car" aria-hidden="true"><span>🏎️</span></div>
-<h2>BMW Game</h2>
-<p>BMW M8 নিয়ে 3D ড্রাইভিং অ্যাডভেঞ্চার উপভোগ করুন।</p>
-<a class="play" href="https://meridiandrive.org/" target="_blank" rel="noopener noreferrer">▶ Play BMW Game</a>
-</section>
-<section class="card" aria-label="Car Driving">
-<div class="car" aria-hidden="true"><span>🚗</span></div>
-<h2>Car Driving</h2>
-<p>Slow Roads-এ ওপেন রোডে গাড়ি চালানোর অভিজ্ঞতা উপভোগ করুন।</p>
-<a class="play" href="https://slowroad.io/" target="_blank" rel="noopener noreferrer">▶ Play Car Driving</a>
-</section>
+<div class="cards-grid">
 <section class="card" aria-label="SMART GEAR Game Zone">
 <div class="car" aria-hidden="true"><span>🎮</span></div>
 <h2>SMART GEAR Game Zone</h2>
@@ -55,6 +52,19 @@ footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
 <p>Free Fire ডায়মন্ড টপ-আপের জন্য অর্ডার পেজে যান।</p>
 <a class="play" href="/ff-topup.html">▶ Open Diamond Top-Up</a>
 </section>
+<section class="card" aria-label="Car Driving">
+<div class="car" aria-hidden="true"><span>🚗</span></div>
+<h2>Car Driving</h2>
+<p>Slow Roads-এ ওপেন রোডে গাড়ি চালানোর অভিজ্ঞতা উপভোগ করুন।</p>
+<a class="play" href="https://slowroad.io/" target="_blank" rel="noopener noreferrer">▶ Play Car Driving</a>
+</section>
+<section class="card" aria-label="BMW Game">
+<div class="car" aria-hidden="true"><span>🏎️</span></div>
+<h2>BMW Game</h2>
+<p>BMW M8 নিয়ে 3D ড্রাইভিং অ্যাডভেঞ্চার উপভোগ করুন।</p>
+<a class="play" href="https://meridiandrive.org/" target="_blank" rel="noopener noreferrer">▶ Play BMW Game</a>
+</section>
+</div>
 <p class="note">প্রতিটি অপশন থেকে সংশ্লিষ্ট পেজ সরাসরি খুলবে।</p>
 </main>
 <footer>SMART GEAR · Fun Time</footer>
