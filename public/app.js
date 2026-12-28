@@ -19,7 +19,8 @@ function renderProductReviewLinks(p){
  const namePart=rawName.split(/\s*[|｜]\s*/)[0].trim()||rawName;
  const words=namePart.split(' ').filter(Boolean);
  const modelIndex=words.findIndex((word,index)=>index>0&&/[0-9]/.test(word)&&/[A-Za-z]/.test(word));
- const identity=(modelIndex>=0?words.slice(0,modelIndex+1).join(' '):namePart).trim()||rawName;
+ const identity=(modelIndex>=0?words.slice(0,modelIndex+1).join(' '):namePart)
+  .replace(/[，,;:]+$/g,'').trim()||rawName.replace(/[，,;:]+$/g,'').trim();
  const reviewQuery='"'+identity+'" review';
  const platforms=[
   {name:'YouTube',label:'ভিডিও রিভিউ',url:'https://www.youtube.com/results?search_query='+encodeURIComponent(reviewQuery)},
