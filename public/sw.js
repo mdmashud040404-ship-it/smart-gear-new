@@ -1,4 +1,4 @@
-const CACHE_NAME='smart-gear-offline-v2';
+const CACHE_NAME='smart-gear-offline-v3';
 const CORE=['/','/index.html','/cart.html','/orders.html','/special-services.html','/style.css','/app.js','/config.js','/bd-locations.json','/manifest.webmanifest','/owner.webp','/IMG_20261219_212357.png','/network-mode.js','/network-mode.css'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE.map(url=>new Request(url,{cache:'reload'}))).catch(()=>{})).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('smart-gear-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
