@@ -100,8 +100,8 @@ document.addEventListener('click',function(event){
 
 
 
-const SG_SPECIAL_BLOCKED_HOSTS=new Set(['frpbypass.romstage.com','romstage.com']);
-function validSpecialServiceUrl(raw){try{let value=String(raw||'').trim();if(!value)return false;if(!/^https:\/\//i.test(value)){if(/^http:\/\//i.test(value))return false;value='https://'+value;}const u=new URL(value);const host=u.hostname.toLowerCase().replace(/\.$/,'');if(u.protocol!=='https:'||u.username||u.password||!host||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||SG_SPECIAL_BLOCKED_HOSTS.has(host)||host.endsWith('.romstage.com'))return false;if(host.startsWith('[')||host.split('.').length===4&&host.split('.').every(part=>/^\d{1,3}$/.test(part)))return false;return true}catch{return false}}
+const SG_SPECIAL_BLOCKED_HOSTS=new Set(['romstage.com']);
+function normalizeSpecialServiceUrl(raw){try{let value=String(raw||'').trim();if(!value||/^https?:\/\//i.test(value)&&!/^https:\/\//i.test(value)||/^[a-z][a-z0-9+.-]*:\/\//i.test(value)&&!/^https:\/\//i.test(value))return '';if(!/^https:\/\//i.test(value))value='https://'+value;const u=new URL(value);const host=u.hostname.toLowerCase().replace(/\.$/,'');if(u.protocol!=='https:'||u.username||u.password||!host||!host.includes('.')||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||host.endsWith('.internal')||host.endsWith('.test')||SG_SPECIAL_BLOCKED_HOSTS.has(host)||host.endsWith('.romstage.com')||host.startsWith('[')||/^\d{1,3}(\.\d{1,3}){3}$/.test(host))return '';return u.href}catch{return ''}}
 function resetSpecialServiceLink(){if(!$('specialLinkId'))return;$('specialLinkId').value='';$('specialLinkTitle').value='';$('specialLinkUrl').value='';$('specialLinkDescription').value='';$('specialLinkOrder').value='100';$('saveSpecialLink').textContent='লিংক সংরক্ষণ'}
 async function loadSpecialServiceLinks(){
  const host=$('specialLinksList');if(!host)return;host.textContent='লোড হচ্ছে...';
@@ -114,7 +114,7 @@ async function loadSpecialServiceLinks(){
  host.querySelectorAll('[data-special-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('এই সার্ভিস লিংকটি মুছে ফেলবেন?'))return;b.disabled=true;const d=await db.from('sg_special_service_links').delete().eq('id',b.dataset.specialDelete);if(d.error){msg('specialLinkMsg','ডিলিট হয়নি: '+d.error.message);b.disabled=false;return}msg('specialLinkMsg','সার্ভিস লিংক মুছে ফেলা হয়েছে।');await loadSpecialServiceLinks()});
 }
 if($('saveSpecialLink'))$('saveSpecialLink').onclick=async()=>{
- const id=$('specialLinkId').value,title=$('specialLinkTitle').value.trim(),url=$('specialLinkUrl').value.trim(),description=$('specialLinkDescription').value.trim(),sort_order=Number($('specialLinkOrder').value||100);
+ const id=$('specialLinkId').value,title=$('specialLinkTitle').value.trim(),url=normalizeSpecialServiceUrl($('specialLinkUrl').value),description=$('specialLinkDescription').value.trim(),sort_order=Number($('specialLinkOrder').value||100);
  if(title.length<2||title.length>80){msg('specialLinkMsg','সার্ভিসের নাম ২–৮০ অক্ষরের মধ্যে দিন।');return}
   if(!validSpecialServiceUrl(url)){msg('specialLinkMsg','সঠিক HTTPS ওয়েবসাইটের লিংক দিন। ডোমেইনের আগে https:// না দিলেও হবে; কিছু নিরাপত্তা-ঝুঁকিপূর্ণ ঠিকানা গ্রহণ করা হয় না।');return}
  if(description.length>180||!Number.isInteger(sort_order)||sort_order<1||sort_order>9999){msg('specialLinkMsg','বিবরণ বা ক্রমের মান সঠিক নয়।');return}
