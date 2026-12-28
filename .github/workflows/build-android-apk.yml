@@ -26,6 +26,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Set app version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/app-v* ]]; then
+            echo "APP_VERSION_NAME=${GITHUB_REF_NAME#app-v}" >> "$GITHUB_ENV"
+          else
+            echo "APP_VERSION_NAME=1.0.0" >> "$GITHUB_ENV"
+          fi
       - name: Configure release signing
         env:
           KEYSTORE_B64: ${{ secrets.SG_ANDROID_KEYSTORE_BASE64 }}
