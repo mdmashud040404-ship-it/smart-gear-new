@@ -21,10 +21,11 @@ function renderProductReviewLinks(p){
  const modelIndex=words.findIndex((word,index)=>index>0&&/[0-9]/.test(word)&&/[A-Za-z]/.test(word));
  const identity=(modelIndex>=0?words.slice(0,modelIndex+1).join(' '):namePart)
   .replace(/[，,;:]+$/g,'').trim()||rawName.replace(/[，,;:]+$/g,'').trim();
- const reviewQuery='"'+identity+'" review';
+ // Avoid exact-phrase quotes: many review pages do not index the full model phrase exactly.
+ const reviewQuery=identity+' review';
  const platforms=[
   {name:'YouTube',label:'ভিডিও রিভিউ',url:'https://www.youtube.com/results?search_query='+encodeURIComponent(reviewQuery)},
-  {name:'Google',label:'ওয়েব রিভিউ',url:'https://www.google.com/search?q='+encodeURIComponent('"'+identity+'" review')},
+  {name:'Google',label:'ওয়েব রিভিউ',url:'https://www.google.com/search?q='+encodeURIComponent(identity+' review')},
   {name:'Facebook',label:'পোস্ট ও আলোচনা',url:'https://www.facebook.com/search/top?q='+encodeURIComponent(identity+' review')},
   {name:'TikTok',label:'ছোট ভিডিও রিভিউ',url:'https://www.tiktok.com/search?q='+encodeURIComponent(reviewQuery)},
   {name:'Reddit',label:'ব্যবহারকারীর মতামত',url:'https://www.reddit.com/search/?q='+encodeURIComponent(reviewQuery)},
