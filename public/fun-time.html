@@ -16,9 +16,7 @@ main{max-width:850px;margin:0 auto;padding:34px 16px 56px}
 .hero{text-align:center;padding:28px 12px 24px}
 .hero h1{font-size:clamp(30px,7vw,48px);margin:0 0 10px}
 .hero p{color:#c9d8f6;line-height:1.7;margin:0}
-.card{position:relative;isolation:isolate;overflow:hidden;max-width:560px;margin:18px auto 0;padding:22px;border-radius:24px;border:1px solid #9bc5ff66;background:transparent;box-shadow:0 22px 55px #0008;text-align:center}.card::before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:.52;transform:scale(1.02);transition:transform .45s,opacity .3s}.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07132966 0%,#081329d9 65%,#081329f2 100%)}.card:hover::before{transform:scale(1.08);opacity:.68}.cards-grid .card:nth-child(1)::before{background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=85')}.cards-grid .card:nth-child(2)::before{background-image:url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85')}.cards-grid .card:nth-child(3)::before{background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85')}.cards-grid .card:nth-child(4)::before{background-image:url('https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85')}.card>*{position:relative;z-index:1}
-.car{height:180px;display:grid;place-items:center;border-radius:17px;margin-bottom:17px;background:transparent;border:0;backdrop-filter:none}
-.car span{font-size:82px;filter:drop-shadow(0 12px 12px #0008)}
+.card{position:relative;isolation:isolate;overflow:hidden;max-width:560px;margin:18px auto 0;padding:22px;border-radius:24px;border:1px solid #9bc5ff66;background:transparent;box-shadow:0 22px 55px #0008;text-align:center}.card::before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:.82;transform:scale(1.02);transition:transform .45s,opacity .3s}.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07132940 0%,#081329a8 48%,#081329ed 100%)}.card:hover::before{transform:scale(1.08);opacity:.96}.cards-grid .card:nth-child(1)::before{background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=85')}.cards-grid .card:nth-child(2)::before{background-image:url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85')}.cards-grid .card:nth-child(3)::before{background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85')}.cards-grid .card:nth-child(4)::before{background-image:url('https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85')}.card>*{position:relative;z-index:1}
 .card h2{margin:0 0 8px;font-size:25px}
 .card p{margin:0 auto 18px;color:#c1cdea;font-size:14px;line-height:1.7}
 .play{display:block;padding:14px 18px;border-radius:13px;background:linear-gradient(110deg,#2563eb,#9333ea);color:white;text-decoration:none;font-weight:900;box-shadow:0 7px 0 #172b6d,0 13px 24px #0005;transition:transform .15s}
@@ -27,12 +25,10 @@ main{max-width:850px;margin:0 auto;padding:34px 16px 56px}
 footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
 .cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:18px}
 .cards-grid .card{max-width:none;margin:0;padding:16px;display:flex;flex-direction:column}
-.cards-grid .car{height:125px;flex:0 0 125px}
-.cards-grid .car span{font-size:64px}
 .cards-grid .card h2{font-size:20px}
 .cards-grid .card p{flex:1}
-@media(max-width:760px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards-grid .card{padding:12px}.cards-grid .car{height:110px;flex-basis:110px}.cards-grid .car span{font-size:56px}.cards-grid .card h2{font-size:17px}}
-@media(max-width:420px){.cards-grid{grid-template-columns:1fr}.cards-grid .car{height:135px;flex-basis:135px}}
+@media(max-width:760px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards-grid .card{padding:12px}.cards-grid .card h2{font-size:17px}}
+@media(max-width:420px){.cards-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -41,25 +37,21 @@ footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
 <section class="hero"><h1>Fun Time</h1><p>আপনার বিনোদনের জন্য একটি বিশেষ অভিজ্ঞতা।</p></section>
 <div class="cards-grid">
 <section class="card" aria-label="SMART GEAR Game Zone">
-<div class="car" aria-hidden="true"><span>🎮</span></div>
 <h2>SMART GEAR Game Zone</h2>
 <p>Poki-তে বিভিন্ন ধরনের অনলাইন গেম খেলুন।</p>
 <a class="play" href="/game-zone.html">▶ Open Game Zone</a>
 </section>
 <section class="card" aria-label="Free Fire Diamond Top-Up">
-<div class="car" aria-hidden="true"><span>💎</span></div>
 <h2>Free Fire Diamond Top-Up</h2>
 <p>Free Fire ডায়মন্ড টপ-আপের জন্য অর্ডার পেজে যান।</p>
 <a class="play" href="/ff-topup.html">▶ Open Diamond Top-Up</a>
 </section>
 <section class="card" aria-label="Car Driving">
-<div class="car" aria-hidden="true"><span>🚗</span></div>
 <h2>Car Driving</h2>
 <p>Slow Roads-এ ওপেন রোডে গাড়ি চালানোর অভিজ্ঞতা উপভোগ করুন।</p>
 <a class="play" href="https://slowroads.io/" target="_blank" rel="noopener noreferrer">▶ Play Car Driving</a>
 </section>
 <section class="card" aria-label="BMW Game">
-<div class="car" aria-hidden="true"><span>🏎️</span></div>
 <h2>BMW Game</h2>
 <p>BMW M8 নিয়ে 3D ড্রাইভিং অ্যাডভেঞ্চার উপভোগ করুন।</p>
 <a class="play" href="https://meridiandrive.org/" target="_blank" rel="noopener noreferrer">▶ Play BMW Game</a>
