@@ -102,6 +102,8 @@ footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
 <section class="card extra-feature" aria-label="Quick Notes"><h2>📝 Quick Notes</h2><p>ছোট নোট এই ডিভাইসের ব্রাউজারে সংরক্ষণ করুন।</p><textarea id="quickNote" rows="4" placeholder="এখানে আপনার নোট লিখুন..."></textarea><div class="feature-actions"><button type="button" id="saveNote">Save Note</button><button type="button" id="clearNote">Clear</button></div><small id="noteStatus" aria-live="polite">নোট শুধু এই ব্রাউজারেই থাকবে।</small></section>
 <section class="card extra-feature" aria-label="Color Palette Studio"><h2>🎨 Color Palette Studio</h2><p>নতুন রঙের সমন্বয় তৈরি করে HEX কোড কপি করুন।</p><div class="palette" id="colorPalette"><span>#2563EB</span><span>#14B8A6</span><span>#F59E0B</span></div><div class="feature-actions"><button type="button" id="newPalette">New Palette</button><button type="button" id="copyPalette">Copy HEX</button></div><small id="paletteStatus" aria-live="polite"></small></section>
 </div>
+
+<section class="service-cards fun-admin-options" id="funAdminOptions" aria-label="Admin added Fun Time options" hidden></section>
 <p class="note">Fun Time-এর আগের অপশনগুলো প্রথমে রাখা হয়েছে; এরপর সব Smart Gear Services ও নতুন ফিচার রয়েছে।</p>
 </main>
 <footer>SMART GEAR · Fun Time</footer>
@@ -134,5 +136,33 @@ footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
 })();
 </script>
 
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async()=>{
+ try{
+  const cfg=window.SG_CONFIG;if(!cfg?.SUPABASE_URL||!cfg?.SUPABASE_ANON_KEY||!window.supabase)return;
+  const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  const {data,error}=await db.from('sg_fun_time_options').select('id,title,description,url,wallpaper_url,sort_order,created_at').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+  if(error)throw error;
+  const host=document.getElementById('funAdminOptions');if(!host||!data?.length)return;
+  const palettes=[['#2563eb','#7c3aed','#071329'],['#db2777','#7c3aed','#190d2b'],['#0891b2','#2563eb','#071a2c'],['#ea580c','#be123c','#24101a'],['#059669','#0f766e','#071d1b'],['#9333ea','#c026d3','#1c1028'],['#ca8a04','#ea580c','#241707'],['#0284c7','#4f46e5','#0b1530'],['#0d9488','#65a30d','#102015'],['#e11d48','#7e22ce','#210d28']];
+  data.forEach((item,index)=>{
+   let href=String(item.url||'').trim();try{const u=new URL(href);if(u.protocol!=='https:'||u.username||u.password)return}catch(_){return}
+   const card=document.createElement('section');card.className='card';card.dataset.optionId=item.id;
+   const colors=palettes[index%palettes.length];
+   if(item.wallpaper_url){card.style.setProperty('--fun-wallpaper','url("'+item.wallpaper_url.replace(/["\\\\]/g,'')+'")')}
+   else card.style.setProperty('--fun-wallpaper','linear-gradient(135deg,'+colors[0]+','+colors[1]+' 55%,'+colors[2]+')');
+   const title=document.createElement('h2');title.textContent=item.title||'Fun Time';
+   const desc=document.createElement('p');desc.textContent=item.description||'নতুন অভিজ্ঞতা উপভোগ করুন।';
+   const link=document.createElement('a');link.className='play';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='▶ Open '+(item.title||'Option');
+   card.append(title,desc,link);host.appendChild(card);
+  });
+  if(host.children.length)host.hidden=false;
+ }catch(e){console.warn('Fun Time options unavailable:',e)}
+})();
+</script>
+<style>.fun-admin-options .card::before{background-image:var(--fun-wallpaper);opacity:.9}.fun-admin-options .card::after{background:linear-gradient(180deg,#07132930,#081329e8)}</style>
 </body>
 </html>
