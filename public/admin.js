@@ -101,7 +101,7 @@ document.addEventListener('click',function(event){
 
 
 const SG_SPECIAL_BLOCKED_HOSTS=new Set(['frpbypass.romstage.com','romstage.com']);
-function validSpecialServiceUrl(raw){try{const u=new URL(String(raw||'').trim());const host=u.hostname.toLowerCase().replace(/\\.$/,'');if(u.protocol!=='https:'||u.username||u.password||!host||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||SG_SPECIAL_BLOCKED_HOSTS.has(host)||host.endsWith('.romstage.com'))return false;if(/^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(host)||host.startsWith('['))return false;return true}catch{return false}}
+function validSpecialServiceUrl(raw){try{const u=new URL(String(raw||'').trim());const host=u.hostname.toLowerCase().replace(/\.$/,'');if(u.protocol!=='https:'||u.username||u.password||!host||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local')||SG_SPECIAL_BLOCKED_HOSTS.has(host)||host.endsWith('.romstage.com'))return false;if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)||host.startsWith('['))return false;return true}catch{return false}}
 function resetSpecialServiceLink(){if(!$('specialLinkId'))return;$('specialLinkId').value='';$('specialLinkTitle').value='';$('specialLinkUrl').value='';$('specialLinkDescription').value='';$('specialLinkOrder').value='100';$('saveSpecialLink').textContent='লিংক সংরক্ষণ'}
 async function loadSpecialServiceLinks(){
  const host=$('specialLinksList');if(!host)return;host.textContent='লোড হচ্ছে...';
