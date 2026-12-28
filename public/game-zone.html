@@ -195,6 +195,21 @@ body:before,body:after,.wrap:before{display:none!important;content:none!importan
 @media(max-width:760px){#websiteGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:360px){#websiteGrid{grid-template-columns:1fr!important}}
 
+
+/* POKI FEATURED GAME PORTAL */
+.poki-feature{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center;margin:22px 0;padding:clamp(18px,4vw,30px);border:1px solid #63eaff;border-radius:20px;background:radial-gradient(circle at 85% 20%,#9b5cff44,transparent 35%),linear-gradient(120deg,#082b43,#17113c 65%,#07182b);box-shadow:0 0 0 1px #2dd4ee33,0 0 28px #22d3ee22,0 18px 45px #0008;overflow:hidden}
+.poki-feature h2{font-size:clamp(23px,4vw,34px);margin:7px 0;color:#f4fdff;text-shadow:0 0 18px #39dfff66}
+.poki-feature p{color:#c2d7ea;line-height:1.65;margin:0;max-width:650px;font-size:13px}
+.poki-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#7df2ff}
+.poki-visual{display:flex;align-items:center;justify-content:center;gap:10px;min-height:125px;font-size:clamp(38px,7vw,66px);filter:drop-shadow(0 0 18px #65eaff88)}
+.poki-visual span{display:inline-block;animation:pokiFloat 2.7s ease-in-out infinite}
+.poki-visual span:nth-child(2){animation-delay:.25s}.poki-visual span:nth-child(3){animation-delay:.5s}
+@keyframes pokiFloat{50%{transform:translateY(-10px) rotate(5deg)}}
+.poki-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.poki-launch{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:11px;background:linear-gradient(100deg,#4be6f4,#a78bfa);color:#071321;text-decoration:none;font-weight:1000;font-size:13px;box-shadow:0 0 18px #3beaff55}
+.poki-note{font-size:10px!important;color:#9eb8d0!important;margin-top:9px!important}
+@media(max-width:620px){.poki-feature{grid-template-columns:1fr;gap:5px}.poki-visual{min-height:78px;order:-1}.poki-feature p{font-size:12px}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -240,6 +255,18 @@ body:before,body:after,.wrap:before{display:none!important;content:none!importan
 <article class="game" data-cat="puzzle" data-search="marble maze marble puzzle বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">MARBLE PUZZLE</span><span class="emoji">🔮</span></div><div class="game-body"><h3>Marble Maze</h3><p>বোর্ডের গোলককে লক্ষ্যবস্তুতে পৌঁছে দাও।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/marble-maze" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
 <article class="game" data-cat="puzzle" data-search="tide pipes logic puzzle পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।"><div class="art" style="--a:#24516b;--b:#101a34"><span class="tag">LOGIC PUZZLE</span><span class="emoji">🌊</span></div><div class="game-body"><h3>Tide Pipes</h3><p>পাইপ ঘুরিয়ে পানির সঠিক পথ তৈরি করো।</p><div class="meta"><span class="free">FREE • BROWSER</span><a class="play" href="https://mentogames.com/game/tide-pipes" target="_blank" rel="noopener noreferrer">PLAY ▶</a></div></div></article>
 </div>
+
+<section class="poki-feature" aria-label="Poki Games portal">
+  <div>
+    <div class="poki-kicker">SMART GEAR • FEATURED GAME PORTAL</div>
+    <h2>🎮 Poki Games</h2>
+    <p>হাজারো অনলাইন ব্রাউজার গেমের Poki লাইব্রেরি ঘুরে দেখুন। SMART GEAR Game Zone থেকে সরাসরি Poki-এর অফিসিয়াল ওয়েবসাইটে যান এবং পছন্দের গেম খেলুন।</p>
+    <div class="poki-actions"><a class="poki-launch" href="https://poki.com/" target="_blank" rel="noopener noreferrer">Poki Games খুলুন ↗</a></div>
+    <p class="poki-note">গেমগুলো Poki-এর নিজস্ব সাইটে চলবে। Embed সীমাবদ্ধতার কারণে নতুন ট্যাবে খোলা হবে।</p>
+  </div>
+  <div class="poki-visual" aria-hidden="true"><span>🕹️</span><span>🚀</span><span>🏆</span></div>
+</section>
+
 <section class="website-section" aria-label="Gaming websites">
   <div class="website-heading"><h2>🌐 গেমিং ওয়েবসাইট</h2><small>১৬টি সাইট</small></div>
   <input class="website-search" id="websiteSearch" type="search" placeholder="ওয়েবসাইটের নাম লিখে খুঁজুন..." aria-label="ওয়েবসাইট খুঁজুন">
@@ -247,7 +274,6 @@ body:before,body:after,.wrap:before{display:none!important;content:none!importan
     <article class="website-card" data-search="mentogames mento games"><strong>Mentogames</strong><span>ব্রাউজার গেম</span><a href="https://mentogames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
     <article class="website-card" data-search="htmlgames html games"><strong>HTMLGames</strong><span>HTML ব্রাউজার গেম</span><a href="https://htmlgames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
     <article class="website-card" data-search="playpager"><strong>Playpager</strong><span>অনলাইন গেম</span><a href="https://playpager.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
-    <article class="website-card" data-search="poki"><strong>Poki</strong><span>অনলাইন গেম</span><a href="https://poki.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
     <article class="website-card" data-search="pbs kids"><strong>PBS KIDS</strong><span>শিশু-কিশোরদের গেম ও শেখা</span><a href="https://pbskids.org/games/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
     <article class="website-card" data-search="abcya"><strong>ABCya</strong><span>শিক্ষামূলক গেম</span><a href="https://www.abcya.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
     <article class="website-card" data-search="coolmath games"><strong>Coolmath Games</strong><span>পাজল ও লজিক গেম</span><a href="https://www.coolmathgames.com/" target="_blank" rel="noopener noreferrer">ওয়েবসাইট খুলুন ↗</a></article>
