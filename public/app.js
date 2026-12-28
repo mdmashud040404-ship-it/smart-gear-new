@@ -11,9 +11,11 @@ function ensureCommentModal(){if(document.getElementById('sgCommentModal'))retur
 function renderCommentModal(id){ensureCommentModal();const m=document.getElementById('sgCommentModal');m.dataset.productId=id;const p=products.find(x=>String(x.id)===String(id));m.querySelector('#sgCommentProduct').textContent=p?.name||'';const comments=getSocial(id).comments||[];m.querySelector('#sgCommentList').innerHTML=comments.length?comments.map((c,i)=>{const obj=typeof c==='string'?{text:c}:c;return '<article class="sg-comment-item"><p>'+esc(obj.text)+'</p><button type="button" class="sg-comment-delete" data-delete-comment="'+i+'" data-id="'+esc(id)+'">ডিলিট</button></article>'}).join(''):'<p class="sg-comment-empty">এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করুন।</p>';m.querySelectorAll('[data-delete-comment]').forEach(b=>b.addEventListener('click',()=>{const s=getSocial(id);s.comments=(s.comments||[]).filter((_,i)=>i!==Number(b.dataset.deleteComment));localStorage.setItem(socialKey(id),JSON.stringify(s));renderCommentModal(id);render()}));m.hidden=false;m.querySelector('#sgCommentInput').focus();}
 
 function renderProductReviewLinks(p){
- // Review search must use the exact catalog product title only.
- // Never append overview/specification/compatibility text: it can pollute the model query.
- const identity=String(p.name||'').replace(/\s+/g,' ').trim();
+ // Use the model/name portion only. Text after a pipe is a category/descriptor,
+ // not part of the model (e.g. "Sannai SC-08 | 3-in-1 Cable" -> "Sannai SC-08").
+ // Overview and compatibility fields are deliberately excluded.
+ const rawName=String(p.name||'').replace(/\s+/g,' ').trim();
+ const identity=rawName.split(/\s*[|｜]\s*/)[0].trim()||rawName;
  const reviewQuery='"'+identity+'" review';
  const platforms=[
   {name:'YouTube',label:'ভিডিও রিভিউ',url:'https://www.youtube.com/results?search_query='+encodeURIComponent(reviewQuery)},
