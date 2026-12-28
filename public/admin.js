@@ -68,7 +68,7 @@ $('saveCoupon').onclick=async()=>{const id=$('couponId').value,code=$('couponCod
 
 async function loadBank(){const r=await db.from('store_settings').select('*').eq('key','bank_payment').maybeSingle();if(r.error){msg('bankMsg',r.error.message);return}const v=r.data?.value||{};$('bankEnabled').checked=!!v.enabled;$('bankName').value=v.bank_name||'';$('bankAccountName').value=v.account_name||'';$('bankAccountNumber').value=v.account_number||'';$('bankBranch').value=v.branch||''}
 $('saveBank').onclick=async()=>{const value={enabled:$('bankEnabled').checked,bank_name:$('bankName').value.trim(),account_name:$('bankAccountName').value.trim(),account_number:$('bankAccountNumber').value.trim(),branch:$('bankBranch').value.trim()};const r=await db.from('store_settings').upsert({key:'bank_payment',value,updated_by:user.id});msg('bankMsg',r.error?'সংরক্ষণ হয়নি: '+r.error.message:'ব্যাংক সেটিংস সংরক্ষিত হয়েছে।')};
-function openAdminTab(tab){const allowed=['overview','orders','fftopup','payment','products','customers','offers','coupons','settings'];if(!allowed.includes(tab))return;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));allowed.forEach(t=>{const panel=$('tab-'+t);if(panel)panel.classList.toggle('hidden',t!==tab)});if(tab==='orders')loadOrders();
+function openAdminTab(tab){const allowed=['overview','orders','fftopup','payment','products','customers','offers','coupons','speciallinks','settings'];if(!allowed.includes(tab))return;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));allowed.forEach(t=>{const panel=$('tab-'+t);if(panel)panel.classList.toggle('hidden',t!==tab)});if(tab==='orders')loadOrders();
  if(tab==='customers')loadCustomers();if(tab==='coupons'){const panel=$('tab-coupons');if(panel){panel.classList.remove('hidden');panel.style.display='block';panel.scrollIntoView({behavior:'smooth',block:'start'})}loadCoupons().catch(e=>msg('couponMsg','কুপন লোড হয়নি: '+(e?.message||'আবার চেষ্টা করুন')))}}const adminNav=$('nav');if(adminNav){adminNav.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openAdminTab(b.dataset.tab)})}const paymentQuickLink=$('paymentQuickLink');if(paymentQuickLink)paymentQuickLink.addEventListener('click',()=>openAdminTab('payment'));
 $('logout').onclick=async()=>{if(db)await db.auth.signOut();location.href='/login.html'};init();
 const orderStyle=document.createElement('style');orderStyle.textContent=".sg-order-card{background:#fff;border:1px solid #e1e8ef;border-radius:14px;padding:14px;margin:10px 0}.sg-order-top,.sg-order-main,.sg-order-actions,.sg-order-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sg-order-no{font-size:18px;color:#0e8b72}.sg-order-date{font-size:12px;color:#687386;margin-top:3px}.sg-order-status{background:#fff3d8;color:#855b00;padding:5px 10px;border-radius:20px;font-size:12px}.sg-order-main{padding:12px 0;border-top:1px solid #edf1f4;margin-top:10px}.sg-order-main a{color:#087f70}.sg-order-actions select{padding:9px;border:1px solid #d9e1e8;border-radius:8px}.sg-order-detail{background:#f5f8fa;border-radius:10px;padding:12px;margin-top:12px}.sg-order-item{padding:7px 0;border-bottom:1px solid #e4eaf0}.sg-order-detail p{margin:8px 0;font-size:14px;overflow-wrap:anywhere}.sg-order-detail small{font-size:10px;color:#8793a0;overflow-wrap:anywhere}";document.head.appendChild(orderStyle);
@@ -86,7 +86,7 @@ document.addEventListener('click',function(event){
  event.stopImmediatePropagation();
  const tab=button.dataset.tab;
  document.querySelectorAll('#nav button[data-tab]').forEach(item=>item.classList.toggle('active',item===button));
- ['overview','orders','fftopup','payment','products','customers','offers','coupons','settings','chat'].forEach(name=>{
+ ['overview','orders','fftopup','payment','products','customers','offers','coupons','speciallinks','settings','chat'].forEach(name=>{
   const panel=document.getElementById('tab-'+name);
   if(panel)panel.classList.toggle('hidden',name!==tab);
  });
@@ -98,3 +98,29 @@ document.addEventListener('click',function(event){
 
 
 
+
+const SG_SPECIAL_ALLOWED_HOSTS=new Set(['poki.com','www.poki.com','slowroads.io','www.slowroads.io','meridiandrive.org','www.meridiandrive.org','wa.me','whatsapp.com','www.whatsapp.com','youtube.com','www.youtube.com','support.google.com','apple.com','www.apple.com','support.apple.com','samsung.com','www.samsung.com','mi.com','www.mi.com','realme.com','www.realme.com','oppo.com','www.oppo.com','vivo.com','www.vivo.com']);
+function validSpecialServiceUrl(raw){try{const u=new URL(String(raw||'').trim());return u.protocol==='https:'&&SG_SPECIAL_ALLOWED_HOSTS.has(u.hostname.toLowerCase())}catch{return false}}
+function resetSpecialServiceLink(){if(!$('specialLinkId'))return;$('specialLinkId').value='';$('specialLinkTitle').value='';$('specialLinkUrl').value='';$('specialLinkDescription').value='';$('specialLinkOrder').value='100';$('saveSpecialLink').textContent='লিংক সংরক্ষণ'}
+async function loadSpecialServiceLinks(){
+ const host=$('specialLinksList');if(!host)return;host.textContent='লোড হচ্ছে...';
+ const r=await db.from('sg_special_service_links').select('*').order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+ if(r.error){host.textContent='লিংক লোড হয়নি: '+r.error.message;return}
+ const rows=r.data||[];
+ host.innerHTML=rows.length?'<div class="table-scroll"><table class="admin-table"><thead><tr><th>নাম ও বিবরণ</th><th>লিংক</th><th>ক্রম</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><strong>'+esc(x.title)+'</strong><br><small>'+esc(x.description||'')+'</small></td><td><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">লিংক খুলুন ↗</a></td><td>'+Number(x.sort_order||100)+'</td><td>'+(x.is_active?'চালু':'বন্ধ')+'</td><td><div class="admin-actions"><button class="soft" data-special-edit="'+x.id+'">Edit</button><button class="soft" data-special-toggle="'+x.id+'" data-active="'+x.is_active+'">'+(x.is_active?'বন্ধ':'চালু')+'</button><button class="red" data-special-delete="'+x.id+'">Delete</button></div></td></tr>').join('')+'</tbody></table></div>':'এখনো কোনো নতুন সার্ভিস যোগ করা হয়নি।';
+ host.querySelectorAll('[data-special-edit]').forEach(b=>b.onclick=()=>{const x=rows.find(v=>v.id===b.dataset.specialEdit);if(!x)return;$('specialLinkId').value=x.id;$('specialLinkTitle').value=x.title;$('specialLinkUrl').value=x.url;$('specialLinkDescription').value=x.description||'';$('specialLinkOrder').value=x.sort_order||100;$('saveSpecialLink').textContent='পরিবর্তন সংরক্ষণ';window.scrollTo({top:0,behavior:'smooth'})});
+ host.querySelectorAll('[data-special-toggle]').forEach(b=>b.onclick=async()=>{b.disabled=true;const u=await db.from('sg_special_service_links').update({is_active:b.dataset.active!=='true',updated_at:new Date().toISOString()}).eq('id',b.dataset.specialToggle);if(u.error){msg('specialLinkMsg','অবস্থা পরিবর্তন হয়নি: '+u.error.message);b.disabled=false;return}await loadSpecialServiceLinks()});
+ host.querySelectorAll('[data-special-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('এই সার্ভিস লিংকটি মুছে ফেলবেন?'))return;b.disabled=true;const d=await db.from('sg_special_service_links').delete().eq('id',b.dataset.specialDelete);if(d.error){msg('specialLinkMsg','ডিলিট হয়নি: '+d.error.message);b.disabled=false;return}msg('specialLinkMsg','সার্ভিস লিংক মুছে ফেলা হয়েছে।');await loadSpecialServiceLinks()});
+}
+if($('saveSpecialLink'))$('saveSpecialLink').onclick=async()=>{
+ const id=$('specialLinkId').value,title=$('specialLinkTitle').value.trim(),url=$('specialLinkUrl').value.trim(),description=$('specialLinkDescription').value.trim(),sort_order=Number($('specialLinkOrder').value||100);
+ if(title.length<2||title.length>80){msg('specialLinkMsg','সার্ভিসের নাম ২–৮০ অক্ষরের মধ্যে দিন।');return}
+ if(!validSpecialServiceUrl(url)){msg('specialLinkMsg','এই ডোমেইনটি অনুমোদিত নয়। শুধু তালিকাভুক্ত অফিসিয়াল/নিরাপদ সাইটের HTTPS লিংক ব্যবহার করুন।');return}
+ if(description.length>180||!Number.isInteger(sort_order)||sort_order<1||sort_order>9999){msg('specialLinkMsg','বিবরণ বা ক্রমের মান সঠিক নয়।');return}
+ const btn=$('saveSpecialLink');btn.disabled=true;msg('specialLinkMsg','সংরক্ষণ হচ্ছে...');
+ const payload={title,url,description,sort_order,updated_at:new Date().toISOString(),...(!id?{created_by:user.id}:{})};
+ const r=id?await db.from('sg_special_service_links').update(payload).eq('id',id):await db.from('sg_special_service_links').insert(payload);
+ btn.disabled=false;if(r.error){msg('specialLinkMsg','সংরক্ষণ হয়নি: '+r.error.message);return}
+ msg('specialLinkMsg',id?'পরিবর্তন সংরক্ষণ হয়েছে।':'নতুন সার্ভিস যোগ হয়েছে।');resetSpecialServiceLink();await loadSpecialServiceLinks()
+};
+if($('resetSpecialLink'))$('resetSpecialLink').onclick=resetSpecialServiceLink;
