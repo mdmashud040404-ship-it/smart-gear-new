@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081329">
+<title>SMART GEAR Wallpaper Studio</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}*{box-sizing:border-box}
+body{margin:0;background:#081329;color:#f3f7ff;min-height:100vh}header{padding:15px 18px;background:#0b1731;border-bottom:1px solid #ffffff22;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0}header a{color:#fff;text-decoration:none;background:#ffffff18;padding:9px 12px;border-radius:10px;font-size:13px}.brand{font-weight:950}main{max-width:900px;margin:auto;padding:28px 16px 55px}.hero{text-align:center;margin:12px 0 25px}.hero h1{font-size:clamp(28px,7vw,44px);margin:0 0 8px}.hero p{color:#c6d5f2;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wall{min-height:185px;border-radius:20px;border:1px solid #ffffff38;display:flex;flex-direction:column;justify-content:flex-end;padding:15px;box-shadow:0 16px 35px #0006}.wall strong{font-size:18px;text-shadow:0 2px 8px #000}.wall button,.custom button{border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#101a33;font-weight:900;margin-top:10px;cursor:pointer}.custom{margin-top:22px;padding:18px;border:1px solid #ffffff2c;border-radius:18px;background:#ffffff0b}.custom h2{margin:0 0 8px}.custom p,.hint{color:#bdccec;font-size:13px;line-height:1.6}.custom input{max-width:100%;color:#fff;margin:8px 0}.custom button{background:linear-gradient(110deg,#60a5fa,#c4b5fd)}#status{min-height:22px;color:#9ee7ff;font-size:13px}@media(max-width:520px){.grid{grid-template-columns:1fr}.wall{min-height:160px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🎨 SMART GEAR WALLPAPER</div><a href="/fun-time.html">← Fun Time</a></header>
+<main>
+<section class="hero"><h1>Wallpaper Studio</h1><p>পছন্দের ডিজাইন বেছে নিন এবং আপনার ডিভাইসের জন্য SVG ওয়ালপেপার ডাউনলোড করুন।</p></section>
+<div class="grid" id="wallGrid">
+<div class="wall" data-name="Aurora Blue" data-a="#071b4b" data-b="#00c6ff" style="background:radial-gradient(circle at 20% 20%,#67e8f9,transparent 35%),linear-gradient(135deg,#071b4b,#00c6ff)"><strong>01 · Aurora Blue</strong><button type="button">Download Wallpaper</button></div>
+<div class="wall" data-name="Royal Purple" data-a="#240046" data-b="#c77dff" style="background:radial-gradient(circle at 80% 15%,#ff9de2,transparent 35%),linear-gradient(135deg,#240046,#c77dff)"><strong>02 · Royal Purple</strong><button type="button">Download Wallpaper</button></div>
+<div class="wall" data-name="Emerald Flow" data-a="#022c22" data-b="#34d399" style="background:radial-gradient(circle at 25% 80%,#a7f3d0,transparent 34%),linear-gradient(135deg,#022c22,#34d399)"><strong>03 · Emerald Flow</strong><button type="button">Download Wallpaper</button></div>
+<div class="wall" data-name="Sunset Gold" data-a="#431407" data-b="#fbbf24" style="background:radial-gradient(circle at 75% 20%,#fff1a6,transparent 35%),linear-gradient(135deg,#431407,#fbbf24)"><strong>04 · Sunset Gold</strong><button type="button">Download Wallpaper</button></div>
+<div class="wall" data-name="Neon Matrix" data-a="#020617" data-b="#22c55e" style="background:radial-gradient(circle at 50% 50%,#14532d,transparent 45%),linear-gradient(135deg,#020617,#22c55e)"><strong>05 · Neon Matrix</strong><button type="button">Download Wallpaper</button></div>
+<div class="wall" data-name="Rose Dream" data-a="#500724" data-b="#fb7185" style="background:radial-gradient(circle at 20% 25%,#fbcfe8,transparent 35%),linear-gradient(135deg,#500724,#fb7185)"><strong>06 · Rose Dream</strong><button type="button">Download Wallpaper</button></div>
+</div>
+<section class="custom"><h2>নিজের রঙে ওয়ালপেপার</h2><p>দুটি রঙ নির্বাচন করে নিজের গ্রেডিয়েন্ট ডিজাইন ডাউনলোড করুন।</p><label>প্রথম রঙ <input id="colorA" type="color" value="#081329"></label> &nbsp; <label>দ্বিতীয় রঙ <input id="colorB" type="color" value="#2563eb"></label><br><button id="customDownload" type="button">Download Custom Wallpaper</button><p id="status" aria-live="polite"></p></section>
+<p class="hint">নোট: এটি ওয়ালপেপার ফাইল ডাউনলোড করে। ফোনের Wallpaper সেটিংস থেকে ফাইলটি নিজে সেট করুন।</p>
+</main>
+<script>
+function downloadSvg(name,a,b){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2400" viewBox="0 0 1080 2400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+a+'"/><stop offset="100%" stop-color="'+b+'"/></linearGradient><radialGradient id="r"><stop offset="0%" stop-color="#ffffff" stop-opacity=".42"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="2400" fill="url(#g)"/><circle cx="210" cy="480" r="620" fill="url(#r)"/><circle cx="900" cy="1700" r="760" fill="url(#r)"/><path d="M0 1800 Q350 1450 650 1820 T1080 1750 V2400 H0Z" fill="#ffffff" opacity=".06"/></svg>';const blob=new Blob([svg],{type:'image/svg+xml'});const url=URL.createObjectURL(blob);const aTag=document.createElement('a');aTag.href=url;aTag.download=name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-wallpaper.svg';document.body.appendChild(aTag);aTag.click();aTag.remove();URL.revokeObjectURL(url)}
+document.querySelectorAll('.wall button').forEach(btn=>btn.addEventListener('click',()=>{const el=btn.closest('.wall');downloadSvg(el.dataset.name,el.dataset.a,el.dataset.b);document.getElementById('status').textContent=el.dataset.name+' ডাউনলোড শুরু হয়েছে।'}));
+document.getElementById('customDownload').addEventListener('click',()=>{downloadSvg('smart-gear-custom',document.getElementById('colorA').value,document.getElementById('colorB').value);document.getElementById('status').textContent='আপনার কাস্টম ওয়ালপেপার ডাউনলোড শুরু হয়েছে।'});
+</script>
+</body></html>
