@@ -116,5 +116,32 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
 @media(max-width:430px){.sg-card{min-height:175px;padding:20px 14px}.sg-copy strong{font-size:16px}.sg-copy small{font-size:12px}}
 </style>
 
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function(){
+ try{
+  const cfg=window.SG_CONFIG;
+  if(!cfg||!window.supabase||!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)return;
+  const client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  const {data,error}=await client.from('sg_special_service_links').select('title,description,url,sort_order').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+  if(error)throw error;
+  const grid=document.querySelector('.sg-grid');if(!grid||!Array.isArray(data))return;
+  const allowed=new Set(["poki.com","www.poki.com","slowroads.io","www.slowroads.io","meridiandrive.org","www.meridiandrive.org","wa.me","whatsapp.com","www.whatsapp.com","youtube.com","www.youtube.com","support.google.com","apple.com","www.apple.com","support.apple.com","samsung.com","www.samsung.com","mi.com","www.mi.com","realme.com","www.realme.com","oppo.com","www.oppo.com","vivo.com","www.vivo.com"]);
+  data.forEach(item=>{
+   try{
+    const u=new URL(item.url);if(u.protocol!=='https:'||!allowed.has(u.hostname.toLowerCase()))return;
+    const a=document.createElement('a');a.className='sg-card sg-dynamic-card';a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';
+    const copy=document.createElement('span');copy.className='sg-copy';
+    const strong=document.createElement('strong');strong.textContent=item.title||'Service';
+    const small=document.createElement('small');small.textContent=item.description||'বিস্তারিত দেখতে খুলুন';
+    copy.append(strong,small);a.append(copy);grid.append(a);
+   }catch(_){}
+  });
+ }catch(e){console.warn('Special Service links could not be loaded:',e)}
+})();
+</script>
+<style>.sg-dynamic-card:before{background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85')}</style>
 </body>
 </html>
