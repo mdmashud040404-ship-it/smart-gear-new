@@ -1,29 +1,60 @@
-name: Build SMART GEAR Android App Center APK
+name: Build SMART GEAR Android APK
+
 on:
   workflow_dispatch:
   push:
-    paths:
-      - "android-app/**"
-      - ".github/workflows/build-android-apk.yml"
+    tags:
+      - 'app-v*'
+
 permissions:
-  contents: read
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
-      - uses: gradle/actions/setup-gradle@v4
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.7"
-      - name: Build debug APK
-        run: gradle -p android-app :app:assembleDebug
-      - uses: actions/upload-artifact@v4
+          gradle-version: '8.9'
+      - name: Configure release signing
+        env:
+          KEYSTORE_B64: ${{ secrets.SG_ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SG_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SG_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SG_ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "Missing Android signing secrets. Configure SG_ANDROID_KEYSTORE_BASE64, SG_ANDROID_KEYSTORE_PASSWORD, SG_ANDROID_KEY_ALIAS, SG_ANDROID_KEY_PASSWORD."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/smartgear-release.jks"
+          echo "SG_ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/smartgear-release.jks" >> "$GITHUB_ENV"
+          echo "SG_ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "SG_ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "SG_ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+      - name: Build signed APK
+        run: gradle --no-daemon -p android :app:assembleRelease
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk SMART-GEAR.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: SMART-GEAR-App-Center-APK
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
+          name: SMART-GEAR-APK
+          path: SMART-GEAR.apk
+          retention-days: 30
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SMART-GEAR.apk
+          generate_release_notes: true
