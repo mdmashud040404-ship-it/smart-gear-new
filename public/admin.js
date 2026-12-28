@@ -94,6 +94,7 @@ document.addEventListener('click',function(event){
  
  if(tab==='customers')loadCustomers();
  if(tab==='coupons')loadCoupons();
+ if(tab==='speciallinks')loadSpecialServiceLinks();
 },true);
 
 
