@@ -29,3 +29,22 @@ SMART GEAR is a static HTML/CSS/JavaScript storefront with a Supabase backend.
 - GitHub Pages must be enabled once in repository Settings → Pages with **GitHub Actions** selected. The workflow cannot change this repository setting itself.
 ## Payment deployment note
 - Checkout supports bKash, Nagad, Upay and configured bank transfer with required transaction reference.
+
+## Android app (SMART GEAR)
+
+- Native Android WebView app source: `android/`.
+- The app keeps its WebView cache, cookies, and browser-local storage in the customer's app-private phone storage. Uninstalling the app clears that local data.
+- Product, order, customer, and admin records remain in Supabase so they can sync across devices; these are not moved into each phone.
+- Website download page: `/app-download.html`. It links to the latest official GitHub release APK.
+- The app checks the GitHub latest release tag and prompts when a newer `app-vX.Y.Z` release is available.
+
+### One-time APK signing setup
+
+Android only accepts an in-place APK update when the new APK is signed with the same private signing key as the installed APK. Create and safely back up a release keystore, then add these repository Actions secrets (Settings → Secrets and variables → Actions):
+
+- `SG_ANDROID_KEYSTORE_BASE64`: base64 text of the `.jks` keystore.
+- `SG_ANDROID_KEYSTORE_PASSWORD`: keystore password.
+- `SG_ANDROID_KEY_ALIAS`: key alias.
+- `SG_ANDROID_KEY_PASSWORD`: key password.
+
+Never commit the keystore or passwords to the repository. After configuring the secrets, create a tag such as `app-v1.0.0` to build and publish `SMART-GEAR.apk`. For later app releases, increase the `versionName` tag (for example `app-v1.0.1`) and keep the same keystore. The website content can update independently without rebuilding the APK.
