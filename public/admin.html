@@ -106,10 +106,10 @@ button:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 7px
 <input id="specialLinkTitle" maxlength="80" placeholder="সার্ভিসের নাম (যেমন: Official Device Support)">
 <input id="specialLinkUrl" type="url" placeholder="https://example.com/support">
 <input id="specialLinkDescription" maxlength="180" placeholder="সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)">
-<input id="specialLinkWallpaper" type="url" placeholder="Wallpaper Image URL (ঐচ্ছিক, HTTPS)">
+<label>🖼️ Gallery থেকে Wallpaper নির্বাচন <input id="specialLinkWallpaper" type="file" accept="image/png,image/jpeg,image/webp"></label><input id="specialLinkExistingWallpaper" type="hidden">
 <input id="specialLinkOrder" type="number" min="1" max="9999" value="100" placeholder="ক্রম">
 </div>
-<p class="mutedline">সার্ভিস লিংক ও Wallpaper URL HTTPS হতে হবে। Wallpaper URL না দিলে আলাদা স্বয়ংক্রিয় ওয়ালপেপার তৈরি হবে।</p>
+<p class="mutedline">সার্ভিস লিংক HTTPS হতে হবে। Gallery থেকে ছবি না দিলে আলাদা স্বয়ংক্রিয় ওয়ালপেপার তৈরি হবে। ছবি সর্বোচ্চ ৫ MB।</p>
 <div class="admin-actions"><button id="saveSpecialLink" class="soft" type="button">লিংক সংরক্ষণ</button><button id="resetSpecialLink" type="button">নতুন এন্ট্রি</button></div>
 <p id="specialLinkMsg" class="admin-msg"></p>
 </div>
@@ -124,10 +124,10 @@ button:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 7px
 <input id="funOptionTitle" maxlength="80" placeholder="অপশনের নাম">
 <input id="funOptionUrl" type="url" placeholder="https://example.com">
 <input id="funOptionDescription" maxlength="180" placeholder="সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)">
-<input id="funOptionWallpaper" type="url" placeholder="Wallpaper URL (ঐচ্ছিক)">
+<label>🖼️ Gallery থেকে Wallpaper নির্বাচন <input id="funOptionWallpaper" type="file" accept="image/png,image/jpeg,image/webp"></label><input id="funOptionExistingWallpaper" type="hidden">
 <input id="funOptionOrder" type="number" min="1" max="9999" value="100" placeholder="ক্রম">
 </div>
-<p class="mutedline">Wallpaper URL না দিলে প্রতিটি কার্ডে আলাদা স্বয়ংক্রিয় প্রিমিয়াম গ্রেডিয়েন্ট ওয়ালপেপার থাকবে।</p>
+<p class="mutedline">Gallery থেকে ছবি না দিলে প্রতিটি কার্ডে আলাদা স্বয়ংক্রিয় প্রিমিয়াম গ্রেডিয়েন্ট ওয়ালপেপার থাকবে। ছবি সর্বোচ্চ ৫ MB।</p>
 <div class="admin-actions"><button id="saveFunOption" class="soft" type="button">অপশন সংরক্ষণ</button><button id="resetFunOption" type="button">নতুন অপশন</button></div>
 <p id="funOptionMsg" class="admin-msg"></p>
 </div>
