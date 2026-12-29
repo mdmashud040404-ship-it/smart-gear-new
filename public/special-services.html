@@ -72,12 +72,39 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 <div class="sg-sub">EXPLORE OUR PREMIUM SERVICES</div>
 </section>
 <section class="sg-grid" aria-label="বিশেষ সার্ভিস">
-<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Smart%20Gear%20থেকে%20নতুন%20WiFi%20সংযোগ%20নিতে%20চাই"><span class="sg-icon">🌐</span><span class="sg-copy"><strong>নতুন WiFi নিতে</strong><small>নতুন সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="#" data-service="software" data-service="iphone" data-service="mobile-lock" data-service="dish" data-service="wifi"><span class="sg-icon">🌐</span><span class="sg-copy"><strong>নতুন WiFi নিতে</strong><small>নতুন সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
 <a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Smart%20Gear%20থেকে%20নতুন%20Dish%20সংযোগ%20নিতে%20চাই"><span class="sg-icon">📡</span><span class="sg-copy"><strong>নতুন Dish নিতে</strong><small>Dish সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
 <a class="sg-card" href="https://wa.me/8801854673321?text=নিজের%20ডিভাইসের%20Mobile%20Lock%20সংক্রান্ত%20বৈধ%20সার্ভিস%20জানতে%20চাই"><span class="sg-icon">🔒</span><span class="sg-copy"><strong>Mobile Lock সার্ভিস</strong><small>নিজের ডিভাইসের বৈধ সহায়তা</small></span><span class="sg-go">›</span></a>
 <a class="sg-card" href="https://wa.me/8801854673321?text=নিজের%20iPhone-এর%20বৈধ%20সার্ভিস%20ও%20সমস্যা%20সমাধান%20সম্পর্কে%20জানতে%20চাই"><span class="sg-icon">📱</span><span class="sg-copy"><strong>iPhone সার্ভিস</strong><small>মালিকানা যাচাই সাপেক্ষে সহায়তা</small></span><span class="sg-go">›</span></a>
 <a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Software%20সংক্রান্ত%20তথ্য%20ও%20সার্ভিস%20জানতে%20চাই"><span class="sg-icon">💻</span><span class="sg-copy"><strong>Software তথ্য ও সার্ভিস</strong><small>সফটওয়্যার বিষয়ে প্রশ্ন করুন</small></span><span class="sg-go">›</span></a>
 </section>
+<section class="sg-apply-modal" id="sgApplyModal" hidden aria-hidden="true">
+ <div class="sg-apply-backdrop" data-close-apply></div>
+ <div class="sg-apply-panel" role="dialog" aria-modal="true" aria-labelledby="sgApplyTitle">
+  <button class="sg-apply-close" type="button" data-close-apply aria-label="বন্ধ করুন">×</button>
+  <h2 id="sgApplyTitle">সার্ভিস আবেদন</h2>
+  <p id="sgApplyIntro">সঠিক তথ্য দিয়ে আবেদন জমা দিন।</p>
+  <form id="sgApplyForm"><div id="sgApplyFields" class="sg-apply-fields"></div>
+   <button class="sg-apply-submit" type="submit">আবেদন WhatsApp-এ জমা দিন ↗</button>
+   <p class="sg-apply-note">আবেদন পাঠালে SMART GEAR টিম WhatsApp-এ আপনার সঙ্গে যোগাযোগ করবে।</p>
+   <p id="sgApplyStatus" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+<style>
+.sg-apply-modal[hidden]{display:none!important}.sg-apply-modal{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;padding:14px}
+.sg-apply-backdrop{position:absolute;inset:0;background:#020611d9;backdrop-filter:blur(7px)}
+.sg-apply-panel{position:relative;width:min(100%,560px);max-height:min(90vh,850px);overflow:auto;padding:24px;border:1px solid #70dfff55;border-radius:22px;background:linear-gradient(145deg,#121f3b,#090f20);box-shadow:0 24px 80px #000b}
+.sg-apply-panel h2{margin:0 42px 5px 0;color:#8defff;font-size:23px}.sg-apply-panel>p{margin:0 0 17px;color:#aab8d4;font-size:13px;line-height:1.6}
+.sg-apply-close{position:absolute;right:14px;top:12px;width:38px;height:38px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff10;color:white;font-size:25px;cursor:pointer}
+.sg-apply-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.sg-apply-field{display:flex;flex-direction:column;gap:6px;min-width:0}.sg-apply-field.full{grid-column:1/-1}
+.sg-apply-field label{color:#dce8ff;font-size:12px;font-weight:800}.sg-apply-field input,.sg-apply-field select,.sg-apply-field textarea{width:100%;min-height:45px;padding:11px 12px;border:1px solid #ffffff24;border-radius:11px;background:#080f20;color:#fff;font:inherit;outline:none}.sg-apply-field textarea{min-height:88px;resize:vertical}
+.sg-apply-field input:focus,.sg-apply-field select:focus,.sg-apply-field textarea:focus{border-color:#51ddff;box-shadow:0 0 0 3px #51ddff18}
+.sg-apply-submit{width:100%;margin-top:15px;padding:14px;border:0;border-radius:12px;background:linear-gradient(100deg,#087f9d,#6844b9);color:white;font:inherit;font-weight:900;cursor:pointer}
+.sg-apply-note,#sgApplyStatus{margin:10px 0 0;color:#9eb2d2;font-size:11px;line-height:1.6}
+@media(max-width:440px){.sg-apply-panel{padding:19px}.sg-apply-fields{grid-template-columns:1fr}.sg-apply-field.full{grid-column:auto}}
+</style>
+
 <form class="sg-complaint" id="sgComplaintForm">
 <h2>📝 অভিযোগ ও মতামত</h2>
 <p>কোনো সমস্যা বা পরামর্শ থাকলে নিচের ফর্মটি পূরণ করে WhatsApp-এ পাঠান।</p>
@@ -154,5 +181,64 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
  }catch(e){console.warn('Special Service links could not be loaded:',e)}
 })();</script>
 <style>.sg-dynamic-card:before{background-image:var(--sg-service-wallpaper);opacity:.88}</style>
+<script id="sg-service-application-system">
+(function(){
+ const modal=document.getElementById('sgApplyModal'),form=document.getElementById('sgApplyForm'),fields=document.getElementById('sgApplyFields');
+ if(!modal||!form||!fields)return;
+ const definitions={
+ wifi:{title:'নতুন WiFi সংযোগের আবেদন',intro:'নতুন WiFi সংযোগের জন্য আপনার তথ্য দিন।',items:[
+  ['name','আপনার নাম','text',true],['phone','মোবাইল নম্বর','tel',true],['address','সম্পূর্ণ ঠিকানা','textarea',true],['family','পরিবারের সদস্য সংখ্যা','number',true],['nominee','নমিনি মোবাইল নম্বর','tel',true]
+ ]},
+ dish:{title:'নতুন Dish সংযোগের আবেদন',intro:'আপনার TV-এর ধরন নির্বাচন করে আবেদন করুন।',items:[
+  ['name','আপনার নাম','text',true],['phone','মোবাইল নম্বর','tel',true],['address','সম্পূর্ণ ঠিকানা','textarea',true],['nominee','নমিনি মোবাইল নম্বর','tel',true],
+  ['tv','TV ক্যাটাগরি','select',true,['Android Smart TV','Smart LED TV','সাধারণ LED TV','LCD TV','Plasma TV','CRT TV','অন্যান্য']]
+ ]},
+ 'mobile-lock':{title:'Mobile Lock Service আবেদন',intro:'নিজের ডিভাইসের বৈধ সেটআপ, লক-সংক্রান্ত সহায়তা বা মেরামতের জন্য আবেদন করুন।',items:[
+  ['name','আপনার নাম','text',true],['phone','মোবাইল নম্বর','tel',true],['address','ঠিকানা','textarea',true],['device','মোবাইল ব্র্যান্ড ও মডেল','text',true],
+  ['issue','কী ধরনের সহায়তা প্রয়োজন','select',true,['Screen lock সেটিংস/রিকভারি পরামর্শ','নিজের ডিভাইসের সফটওয়্যার সমস্যা','লক বাটন/হার্ডওয়্যার মেরামত','অন্যান্য']],
+  ['details','সমস্যার বিস্তারিত','textarea',true]
+ ]},
+ iphone:{title:'iPhone Service আবেদন',intro:'নিজের iPhone-এর বৈধ মেরামত ও সফটওয়্যার সহায়তার জন্য তথ্য দিন।',items:[
+  ['name','আপনার নাম','text',true],['phone','মোবাইল নম্বর','tel',true],['address','ঠিকানা','textarea',true],['device','iPhone মডেল','text',true],
+  ['issue','সার্ভিসের ধরন','select',true,['Hardware/Display/Battery','iOS Update বা Software সমস্যা','Network/Connectivity সমস্যা','অন্য সমস্যা']],
+  ['details','সমস্যার বিস্তারিত','textarea',true]
+ ]},
+ software:{title:'Software তথ্য ও সার্ভিস আবেদন',intro:'আপনার ডিভাইস ও সফটওয়্যার সমস্যার তথ্য দিন।',items:[
+  ['name','আপনার নাম','text',true],['phone','মোবাইল নম্বর','tel',true],['address','ঠিকানা','textarea',true],
+  ['device','ডিভাইসের ব্র্যান্ড ও মডেল','text',true],['platform','Software / OS','select',true,['Android','iOS','Windows','অন্যান্য']],
+  ['issue','কী তথ্য বা সার্ভিস প্রয়োজন','text',true],['details','সমস্যা বা প্রয়োজনের বিস্তারিত','textarea',true]
+ ]}
+ };
+ let active='';
+ function addField(item){
+  const [key,label,type,required,options]=item,wrap=document.createElement('div');wrap.className='sg-apply-field'+(type==='textarea'?' full':'');
+  const lab=document.createElement('label');lab.htmlFor='sgApply_'+key;lab.textContent=label+(required?' *':'');wrap.append(lab);
+  let el;
+  if(type==='textarea'){el=document.createElement('textarea');el.rows=3}
+  else if(type==='select'){el=document.createElement('select');const empty=document.createElement('option');empty.value='';empty.textContent='নির্বাচন করুন';el.append(empty);options.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.append(o)})}
+  else{el=document.createElement('input');el.type=type;if(type==='number'){el.min='1';el.max='50';el.step='1'}if(type==='tel')el.inputMode='tel'}
+  el.id='sgApply_'+key;el.name=key;el.required=!!required;el.autocomplete=key==='name'?'name':key==='phone'?'tel':'off';wrap.append(el);fields.append(wrap);
+ }
+ function close(){modal.hidden=true;modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ document.querySelectorAll('.sg-grid .sg-card[data-service]').forEach(card=>card.addEventListener('click',e=>{
+  e.preventDefault();active=card.dataset.service;const d=definitions[active];if(!d)return;
+  document.getElementById('sgApplyTitle').textContent=d.title;document.getElementById('sgApplyIntro').textContent=d.intro;
+  fields.replaceChildren();d.items.forEach(addField);document.getElementById('sgApplyStatus').textContent='';
+  modal.hidden=false;modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  const first=fields.querySelector('input,textarea,select');if(first)first.focus();
+ }));
+ modal.querySelectorAll('[data-close-apply]').forEach(el=>el.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
+ form.addEventListener('submit',e=>{
+  e.preventDefault();if(!form.reportValidity())return;
+  const d=definitions[active],data=new FormData(form);let message='SMART GEAR — '+d.title+'\n';
+  d.items.forEach(([key,label])=>{const value=String(data.get(key)||'').trim();message+=label+': '+value+'\n'});
+  message+='\nআমি এই আবেদনটি SMART GEAR-এ জমা দিতে চাই।';
+  const url='https://wa.me/8801854673321?text='+encodeURIComponent(message);
+  const win=window.open(url,'_blank','noopener,noreferrer');
+  document.getElementById('sgApplyStatus').textContent=win?'আবেদন WhatsApp-এ পাঠানোর জন্য প্রস্তুত হয়েছে। WhatsApp-এ Send চাপুন।':'WhatsApp খুলতে পারেনি। আবার চেষ্টা করুন অথবা ব্রাউজারে Pop-up অনুমতি দিন।';
+ });
+})();
+</script>
 </body>
 </html>
