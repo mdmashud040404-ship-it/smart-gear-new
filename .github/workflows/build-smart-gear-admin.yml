@@ -2,6 +2,10 @@ name: Build SMART GEAR Admin APK (Free)
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-smart-gear-admin.yml'
 
 permissions:
   contents: read
