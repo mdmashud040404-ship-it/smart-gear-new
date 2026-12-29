@@ -106,9 +106,10 @@ button:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 7px
 <input id="specialLinkTitle" maxlength="80" placeholder="সার্ভিসের নাম (যেমন: Official Device Support)">
 <input id="specialLinkUrl" type="url" placeholder="https://example.com/support">
 <input id="specialLinkDescription" maxlength="180" placeholder="সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)">
+<input id="specialLinkWallpaper" type="url" placeholder="Wallpaper Image URL (ঐচ্ছিক, HTTPS)">
 <input id="specialLinkOrder" type="number" min="1" max="9999" value="100" placeholder="ক্রম">
 </div>
-<p class="mutedline">শুধু HTTPS লিংক গ্রহণ করা হবে। localhost, IP-ভিত্তিক ঠিকানা এবং পরিচিত নিরাপত্তা-বাইপাস ডোমেইন ব্লক থাকবে।</p>
+<p class="mutedline">সার্ভিস লিংক ও Wallpaper URL HTTPS হতে হবে। Wallpaper URL না দিলে আলাদা স্বয়ংক্রিয় ওয়ালপেপার তৈরি হবে।</p>
 <div class="admin-actions"><button id="saveSpecialLink" class="soft" type="button">লিংক সংরক্ষণ</button><button id="resetSpecialLink" type="button">নতুন এন্ট্রি</button></div>
 <p id="specialLinkMsg" class="admin-msg"></p>
 </div>
