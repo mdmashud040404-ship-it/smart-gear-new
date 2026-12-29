@@ -115,17 +115,21 @@
   function loadApp(){
     if(started)return;started=true;
     ["app.js?v=ai-recommend-menu-1","mithi-tts.js","voice-download.js","assistant.js?v=product-image-3"].forEach(function(src){
-      var s=document.createElement("script");s.src="/"+src;s.async=false;document.body.appendChild(s);
+      var s=document.createElement("script");s.src="/"+src;s.async=false;
+      if(src.indexOf("app.js")===0){s.onerror=function(){var g=document.getElementById("productGrid"),o=document.getElementById("offerGrid");if(g)g.textContent="পণ্যের স্ক্রিপ্ট লোড হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।";if(o)o.textContent="অফারের স্ক্রিপ্ট লোড হয়নি।";};}
+      document.body.appendChild(s);
     });
   }
   function loadSdk(i){
     if(i>=sources.length){console.warn("Supabase SDK unavailable; continuing without database features.");loadApp();return;}
-    var s=document.createElement("script");s.src=sources[i];s.async=true;
-    s.onload=loadApp;s.onerror=function(){loadSdk(i+1)};
+    var s=document.createElement("script"),finished=false;
+    s.src=sources[i];s.async=true;
+    var timeout=window.setTimeout(function(){if(finished)return;finished=true;s.onerror=null;loadSdk(i+1);},7000);
+    s.onload=function(){if(finished)return;finished=true;window.clearTimeout(timeout);loadApp();};
+    s.onerror=function(){if(finished)return;finished=true;window.clearTimeout(timeout);loadSdk(i+1);};
     document.head.appendChild(s);
   }
   loadSdk(0);
-  window.setTimeout(loadApp,9000);
 })();
 </script>
 <script id="sg-register-sw">(function(){function update(){var el=document.getElementById("sgOfflineStatus");if(el){el.style.display=navigator.onLine?"none":"block";el.textContent=navigator.onLine?"":"অফলাইন মোড: আগে সংরক্ষিত পণ্য ও পেজ দেখছেন";}}window.addEventListener("online",update);window.addEventListener("offline",update);update();if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(e){console.warn("Offline cache unavailable",e);});});}})();</script><script src="/network-mode.js?v=1"></script></body></html>
