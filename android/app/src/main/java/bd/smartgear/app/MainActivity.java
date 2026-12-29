@@ -23,6 +23,7 @@ import org.json.JSONObject;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import android.widget.Toast;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 public class MainActivity extends Activity {
     private static final String HOME = "https://smartgears.vercel.app/admin.html";
@@ -50,6 +51,13 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
 
         webView.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if (url != null && url.startsWith("https://smartgears.vercel.app/")) {
+                    registerSignedInAdminDevice();
+                }
+            }
+
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String scheme = uri.getScheme() == null ? "" : uri.getScheme();
@@ -101,6 +109,63 @@ public class MainActivity extends Activity {
         checkForAppUpdate();
     }
 
+
+    private void registerSignedInAdminDevice() {
+        if (webView == null) return;
+        String script = "(function(){try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k&&k.startsWith('sb-')&&k.endsWith('-auth-token')){let o=JSON.parse(localStorage.getItem(k)||'{}');if(o.access_token)return o.access_token;}}return '';}catch(e){return '';}})()";
+        webView.evaluateJavascript(script, value -> {
+            try {
+                Object parsed = new org.json.JSONTokener(value).nextValue();
+                String accessToken = parsed instanceof String ? (String) parsed : "";
+                if (accessToken != null && !accessToken.isEmpty()) registerPushToken(accessToken);
+            } catch (Exception ignored) { }
+        });
+    }
+
+    private void registerPushToken(String accessToken) {
+        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task -> {
+            if (!task.isSuccessful() || task.getResult() == null) return;
+            String fcmToken = task.getResult();
+            new Thread(() -> {
+                HttpURLConnection connection = null;
+                try {
+                    URL endpoint = new URL("https://pubtafzkxgmzudtagftu.supabase.co/functions/v1/admin-order-push");
+                    connection = (HttpURLConnection) endpoint.openConnection();
+                    connection.setRequestMethod("POST");
+                    connection.setConnectTimeout(10000);
+                    connection.setReadTimeout(10000);
+                    connection.setDoOutput(true);
+                    connection.setRequestProperty("Content-Type", "application/json");
+                    connection.setRequestProperty("apikey", "sb_publishable_tYwTGaR3C0hH-G6QbRYYGQ_5IDmT1MN");
+                    connection.setRequestProperty("Authorization", "Bearer " + accessToken);
+                    JSONObject payload = new JSONObject();
+                    payload.put("action", "register_device");
+                    payload.put("token", fcmToken);
+                    try (java.io.OutputStream out = connection.getOutputStream()) {
+                        out.write(payload.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    }
+                    int status = connection.getResponseCode();
+                    if (status >= 200 && status < 300) {
+                        getSharedPreferences("smart_gear_admin", MODE_PRIVATE)
+                                .edit().putBoolean("push_registered", true).apply();
+                    } else {
+                        getSharedPreferences("smart_gear_admin", MODE_PRIVATE)
+                                .edit().putBoolean("push_registered", false).apply();
+                    }
+                } catch (Exception ignored) {
+                    getSharedPreferences("smart_gear_admin", MODE_PRIVATE)
+                            .edit().putBoolean("push_registered", false).apply();
+                } finally {
+                    if (connection != null) connection.disconnect();
+                }
+            }).start();
+        });
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (webView != null) registerSignedInAdminDevice();
+    }
 
     private void requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
