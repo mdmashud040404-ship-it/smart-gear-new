@@ -243,7 +243,7 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
  form.addEventListener('submit',e=>{
   e.preventDefault();if(!form.reportValidity())return;
   const d=definitions[active],data=new FormData(form);let message='SMART GEAR — '+d.title+'\n';
-  if(active==='wifi'){const selected=form.querySelector('input[name="wifiPackage"]:checked');if(!selected){document.getElementById('sgApplyStatus').textContent='অনুগ্রহ করে একটি WiFi প্যাকেজ নির্বাচন করুন।';return;}message+='নির্বাচিত WiFi প্যাকেজ: '+selected.value+'\\n';}
+  if(active==='wifi'){const selected=document.querySelector('#sgWifiPackages input[name="wifiPackage"]:checked');if(!selected){document.getElementById('sgApplyStatus').textContent='অনুগ্রহ করে একটি WiFi প্যাকেজ নির্বাচন করুন।';return;}message+='নির্বাচিত WiFi প্যাকেজ: '+selected.value+'\\n';}
   d.items.forEach(([key,label])=>{const value=String(data.get(key)||'').trim();message+=label+': '+value+'\n'});
   message+='\nআমি এই আবেদনটি SMART GEAR-এ জমা দিতে চাই।';
   const url='https://wa.me/8801854673321?text='+encodeURIComponent(message);
