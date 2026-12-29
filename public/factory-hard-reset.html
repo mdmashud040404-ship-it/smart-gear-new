@@ -9,77 +9,100 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#114b78 0,transparent 36%),linear-gradient(145deg,#061020,#0b1932 55%,#10112b);color:#f5f8ff}
 main{width:min(100% - 24px,980px);margin:18px auto 50px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid #8bdcff33;border-radius:16px;background:#08182bdc}
-a{color:#8eeaff}header a{text-decoration:none;font-weight:800}
-.hero{text-align:center;padding:38px 12px 24px}.tag{display:inline-block;padding:7px 13px;border:1px solid #52dcff55;border-radius:99px;color:#9cecff;font-size:11px;font-weight:900;letter-spacing:1.5px}
+header a{color:#8eeaff;text-decoration:none;font-weight:800}
+.hero{text-align:center;padding:34px 12px 24px}.tag{display:inline-block;padding:7px 13px;border:1px solid #52dcff55;border-radius:99px;color:#9cecff;font-size:11px;font-weight:900;letter-spacing:1.5px}
 h1{margin:15px 0 9px;font-size:clamp(28px,6vw,48px);line-height:1.2;background:linear-gradient(90deg,#fff,#6de5ff,#bca5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:690px;margin:auto;color:#b9c9e5;line-height:1.8;font-size:14px}
-.warning{margin:18px 0;padding:16px;border:1px solid #ffbd6680;border-radius:15px;background:#55300e55;color:#ffe0b4;line-height:1.8;font-size:13px}
-.panel{padding:20px;border:1px solid #8db9ff2b;border-radius:18px;background:#0c1b32dc;box-shadow:0 15px 38px #0004}
+.hero p{max-width:720px;margin:auto;color:#b9c9e5;line-height:1.8;font-size:14px}
+.warning,.notice{margin:16px 0;padding:15px;border-radius:15px;line-height:1.8;font-size:13px}
+.warning{border:1px solid #ffbd6680;background:#55300e55;color:#ffe0b4}.notice{border:1px solid #63dfff55;background:#0d2d4555;color:#c7eaff}
+.panel,.guide{padding:19px;border:1px solid #8db9ff2b;border-radius:18px;background:#0c1b32dc;box-shadow:0 15px 38px #0004;margin-top:14px}
 label{display:block;margin:0 0 8px;color:#d9e8ff;font-weight:800;font-size:13px}
 input,select{width:100%;padding:13px 14px;border:1px solid #6383ac66;border-radius:12px;background:#071326;color:#fff;font:inherit;outline:none}
 input:focus,select:focus{border-color:#55dfff;box-shadow:0 0 0 3px #55dfff20}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{color:#8fa8cb;font-size:12px;line-height:1.7;margin:12px 0 0}
-.result{margin-top:16px;padding:17px;border-radius:15px;background:linear-gradient(140deg,#102e4b,#171d42);border:1px solid #69dfff44}
-.result h2{margin:0 0 8px;font-size:19px}.result p{color:#c0d1ec;font-size:13px;line-height:1.8}
-.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.links a{display:inline-block;padding:10px 13px;border-radius:10px;background:#123d5b;border:1px solid #56dfff55;text-decoration:none;font-size:12px;font-weight:800}
-.photo-note{margin-top:18px;padding:16px;border-radius:15px;background:#101f38;border:1px solid #ffffff1a}
-.photo-note h3{margin:0 0 7px;font-size:16px}.photo-note p{margin:0;color:#b8c9e3;font-size:13px;line-height:1.8}
+.guide h2{margin:0 0 10px;font-size:20px;color:#9cecff}.guide h3{font-size:15px;margin:18px 0 7px;color:#e7f3ff}
+.guide p,.guide li{color:#c1d1e9;font-size:13px;line-height:1.85}.guide ol,.guide ul{padding-left:22px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.step{padding:13px;border:1px solid #ffffff1a;border-radius:13px;background:#09172b}.step b{display:block;color:#76e6ff;margin-bottom:6px}.step span{font-size:12px;line-height:1.7;color:#bdcce3}
+.diagram{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0;padding:15px;border-radius:14px;background:#071326}
+.phone{width:108px;height:190px;border:4px solid #91a9c7;border-radius:22px;position:relative;background:linear-gradient(145deg,#172d49,#081326);box-shadow:inset 0 0 0 2px #263f60}
+.phone:before{content:"";position:absolute;top:9px;left:40px;width:22px;height:4px;border-radius:8px;background:#7891ad}
+.key{position:absolute;right:-8px;width:5px;border-radius:4px;background:#8feaff}.key.one{top:48px;height:38px}.key.two{top:96px;height:28px}.key.left{right:auto;left:-8px;top:72px;height:28px}
+.legend{font-size:12px;color:#c3d4eb;line-height:1.8}.legend b{color:#8feaff}
 footer{text-align:center;color:#7890b3;font-size:11px;padding:24px}
-@media(max-width:600px){.fields,.steps{grid-template-columns:1fr}.hero{padding-top:28px}.panel{padding:15px}}
+@media(max-width:600px){.fields,.steps{grid-template-columns:1fr}.hero{padding-top:25px}.panel,.guide{padding:15px}}
 </style>
 </head>
 <body><main>
 <header><a href="/special-services.html">← Special Service</a><strong>SMART GEAR</strong></header>
-<section class="hero"><span class="tag">DEVICE SUPPORT • OFFICIAL GUIDES</span><h1>Factory &amp; Hard Reset</h1><p>আপনার মোবাইলের ব্র্যান্ড ও মডেল নির্বাচন করে সঠিক Factory Reset সহায়তা খুঁজুন। বাটনের অবস্থান ও Recovery screen-এর বাস্তব ছবি দেখতে প্রস্তুতকারকের অফিসিয়াল গাইড ব্যবহার করুন।</p></section>
-<div class="warning"><b>⚠️ গুরুত্বপূর্ণ সতর্কতা:</b> Factory Reset করলে ফোনের ছবি, ফাইল, অ্যাপ ও অন্যান্য স্থানীয় ডেটা মুছে যেতে পারে। আগে ব্যাকআপ নিন এবং নিজের Google/Apple account-এর তথ্য নিশ্চিত করুন। Reset-এর পর আগের মালিকের অ্যাকাউন্ট যাচাই চাইতে পারে। এই গাইড কোনো অ্যাকাউন্ট লক বা নিরাপত্তা ব্যবস্থা পাশ কাটায় না।</div>
+<section class="hero"><span class="tag">ON-SITE DEVICE HELP</span><h1>Factory &amp; Hard Reset</h1><p>ব্র্যান্ড ও মডেল নির্বাচন করে এই SMART GEAR পেজেই Factory Reset-এর নিরাপদ নির্দেশনা পড়ুন। সাধারণ ধাপ, বাটনের ধারণাচিত্র এবং গুরুত্বপূর্ণ সতর্কতা একই পেজে দেওয়া হলো।</p></section>
+<div class="warning"><b>⚠️ আগে জেনে নিন:</b> Factory Reset করলে ফোনের স্থানীয় ছবি, ফাইল, অ্যাপ ও অন্যান্য ডেটা মুছে যেতে পারে। আগে ব্যাকআপ নিন, চার্জ রাখুন এবং নিজের Google/Apple account-এর পাসওয়ার্ড নিশ্চিত করুন। Reset-এর পর আগের সঙ্গে যুক্ত অ্যাকাউন্ট যাচাই চাওয়া স্বাভাবিক নিরাপত্তা ব্যবস্থা। এই পেজ কোনো লক, FRP বা Activation Lock পাশ কাটানোর পদ্ধতি দেয় না।</div>
 <section class="panel">
 <div class="fields">
 <div><label for="brand">মোবাইল ব্র্যান্ড</label><select id="brand">
 <option value="">ব্র্যান্ড নির্বাচন করুন</option>
-<option value="samsung">Samsung</option><option value="xiaomi">Xiaomi / Redmi / POCO</option>
-<option value="vivo">vivo / iQOO</option><option value="oppo">OPPO</option><option value="realme">realme</option>
-<option value="tecno">TECNO</option><option value="infinix">Infinix</option><option value="motorola">Motorola</option>
-<option value="nokia">Nokia / HMD</option><option value="oneplus">OnePlus</option><option value="pixel">Google Pixel</option><option value="iphone">Apple iPhone</option>
+<option value="samsung">Samsung</option><option value="xiaomi">Xiaomi / Redmi / POCO</option><option value="vivo">vivo / iQOO</option><option value="oppo">OPPO</option><option value="realme">realme</option><option value="tecno">TECNO</option><option value="infinix">Infinix</option><option value="motorola">Motorola</option><option value="nokia">Nokia / HMD</option><option value="oneplus">OnePlus</option><option value="pixel">Google Pixel</option><option value="iphone">Apple iPhone</option>
 </select></div>
-<div><label for="model">ফোনের সঠিক মডেল</label><input id="model" placeholder="যেমন: Redmi Note 12 / Galaxy A15"></div>
+<div><label for="model">ফোনের সঠিক মডেল</label><input id="model" placeholder="যেমন: Galaxy A15 / Redmi Note 12"></div>
 </div>
-<p class="hint">মডেল নম্বর সাধারণত Settings → About phone-এ পাওয়া যায়। ফোন চালু না হলে বক্স বা ফোনের পেছনের লেবেল দেখুন।</p>
-<div id="result" class="result" aria-live="polite"><h2>আপনার ফোন নির্বাচন করুন</h2><p>ব্র্যান্ড ও মডেল নির্বাচন করলে সংশ্লিষ্ট অফিসিয়াল সহায়তার লিংক দেখানো হবে। একই ব্র্যান্ডের বিভিন্ন মডেলে বাটন-কম্বিনেশন আলাদা হতে পারে।</p></div>
-<div class="photo-note"><h3>📷 বাস্তব বাটন ও Recovery Screen-এর ছবি</h3><p>ভুল ছবি বা ভুল বাটন-কম্বিনেশন এড়াতে প্রতিটি মডেলের নির্মাতার নিজস্ব সহায়তা পাতার ছবি ব্যবহার করুন। এখানে কোনো কাল্পনিক ছবি দিয়ে নির্দিষ্ট মডেলের বাটন দেখানো হচ্ছে না।</p></div>
-<div class="steps">
-<div class="step"><b>১ · Model মিলিয়ে নিন</b><span>শুধু ব্র্যান্ড নয়, সম্পূর্ণ মডেল নম্বর নিশ্চিত করুন।</span></div>
-<div class="step"><b>২ · Backup ও account</b><span>প্রয়োজনীয় ডেটা ব্যাকআপ নিন এবং নিজের অ্যাকাউন্টের তথ্য প্রস্তুত রাখুন।</span></div>
-<div class="step"><b>৩ · Official guide</b><span>নির্মাতার নির্দেশনা ও ছবির সঙ্গে আপনার ফোন মিলিয়ে নিন। সন্দেহ হলে সার্ভিস সেন্টারে যান।</span></div>
-</div>
+<p class="hint">মডেল নম্বর Settings → About phone-এ দেখুন। ফোন চালু না হলে বক্স/রসিদের মডেল নম্বর মিলিয়ে নিন।</p>
+<div id="guide" class="guide" aria-live="polite"><h2>আপনার ফোন নির্বাচন করুন</h2><p>ব্র্যান্ড নির্বাচন করলে নিচে এই পেজেই নির্দেশনা দেখাবে।</p></div>
 </section>
-<footer>SMART GEAR · Factory &amp; Hard Reset Guide</footer>
+<section class="guide">
+<h2>Android ফোন: Settings থেকে Factory Reset</h2>
+<ol>
+<li>নিজের প্রয়োজনীয় ছবি, কন্টাক্ট ও ফাইল নিরাপদ জায়গায় ব্যাকআপ নিন।</li>
+<li>ফোনের Settings খুলুন এবং Search-এ “Reset” লিখুন।</li>
+<li>মেনুতে “Factory data reset”, “Erase all data” বা সমজাতীয় অপশন খুঁজুন। নির্মাতা ও Android সংস্করণভেদে নাম/অবস্থান বদলাতে পারে।</li>
+<li>স্ক্রিনে কী কী মুছবে তা পড়ে নিশ্চিত হয়ে নিজের স্ক্রিন লক/অ্যাকাউন্ট যাচাই সম্পন্ন করুন।</li>
+<li>শেষ নিশ্চিতকরণের পর ফোন রিসেট হবে। চালু হতে কয়েক মিনিট লাগতে পারে।</li>
+</ol>
+<h3>Recovery / Hard Reset সম্পর্কে</h3>
+<p>ফোন চালু না হলে Recovery পদ্ধতি মডেলভেদে আলাদা। সঠিক মডেল ও হার্ডওয়্যার রিভিশন যাচাই ছাড়া কোনো বাটন-কম্বিনেশন অনুসরণ করবেন না। Recovery মেনুতে “Wipe data” নির্বাচন করলেও সব স্থানীয় ডেটা মুছে যায় এবং পরে আগের Google account যাচাই চাইতে পারে।</p>
+<div class="diagram" role="img" aria-label="ফোনের পাশের বাটনের সাধারণ অবস্থান বোঝানোর ধারণাচিত্র">
+<div class="phone"><i class="key one"></i><i class="key two"></i><i class="key left"></i></div>
+<div class="legend"><b>ধারণাচিত্র — আসল ছবি নয়</b><br>Power / Side key<br>Volume Up ও Volume Down<br><span style="color:#91a7c4">বাটনের অবস্থান ফোনভেদে বদলায়।</span></div>
+</div>
+<div class="notice"><b>ছবি সম্পর্কে:</b> উপরেরটি শুধু বাটনের অবস্থান বোঝানোর সাধারণ চিত্র, কোনো নির্দিষ্ট ফোনের বাস্তব ছবি নয়। প্রতিটি মডেলের আসল বাটন-ছবি যোগ করতে সেই মডেলের যাচাইকৃত নির্মাতা-প্রকাশিত ছবি প্রয়োজন; ভুল মডেলের ছবি এখানে দেখানো হবে না।</div>
+</section>
+<section class="guide">
+<h2>iPhone: Settings থেকে Erase</h2>
+<ol>
+<li>iCloud বা কম্পিউটারে প্রয়োজনীয় ডেটা ব্যাকআপ নিন।</li>
+<li>Settings → General → Transfer or Reset iPhone খুলুন।</li>
+<li>Erase All Content and Settings নির্বাচন করুন।</li>
+<li>স্ক্রিনে দেখানো নির্দেশনা অনুসরণ করে নিজের passcode ও Apple Account যাচাই করুন।</li>
+<li>প্রক্রিয়া শেষ হলে iPhone নতুন করে সেটআপ করা যাবে।</li>
+</ol>
+<p>iPhone Recovery/কম্পিউটার Restore প্রক্রিয়া মডেল ও কম্পিউটারের ধরনভেদে আলাদা। Apple Account/Activation Lock এড়ানোর কোনো পদ্ধতি এই গাইডে নেই।</p>
+</section>
+<footer>SMART GEAR · Device support information</footer>
 </main>
 <script>
-const guides={
- samsung:{name:"Samsung",url:"https://www.samsung.com/ie/support/mobile-devices/how-do-i-perform-factory-reset-on-my-mobile-device/",label:"Samsung-এর অফিসিয়াল Factory Reset Guide",note:"Samsung-এর অফিসিয়াল পাতায় বিভিন্ন Galaxy মডেলের বাটন, Recovery screen ও ধাপের ছবি আছে। মডেলভেদে Home, Bixby বা Side key আলাদা হতে পারে।"},
- vivo:{name:"vivo",url:"https://www.vivo.com/bd/support/questionList?categoryId=54514",label:"vivo Bangladesh Support",note:"vivo-এর অফিসিয়াল FAQ-তে Recovery mode ও Clear data সম্পর্কে মডেল-সাপেক্ষ নির্দেশনা এবং ছবি দেওয়া আছে।"},
- iphone:{name:"Apple iPhone",url:"https://support.apple.com/en-us/HT201274",label:"Apple-এর অফিসিয়াল iPhone Restore Guide",note:"iPhone-এর ক্ষেত্রে Android-এর মতো Recovery button দিয়ে সরাসরি factory wipe নয়; Apple-এর অফিসিয়াল erase/restore নির্দেশনা অনুসরণ করুন।"},
- xiaomi:{name:"Xiaomi / Redmi / POCO",url:"https://www.mi.com/global/support/",label:"Xiaomi Official Support",note:"সঠিক মডেল নির্বাচন করে Xiaomi-এর অফিসিয়াল নির্দেশনা যাচাই করুন। Redmi ও POCO মডেলভেদে Recovery পদ্ধতি ভিন্ন হতে পারে।"},
- oppo:{name:"OPPO",url:"https://support.oppo.com/",label:"OPPO Official Support",note:"মডেল ও ColorOS সংস্করণ অনুযায়ী অফিসিয়াল নির্দেশনা যাচাই করুন।"},
- realme:{name:"realme",url:"https://www.realme.com/global/support",label:"realme Official Support",note:"মডেলভেদে Recovery পদ্ধতি আলাদা হতে পারে; অফিসিয়াল সহায়তা দেখুন।"},
- tecno:{name:"TECNO",url:"https://www.tecno-mobile.com/support/",label:"TECNO Official Support",note:"আপনার সঠিক মডেলের জন্য নির্মাতার সহায়তা থেকে নির্দেশনা যাচাই করুন।"},
- infinix:{name:"Infinix",url:"https://www.infinixmobility.com/",label:"Infinix Official Website",note:"Infinix-এর সঠিক মডেল ও XOS সংস্করণ অনুযায়ী অফিসিয়াল সহায়তা যাচাই করুন।"},
- motorola:{name:"Motorola",url:"https://en-us.support.motorola.com/",label:"Motorola Official Support",note:"Motorola-এর অফিসিয়াল গাইডে মডেল অনুযায়ী Recovery নির্দেশনা দেখুন।"},
- nokia:{name:"Nokia / HMD",url:"https://www.hmd.com/support",label:"HMD / Nokia Support",note:"আপনার Nokia/HMD মডেল অনুযায়ী অফিসিয়াল সহায়তা দেখুন।"},
- oneplus:{name:"OnePlus",url:"https://www.oneplus.com/support",label:"OnePlus Official Support",note:"মডেল ও OxygenOS সংস্করণ অনুযায়ী নির্দেশনা যাচাই করুন।"},
- pixel:{name:"Google Pixel",url:"https://support.google.com/pixelphone/",label:"Google Pixel Help",note:"Pixel-এর সঠিক মডেলের জন্য Google-এর অফিসিয়াল নির্দেশনা দেখুন।"}
+const data={
+samsung:["Samsung Galaxy","Settings → General management → Reset → Factory data reset (One UI সংস্করণভেদে নাম/ধাপ সামান্য বদলাতে পারে)।","Recovery বাটন-পদ্ধতি Galaxy মডেলভেদে আলাদা; নির্দিষ্ট মডেলের জন্য অনুমোদিত সার্ভিস নির্দেশনা যাচাই করুন।"],
+xiaomi:["Xiaomi / Redmi / POCO","Settings → About phone → Factory reset / Erase all data (MIUI/HyperOS সংস্করণভেদে অবস্থান বদলাতে পারে)।","Recovery বাটন-পদ্ধতি মডেলভেদে আলাদা; অনুমান করে কোনো কম্বিনেশন ব্যবহার করবেন না।"],
+vivo:["vivo / iQOO","Settings → System management বা System → Backup & Reset / Reset options-এ Factory reset খুঁজুন; Funtouch/OriginOS সংস্করণভেদে নাম বদলায়।","Recovery পদ্ধতি মডেলভেদে আলাদা।"],
+oppo:["OPPO","Settings → Additional settings বা System settings → Back up and reset → Reset phone; ColorOS সংস্করণভেদে মেনু বদলায়।","Recovery পদ্ধতি মডেলভেদে আলাদা।"],
+realme:["realme","Settings → Additional settings / System settings → Back up and reset → Reset phone; realme UI সংস্করণভেদে মেনু বদলায়।","Recovery পদ্ধতি মডেলভেদে আলাদা।"],
+tecno:["TECNO","Settings → System → Reset options / Erase all data খুঁজুন; HiOS সংস্করণভেদে নাম বদলায়।","Recovery পদ্ধতি মডেলভেদে আলাদা।"],
+infinix:["Infinix","Settings → System → Reset options / Erase all data খুঁজুন; XOS সংস্করণভেদে নাম বদলায়।","Recovery পদ্ধতি মডেলভেদে আলাদা।"],
+motorola:["Motorola","Settings → System → Reset options → Erase all data (factory reset); Android সংস্করণভেদে মেনু বদলায়।","Recovery পদ্ধতি মডেলভেদে আলাদা।"],
+nokia:["Nokia / HMD","Settings → System → Reset options → Erase all data; Android সংস্করণভেদে মেনু বদলায়।","Recovery পদ্ধতি মডেলভেদে আলাদা।"],
+oneplus:["OnePlus","Settings → System settings / Additional settings → Back up and reset → Reset phone; OxygenOS সংস্করণভেদে মেনু বদলায়।","Recovery পদ্ধতি মডেলভেদে আলাদা।"],
+pixel:["Google Pixel","Settings → System → Reset options → Erase all data (factory reset)।","Recovery পদ্ধতি Pixel মডেলভেদে আলাদা।"],
+iphone:["Apple iPhone","Settings → General → Transfer or Reset iPhone → Erase All Content and Settings।","Recovery restore-এর জন্য Apple-এর নিজস্ব প্রক্রিয়া ও কম্পিউটার প্রয়োজন হতে পারে; মডেলভেদে ধাপ আলাদা।"]
 };
-const brand=document.getElementById('brand'),model=document.getElementById('model'),result=document.getElementById('result');
+const brand=document.getElementById('brand'),model=document.getElementById('model'),guide=document.getElementById('guide');
 function render(){
- const key=brand.value;if(!key){result.innerHTML='<h2>আপনার ফোন নির্বাচন করুন</h2><p>ব্র্যান্ড ও মডেল নির্বাচন করলে সংশ্লিষ্ট অফিসিয়াল সহায়তার লিংক দেখানো হবে।</p>';return;}
- const g=guides[key],m=model.value.trim();
- result.innerHTML='';
- const h=document.createElement('h2');h.textContent=g.name+(m?' · '+m:'');
- const p=document.createElement('p');p.textContent=g.note+' সঠিক মডেল নিশ্চিত না করে কোনো reset sequence অনুসরণ করবেন না।';
- const links=document.createElement('div');links.className='links';
- const a=document.createElement('a');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=g.label+' ↗';links.append(a);
- result.append(h,p,links);
+ const k=brand.value;if(!k){guide.innerHTML='<h2>আপনার ফোন নির্বাচন করুন</h2><p>ব্র্যান্ড নির্বাচন করলে এই পেজেই নির্দেশনা দেখাবে।</p>';return;}
+ const d=data[k],m=model.value.trim();
+ guide.innerHTML='';
+ const h=document.createElement('h2');h.textContent=d[0]+(m?' · '+m:'');
+ const p=document.createElement('p');p.textContent='আপনার নির্বাচিত ব্র্যান্ডের জন্য Settings থেকে রিসেটের সাধারণ পথ:';
+ const ol=document.createElement('ol'),li=document.createElement('li');li.textContent=d[1];ol.append(li);
+ const h3=document.createElement('h3');h3.textContent='ফোন চালু না হলে / Recovery';const p2=document.createElement('p');p2.textContent=d[2]+' সঠিক মডেল নিশ্চিত না করে বাটন চেপে রিসেট করার চেষ্টা করবেন না।';
+ const p3=document.createElement('p');p3.textContent='মনে রাখুন: রিসেটের পর আগে ফোনে থাকা Google/Apple account দিয়ে মালিকানা যাচাই প্রয়োজন হতে পারে।';
+ guide.append(h,p,ol,h3,p2,p3);
 }
 brand.addEventListener('change',render);model.addEventListener('input',render);
 </script>
