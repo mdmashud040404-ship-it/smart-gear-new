@@ -72,11 +72,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 <div class="sg-sub">EXPLORE OUR PREMIUM SERVICES</div>
 </section>
 <section class="sg-grid" aria-label="বিশেষ সার্ভিস">
-<a class="sg-card" href="#" data-service="software" data-service="iphone" data-service="mobile-lock" data-service="dish" data-service="wifi"><span class="sg-icon">🌐</span><span class="sg-copy"><strong>নতুন WiFi নিতে</strong><small>নতুন সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Smart%20Gear%20থেকে%20নতুন%20Dish%20সংযোগ%20নিতে%20চাই"><span class="sg-icon">📡</span><span class="sg-copy"><strong>নতুন Dish নিতে</strong><small>Dish সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=নিজের%20ডিভাইসের%20Mobile%20Lock%20সংক্রান্ত%20বৈধ%20সার্ভিস%20জানতে%20চাই"><span class="sg-icon">🔒</span><span class="sg-copy"><strong>Mobile Lock সার্ভিস</strong><small>নিজের ডিভাইসের বৈধ সহায়তা</small></span><span class="sg-go">›</span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=নিজের%20iPhone-এর%20বৈধ%20সার্ভিস%20ও%20সমস্যা%20সমাধান%20সম্পর্কে%20জানতে%20চাই"><span class="sg-icon">📱</span><span class="sg-copy"><strong>iPhone সার্ভিস</strong><small>মালিকানা যাচাই সাপেক্ষে সহায়তা</small></span><span class="sg-go">›</span></a>
-<a class="sg-card" href="https://wa.me/8801854673321?text=আমি%20Software%20সংক্রান্ত%20তথ্য%20ও%20সার্ভিস%20জানতে%20চাই"><span class="sg-icon">💻</span><span class="sg-copy"><strong>Software তথ্য ও সার্ভিস</strong><small>সফটওয়্যার বিষয়ে প্রশ্ন করুন</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="#" data-service="wifi"><span class="sg-icon">🌐</span><span class="sg-copy"><strong>নতুন WiFi নিতে</strong><small>নতুন সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="#" data-service="dish"><span class="sg-icon">📡</span><span class="sg-copy"><strong>নতুন Dish নিতে</strong><small>Dish সংযোগের তথ্য ও আবেদন</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="#" data-service="mobile-lock"><span class="sg-icon">🔒</span><span class="sg-copy"><strong>Mobile Lock সার্ভিস</strong><small>নিজের ডিভাইসের বৈধ সহায়তা</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="#" data-service="iphone"><span class="sg-icon">📱</span><span class="sg-copy"><strong>iPhone সার্ভিস</strong><small>মালিকানা যাচাই সাপেক্ষে সহায়তা</small></span><span class="sg-go">›</span></a>
+<a class="sg-card" href="#" data-service="software"><span class="sg-icon">💻</span><span class="sg-copy"><strong>Software তথ্য ও সার্ভিস</strong><small>সফটওয়্যার বিষয়ে প্রশ্ন করুন</small></span><span class="sg-go">›</span></a>
 </section>
 <section class="sg-apply-modal" id="sgApplyModal" hidden aria-hidden="true">
  <div class="sg-apply-backdrop" data-close-apply></div>
@@ -187,7 +187,7 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
  if(!modal||!form||!fields)return;
  const definitions={
  wifi:{title:'নতুন WiFi সংযোগের আবেদন',intro:'নতুন WiFi সংযোগের জন্য আপনার তথ্য দিন।',items:[
-  ['name','আপনার নাম','text',true],['phone','মোবাইল নম্বর','tel',true],['address','সম্পূর্ণ ঠিকানা','textarea',true],['family','পরিবারের সদস্য সংখ্যা','number',true],['nominee','নমিনি মোবাইল নম্বর','tel',true]
+  ['name','আপনার নাম','text',true],['phone','মোবাইল নম্বর','tel',true],['address','সম্পূর্ণ ঠিকানা','textarea',true],['family','পরিবারের সদস্য সংখ্যা','number',true],['devices','কয়টি ডিভাইসে WiFi ব্যবহার করবেন?','number',true],['nominee','নমিনি মোবাইল নম্বর','tel',true]
  ]},
  dish:{title:'নতুন Dish সংযোগের আবেদন',intro:'আপনার TV-এর ধরন নির্বাচন করে আবেদন করুন।',items:[
   ['name','আপনার নাম','text',true],['phone','মোবাইল নম্বর','tel',true],['address','সম্পূর্ণ ঠিকানা','textarea',true],['nominee','নমিনি মোবাইল নম্বর','tel',true],
