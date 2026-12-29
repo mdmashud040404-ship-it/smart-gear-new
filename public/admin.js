@@ -1,6 +1,6 @@
 function sgOrderCode(n){return 'SG-'+String(n??'').padStart(8,'0')}
 const c=window.SG_CONFIG,db=window.supabase&&c&&typeof c.SUPABASE_URL==='string'&&c.SUPABASE_URL.startsWith('https://')&&c.SUPABASE_ANON_KEY?window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY):null;
-const $=id=>document.getElementById(id);let user=null,isOwner=false;
+const $=id=>document.getElementById(id);let user=null,isOwner=false,sgForegroundPushBound=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');
 const states=['pending','confirmed','processing','shipped','delivered','cancelled'];
@@ -77,7 +77,29 @@ const orderStyle=document.createElement('style');orderStyle.textContent=".sg-ord
 function subscribeOrderUpdates(){if(!db)return;db.channel('smart-gear-admin-orders').on('postgres_changes',{event:'*',schema:'public',table:'orders'},async(payload)=>{await Promise.all([loadOverview(),loadOrders()]);if(payload.eventType==='INSERT'){const o=payload.new||{};const note='নতুন অর্ডার এসেছে'+(o.customer_name?' — '+o.customer_name:'')+' · '+sgOrderCode(o.order_number)+(o.total?' · '+money(o.total):'');if('Notification'in window&&Notification.permission==='granted')new Notification('SMART GEAR: নতুন অর্ডার',{body:note,tag:'sg-order-'+o.id});msg('status',note);playOrderAlert();}}).subscribe();}
 
 function playOrderAlert(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.value=.12;osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.35);osc.onended=()=>ctx.close()}catch(e){console.warn('Order alert sound unavailable',e)}}
-$('enableNotifications').onclick=async()=>{if(!('Notification'in window)){msg('status','এই ব্রাউজারে নোটিফিকেশন সাপোর্ট নেই।');return}try{const p=await Notification.requestPermission();msg('status',p==='granted'?'নোটিফিকেশন চালু হয়েছে। Admin প্যানেল খোলা থাকলে নতুন অর্ডারের খবর পাবেন।':'নোটিফিকেশন অনুমতি দেওয়া হয়নি। ব্রাউজার সেটিংস থেকে অনুমতি দিন।')}catch(e){msg('status','নোটিফিকেশন চালু করা যায়নি।')}};
+$('enableNotifications').onclick=async()=>{
+ const btn=$('enableNotifications');btn.disabled=true;const oldLabel=btn.textContent;btn.textContent='চালু হচ্ছে...';
+ try{
+  if(!('Notification'in window)||!('serviceWorker'in navigator))throw new Error('এই ব্রাউজারে Web Push সাপোর্ট নেই। Android Chrome ব্যবহার করুন।');
+  if(!window.firebase||!firebase.messaging)throw new Error('Firebase SDK লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');
+  if(!(await firebase.messaging.isSupported()))throw new Error('এই ব্রাউজার Firebase Web Push সমর্থন করছে না।');
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted')throw new Error('নোটিফিকেশন অনুমতি দেওয়া হয়নি। Chrome Site settings থেকে Allow করুন।');
+  const firebaseConfig={apiKey:'AIzaSyAGqDVu5LREODo6aVWSccwx7NlfRfqvrD8',authDomain:'smart-gear-admin.firebaseapp.com',projectId:'smart-gear-admin',storageBucket:'smart-gear-admin.firebasestorage.app',messagingSenderId:'836599899950',appId:'1:836599899950:web:f6642d618e34ce51f43cbf',measurementId:'G-1PSQG23919'};
+  const app=firebase.apps.length?firebase.app():firebase.initializeApp(firebaseConfig);
+  const messaging=firebase.messaging(app);
+  const swRegistration=await navigator.serviceWorker.register('/push/firebase-messaging-sw.js',{scope:'/push/'});
+  const token=await messaging.getToken({vapidKey:'BH6Cw-giA_AoymGmXgnq4A2ql0MYJG2pVA-Z7LnaHQVQ5FjlNU5OqoYiqDTyzdkzhdPXKXM1puKZz6PBpeacE6U',serviceWorkerRegistration:swRegistration});
+  if(!token)throw new Error('Firebase device token পাওয়া যায়নি। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।');
+  const sessionResult=await db.auth.getSession();const accessToken=sessionResult.data.session?.access_token;
+  if(!accessToken)throw new Error('Admin লগইন সেশন পাওয়া যায়নি। আবার লগইন করুন।');
+  const response=await fetch(c.SUPABASE_URL+'/functions/v1/admin-order-push',{method:'POST',headers:{'Content-Type':'application/json','apikey':c.SUPABASE_ANON_KEY,'Authorization':'Bearer '+accessToken},body:JSON.stringify({action:'register_device',token,platform:'web'})});
+  const result=await response.json().catch(()=>({}));if(!response.ok||!result.registered)throw new Error(result.error||'ডিভাইস নিবন্ধন সম্পন্ন হয়নি।');
+  if(!sgForegroundPushBound){messaging.onMessage(payload=>{const title=payload.notification?.title||'SMART GEAR — নতুন অর্ডার';const body=payload.notification?.body||'নতুন অর্ডার এসেছে।';if(Notification.permission==='granted')new Notification(title,{body,tag:'sg-admin-web-push'});msg('status',title+' '+body)});sgForegroundPushBound=true;}
+  msg('status','Firebase Push Notification এই Android ব্রাউজারে নিবন্ধিত হয়েছে। নতুন অর্ডারের Push পেতে প্রস্তুত।');
+ }catch(e){console.error('SMART GEAR Web Push:',e);msg('status','Push চালু হয়নি: '+(e?.message||'অজানা সমস্যা'))}
+ finally{btn.disabled=false;btn.textContent=oldLabel}
+};
 
 // Robust admin tab navigation: handle taps at document capture phase.
 document.addEventListener('click',function(event){
