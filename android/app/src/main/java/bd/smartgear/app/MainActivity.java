@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Build;
+import android.content.pm.PackageManager;
 import android.webkit.CookieManager;
 import android.webkit.DownloadListener;
 import android.webkit.WebChromeClient;
@@ -23,7 +25,7 @@ import java.net.URL;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://smartgears.vercel.app/";
+    private static final String HOME = "https://smartgears.vercel.app/admin.html";
     private WebView webView;
     private android.webkit.ValueCallback<Uri[]> fileCallback;
     private static final int FILE_CHOOSER = 4102;
@@ -32,6 +34,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         webView = new WebView(this);
         setContentView(webView);
+        requestNotificationPermissionIfNeeded();
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -98,6 +101,12 @@ public class MainActivity extends Activity {
         checkForAppUpdate();
     }
 
+
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7301);
+        }
+    }
 
     private void checkForAppUpdate() {
         new Thread(() -> {
