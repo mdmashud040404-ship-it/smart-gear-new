@@ -101,6 +101,23 @@ $('enableNotifications').onclick=async()=>{
  finally{btn.disabled=false;btn.textContent=oldLabel}
 };
 
+
+$('sendCustomerPush').onclick=async()=>{
+ const btn=$('sendCustomerPush'),title=$('customerPushTitle').value.trim(),body=$('customerPushBody').value.trim();
+ if(!title||!body){msg('customerPushMsg','শিরোনাম ও বার্তা লিখুন।');return;}
+ if(!confirm('সাবস্ক্রাইব করা কাস্টমারদের কাছে এই নোটিফিকেশন পাঠাবেন?'))return;
+ btn.disabled=true;btn.textContent='পাঠানো হচ্ছে...';msg('customerPushMsg','নোটিফিকেশন পাঠানো হচ্ছে...');
+ try{
+  const session=await db.auth.getSession(),access=session.data.session?.access_token;
+  if(!access)throw new Error('Admin লগইন সেশন পাওয়া যায়নি।');
+  const response=await fetch(c.SUPABASE_URL+'/functions/v1/admin-order-push',{method:'POST',headers:{'Content-Type':'application/json','apikey':c.SUPABASE_ANON_KEY,'Authorization':'Bearer '+access},body:JSON.stringify({action:'send_customer_notification',title,body,url:'/'})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||'নোটিফিকেশন পাঠানো যায়নি।');
+  msg('customerPushMsg',result.sent+'টি ডিভাইসে নোটিফিকেশন পাঠানো হয়েছে। মোট সাবস্ক্রাইবার: '+result.total+'।');
+ }catch(e){msg('customerPushMsg','পাঠানো যায়নি: '+(e.message||'অজানা সমস্যা'));}
+ finally{btn.disabled=false;btn.textContent='🔔 কাস্টমারদের পাঠান';}
+};
+
 // Robust admin tab navigation: handle taps at document capture phase.
 document.addEventListener('click',function(event){
  const button=event.target.closest('#nav button[data-tab]');
