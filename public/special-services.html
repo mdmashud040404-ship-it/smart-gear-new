@@ -124,7 +124,7 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
   const cfg=window.SG_CONFIG;
   if(!cfg||!window.supabase||!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY)return;
   const client=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-  const {data,error}=await client.from('sg_special_service_links').select('id,title,description,url,sort_order,created_at').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+  const {data,error}=await client.from('sg_special_service_links').select('id,title,description,url,wallpaper_url,sort_order,created_at').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
   if(error)throw error;
   const grid=document.querySelector('.sg-grid');if(!grid||!Array.isArray(data)||!data.length)return;
   const sorted=[...data].sort((a,b)=>{
@@ -145,7 +145,9 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
     const small=document.createElement('small');small.textContent=item.description||'বিস্তারিত দেখতে খুলুন';
     copy.append(strong,small);a.append(copy);
     const hue=(index*137.508)%360,hue2=(hue+52)%360,hue3=(hue+208)%360;
-    a.style.setProperty('--sg-service-wallpaper','radial-gradient(circle at 20% 18%,hsl('+hue+' 92% 62% / .76),transparent 43%),linear-gradient(135deg,hsl('+hue2+' 78% 25%),hsl('+hue3+' 80% 15%))');
+    const autoWallpaper='radial-gradient(circle at 20% 18%,hsl('+hue+' 92% 62% / .76),transparent 43%),linear-gradient(135deg,hsl('+hue2+' 78% 25%),hsl('+hue3+' 80% 15%))';
+    let customWallpaper='';try{const w=new URL(String(item.wallpaper_url||''));if(w.protocol==='https:'&&!w.username&&!w.password)customWallpaper='url("'+w.href.replaceAll('"','%22')+'")'}catch(_){}
+    a.style.setProperty('--sg-service-wallpaper',customWallpaper||autoWallpaper);
     if(String(item.title||'').trim().toLowerCase()==='smart gear tools')grid.insertBefore(a,grid.firstChild);else grid.append(a);
    }catch(_){}
   });
