@@ -47,5 +47,5 @@ pushBtn.addEventListener('click',async function(){
  pushBtn.disabled=false;pushBtn.textContent=old;
 });
 registerServiceWorker().catch(function(e){console.warn('PWA service worker registration:',e);});
-if(Notification.permission==='granted'){pushBtn.textContent='✓ নোটিফিকেশন অনুমোদিত';}
+if('Notification'in window && Notification.permission==='granted'){pushBtn.textContent='✓ নোটিফিকেশন অনুমোদিত';}
 })();
