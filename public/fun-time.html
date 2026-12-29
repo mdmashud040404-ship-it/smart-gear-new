@@ -153,7 +153,7 @@ footer{text-align:center;color:#7f93b8;font-size:12px;padding:20px}
    const card=document.createElement('section');card.className='card';card.dataset.optionId=item.id;
    const hue=(index*137.508)%360, hue2=(hue+48)%360, hue3=(hue+205)%360;
    const autoWallpaper='radial-gradient(circle at 18% 22%,hsl('+hue+' 92% 66% / .72),transparent 42%),linear-gradient(135deg,hsl('+hue2+' 78% 25%),hsl('+hue3+' 78% 17%))';
-   card.style.setProperty('--fun-wallpaper',item.wallpaper_url?'url("'+item.wallpaper_url.replaceAll('"','%22')+'")':autoWallpaper);
+   let customWallpaper='';try{const w=new URL(String(item.wallpaper_url||''));if(w.protocol==='https:'&&!w.username&&!w.password)customWallpaper='url("'+w.href.replaceAll('"','%22')+'")'}catch(_){} card.style.setProperty('--fun-wallpaper',customWallpaper||autoWallpaper);
    const title=document.createElement('h2');title.textContent=item.title||'Fun Time';
    const desc=document.createElement('p');desc.textContent=item.description||'নতুন অভিজ্ঞতা উপভোগ করুন।';
    const link=document.createElement('a');link.className='play';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='▶ Open '+(item.title||'Option');
