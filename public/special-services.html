@@ -84,6 +84,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
   <button class="sg-apply-close" type="button" data-close-apply aria-label="বন্ধ করুন">×</button>
   <h2 id="sgApplyTitle">সার্ভিস আবেদন</h2>
   <p id="sgApplyIntro">সঠিক তথ্য দিয়ে আবেদন জমা দিন।</p>
+  <section id="sgWifiPackages" class="sg-wifi-packages" hidden aria-label="WiFi প্যাকেজ">
+   <div class="sg-wifi-packages-head"><span>OUR QUICK PACKAGES</span><small>আপনার প্রয়োজন অনুযায়ী প্যাকেজ বেছে নিন</small></div>
+   <div class="sg-wifi-package-grid">
+    <label class="sg-wifi-package"><input type="radio" name="wifiPackage" value="STUDENT — 10 Mbps — ৳600 / Month"><span class="sg-wifi-package-icon">🎓</span><strong>STUDENT</strong><b>10 Mbps</b><em>৳600 <small>/ Month</small></em><small>পড়াশোনা ও অনলাইন ক্লাসের জন্য</small></label>
+    <label class="sg-wifi-package"><input type="radio" name="wifiPackage" value="HOME — 25 Mbps — ৳700 / Month"><span class="sg-wifi-package-icon">🏠</span><strong>HOME</strong><b>25 Mbps</b><em>৳700 <small>/ Month</small></em><small>দৈনন্দিন বাসার ব্যবহারের জন্য</small></label>
+    <label class="sg-wifi-package featured"><span class="sg-wifi-best">BEST CHOICE</span><input type="radio" name="wifiPackage" value="FAMILY — 30 Mbps — ৳800 / Month"><span class="sg-wifi-package-icon">👨‍👩‍👧‍👦</span><strong>FAMILY</strong><b>30 Mbps</b><em>৳800 <small>/ Month</small></em><small>একাধিক ডিভাইস ও পরিবারের জন্য</small></label>
+    <label class="sg-wifi-package"><input type="radio" name="wifiPackage" value="COMMERCIAL — Business Internet — ৳1200 / Month"><span class="sg-wifi-package-icon">🏢</span><strong>COMMERCIAL</strong><b>Business Internet</b><em>৳1200 <small>/ Month</small></em><small>ব্যবসা ও প্রতিষ্ঠানের জন্য</small></label>
+   </div>
+  </section>
   <form id="sgApplyForm"><div id="sgApplyFields" class="sg-apply-fields"></div>
    <button class="sg-apply-submit" type="submit">আবেদন WhatsApp-এ জমা দিন ↗</button>
    <p class="sg-apply-note">আবেদন পাঠালে SMART GEAR টিম WhatsApp-এ আপনার সঙ্গে যোগাযোগ করবে।</p>
@@ -97,6 +106,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 .sg-apply-panel{position:relative;width:min(100%,560px);max-height:min(90vh,850px);overflow:auto;padding:24px;border:1px solid #70dfff55;border-radius:22px;background:linear-gradient(145deg,#121f3b,#090f20);box-shadow:0 24px 80px #000b}
 .sg-apply-panel h2{margin:0 42px 5px 0;color:#8defff;font-size:23px}.sg-apply-panel>p{margin:0 0 17px;color:#aab8d4;font-size:13px;line-height:1.6}
 .sg-apply-close{position:absolute;right:14px;top:12px;width:38px;height:38px;border:1px solid #ffffff28;border-radius:12px;background:#ffffff10;color:white;font-size:25px;cursor:pointer}
+.sg-wifi-packages{margin:0 0 18px;padding:15px;border:1px solid #5bdfff35;border-radius:18px;background:linear-gradient(145deg,#102340,#11152d);box-shadow:inset 0 1px 0 #ffffff10}.sg-wifi-packages[hidden]{display:none!important}.sg-wifi-packages-head{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.sg-wifi-packages-head span{font-size:13px;font-weight:950;letter-spacing:1.8px;color:#9cefff}.sg-wifi-packages-head small{font-size:11px;color:#aebdd8}.sg-wifi-package-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sg-wifi-package{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:13px;border:1px solid #8ca9d52b;border-radius:15px;background:linear-gradient(145deg,#18294a,#101a31);cursor:pointer;transition:.2s}.sg-wifi-package:has(input:checked){border-color:#51e5ff;box-shadow:0 0 0 2px #51e5ff22,0 8px 24px #21c8ff18;background:linear-gradient(145deg,#173b57,#172144)}.sg-wifi-package input{position:absolute;top:10px;right:10px;width:17px;height:17px;accent-color:#39dfff}.sg-wifi-package-icon{font-size:22px}.sg-wifi-package strong{font-size:12px;letter-spacing:1px;color:#c8f6ff}.sg-wifi-package b{font-size:16px;color:#fff}.sg-wifi-package em{font-style:normal;font-size:20px;font-weight:950;color:#7af0d1}.sg-wifi-package em small{font-size:10px;font-weight:700;color:#b4c6dc}.sg-wifi-package>small{font-size:10px;line-height:1.5;color:#aabbd5}.sg-wifi-package.featured{border-color:#d5b45c88;background:linear-gradient(145deg,#40351b,#19233c)}.sg-wifi-best{position:absolute;top:-8px;left:10px;padding:3px 8px;border-radius:99px;background:linear-gradient(90deg,#f5d46f,#f19b45);color:#251a08;font-size:9px;font-weight:950;letter-spacing:.6px}
 .sg-apply-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.sg-apply-field{display:flex;flex-direction:column;gap:6px;min-width:0}.sg-apply-field.full{grid-column:1/-1}
 .sg-apply-field label{color:#dce8ff;font-size:12px;font-weight:800}.sg-apply-field input,.sg-apply-field select,.sg-apply-field textarea{width:100%;min-height:45px;padding:11px 12px;border:1px solid #ffffff24;border-radius:11px;background:#080f20;color:#fff;font:inherit;outline:none}.sg-apply-field textarea{min-height:88px;resize:vertical}
 .sg-apply-field input:focus,.sg-apply-field select:focus,.sg-apply-field textarea:focus{border-color:#51ddff;box-shadow:0 0 0 3px #51ddff18}
@@ -223,6 +233,7 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
  document.querySelectorAll('.sg-grid .sg-card[data-service]').forEach(card=>card.addEventListener('click',e=>{
   e.preventDefault();active=card.dataset.service;const d=definitions[active];if(!d)return;
   document.getElementById('sgApplyTitle').textContent=d.title;document.getElementById('sgApplyIntro').textContent=d.intro;
+  const packages=document.getElementById('sgWifiPackages');packages.hidden=active!=='wifi';packages.querySelectorAll('input[name="wifiPackage"]').forEach(r=>r.checked=false);
   fields.replaceChildren();d.items.forEach(addField);document.getElementById('sgApplyStatus').textContent='';
   modal.hidden=false;modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
   const first=fields.querySelector('input,textarea,select');if(first)first.focus();
@@ -232,6 +243,7 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
  form.addEventListener('submit',e=>{
   e.preventDefault();if(!form.reportValidity())return;
   const d=definitions[active],data=new FormData(form);let message='SMART GEAR — '+d.title+'\n';
+  if(active==='wifi'){const selected=form.querySelector('input[name="wifiPackage"]:checked');if(!selected){document.getElementById('sgApplyStatus').textContent='অনুগ্রহ করে একটি WiFi প্যাকেজ নির্বাচন করুন।';return;}message+='নির্বাচিত WiFi প্যাকেজ: '+selected.value+'\\n';}
   d.items.forEach(([key,label])=>{const value=String(data.get(key)||'').trim();message+=label+': '+value+'\n'});
   message+='\nআমি এই আবেদনটি SMART GEAR-এ জমা দিতে চাই।';
   const url='https://wa.me/8801854673321?text='+encodeURIComponent(message);
