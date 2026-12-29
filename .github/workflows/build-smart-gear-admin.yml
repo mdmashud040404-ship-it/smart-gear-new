@@ -25,6 +25,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Prepare premium launcher icon
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          base64 -d android/launcher/sg-premium-icon.jpg.b64 > android/app/src/main/res/drawable-nodpi/ic_launcher_premium.jpg
       - name: Build debug APK
         run: gradle --no-daemon -p android :app:assembleDebug
       - name: Upload APK
