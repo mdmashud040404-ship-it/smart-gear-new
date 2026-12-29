@@ -25,14 +25,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Validate premium adaptive launcher icon
+      - name: Validate exact premium launcher artwork
         run: |
-          test -s android/app/src/main/res/drawable/ic_launcher_foreground.xml
-          test -s android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
-          test -s android/app/src/main/res/mipmap/ic_launcher.xml
+          test -s android/app/src/main/res/drawable-nodpi/sg_admin_premium_icon.jpg
+          grep -q 'sg_admin_premium_icon' android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          grep -q 'sg_admin_premium_icon' android/app/src/main/res/mipmap/ic_launcher.xml
           grep -q '@mipmap/ic_launcher' android/app/src/main/AndroidManifest.xml
       - name: Build debug APK
         run: gradle --no-daemon -p android :app:assembleDebug
+      - name: Verify packaged launcher icon resources
+        run: |
+          unzip -l android/app/build/outputs/apk/debug/app-debug.apk | grep -q 'sg_admin_premium_icon'
+          unzip -l android/app/build/outputs/apk/debug/app-debug.apk | grep -q 'res/mipmap/ic_launcher'
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
