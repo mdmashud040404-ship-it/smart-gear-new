@@ -9,10 +9,11 @@ style.textContent='#sgPwaBar{position:fixed;inset:0;z-index:99999;display:flex;f
 document.head.appendChild(style);
 var bar=document.createElement('section');bar.id='sgPwaBar';bar.setAttribute('aria-label','SMART GEAR Notification permission');
 bar.innerHTML='<div class="sg-pwa-icon" aria-hidden="true">🔔</div><h2>SMART GEAR Notifications</h2><p>নতুন অর্ডার আপডেট, গুরুত্বপূর্ণ ঘোষণা ও অফার পেতে নোটিফিকেশন চালু করুন।</p><button id="sgPwaPush" type="button">Allow Notifications</button><button id="sgPwaLater" type="button">এখন নয়</button><button id="sgPwaInstall" type="button" hidden>📲 অ্যাপ ইনস্টল</button><div id="sgPwaStatus" role="status" aria-live="polite"></div>';
+bar.hidden=true;
 document.body.appendChild(bar);
 var installBtn=bar.querySelector('#sgPwaInstall'),pushBtn=bar.querySelector('#sgPwaPush'),laterBtn=bar.querySelector('#sgPwaLater'),status=bar.querySelector('#sgPwaStatus');
 function setStatus(t){status.textContent=t}
-function closeCard(){bar.hidden=true;try{sessionStorage.setItem('sgPwaPromptDismissed','1')}catch(e){}}
+function closeCard(){bar.hidden=true;try{localStorage.setItem('sgPwaPromptDismissed','1')}catch(e){}}
 function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
 if(isStandalone())installBtn.hidden=true;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;installBtn.hidden=false;});
@@ -52,12 +53,7 @@ pushBtn.addEventListener('click',async function(){
 });
 registerServiceWorker().catch(function(e){console.warn('PWA service worker registration:',e);});
 var permission=('Notification'in window)?Notification.permission:'unsupported';
-var dismissed=false;try{dismissed=sessionStorage.getItem('sgPwaPromptDismissed')==='1'}catch(e){}
-if(permission==='granted'){
- pushBtn.textContent='অনুমতি আছে — সেটআপ হচ্ছে...';
- pushBtn.click();
-}else if(permission==='denied'){
- setStatus('Chrome Settings → Site settings → Notifications → SMART GEAR → Allow করুন।');
- pushBtn.textContent='Chrome Settings-এ Allow করুন';
-}else if(dismissed){bar.hidden=true;}
+var dismissed=false;try{dismissed=localStorage.getItem('sgPwaPromptDismissed')==='1'}catch(e){}
+if(permission==='granted'||permission==='denied'||dismissed){bar.hidden=true;}
+else {bar.hidden=false;}
 })();
