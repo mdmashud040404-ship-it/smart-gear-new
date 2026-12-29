@@ -235,7 +235,7 @@ document.getElementById('sgComplaintForm').addEventListener('submit',function(e)
   d.items.forEach(([key,label])=>{const value=String(data.get(key)||'').trim();message+=label+': '+value+'\n'});
   message+='\nআমি এই আবেদনটি SMART GEAR-এ জমা দিতে চাই।';
   const url='https://wa.me/8801854673321?text='+encodeURIComponent(message);
-  const win=window.open(url,'_blank','noopener,noreferrer');
+  const win=window.open(url,'_blank');if(win)win.opener=null;
   document.getElementById('sgApplyStatus').textContent=win?'আবেদন WhatsApp-এ পাঠানোর জন্য প্রস্তুত হয়েছে। WhatsApp-এ Send চাপুন।':'WhatsApp খুলতে পারেনি। আবার চেষ্টা করুন অথবা ব্রাউজারে Pop-up অনুমতি দিন।';
  });
 })();
