@@ -40,10 +40,11 @@ async function ensureCustomerPushToken(){
  var result=await response.json().catch(function(){return {}});
  if(!response.ok||!result.registered)throw new Error(result.error||'নোটিফিকেশন ডিভাইস নিবন্ধন হয়নি।');
  if(msg.onMessage&&!window.sgCustomerForegroundBound){window.sgCustomerForegroundBound=true;msg.onMessage(function(payload){var n=payload.notification||{};reg.showNotification(n.title||'SMART GEAR',{body:n.body||'নতুন আপডেট এসেছে।',icon:'/owner.webp',badge:'/owner.webp',data:{url:(payload.data&&payload.data.route)||'/orders.html'}});});}
+ window.dispatchEvent(new CustomEvent('sgCustomerPushReady',{detail:{token:token}}));
  return token;
 }
 window.SG_GET_CUSTOMER_PUSH_TOKEN=ensureCustomerPushToken;
-window.SG_PUSH_READY=Notification.permission==='granted'?ensureCustomerPushToken().catch(function(e){console.warn('Customer push auto registration:',e);return ''}):Promise.resolve('');
+window.SG_PUSH_READY=('Notification'in window&&Notification.permission==='granted')?ensureCustomerPushToken().catch(function(e){console.warn('Customer push auto registration:',e);return ''}):Promise.resolve('');
 pushBtn.addEventListener('click',async function(){
  pushBtn.disabled=true;var old=pushBtn.textContent;pushBtn.textContent='চালু হচ্ছে...';
  try{
