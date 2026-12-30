@@ -36,9 +36,11 @@ async function ensureCustomerPushToken(){
  var token=await msg.getToken({vapidKey:vapid,serviceWorkerRegistration:reg});
  if(!token)throw new Error('Firebase device token পাওয়া যায়নি।');
  try{localStorage.setItem('sgCustomerFcmToken',token)}catch(e){}
- var response=await fetch(cfg.SUPABASE_URL+'/functions/v1/admin-order-push',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY,'Authorization':'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({action:'register_customer_device',token:token})});
- var result=await response.json().catch(function(){return {}});
- if(!response.ok||!result.registered)throw new Error(result.error||'নোটিফিকেশন ডিভাইস নিবন্ধন হয়নি।');
+ try{
+  var response=await fetch(cfg.SUPABASE_URL+'/functions/v1/admin-order-push',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY,'Authorization':'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({action:'register_customer_device',token:token})});
+  var result=await response.json().catch(function(){return {}});
+  if(!response.ok||!result.registered)console.warn('General customer push registration failed:',result.error||response.status);
+ }catch(registrationError){console.warn('General customer push registration failed:',registrationError)}
  if(msg.onMessage&&!window.sgCustomerForegroundBound){window.sgCustomerForegroundBound=true;msg.onMessage(function(payload){var n=payload.notification||{};reg.showNotification(n.title||'SMART GEAR',{body:n.body||'নতুন আপডেট এসেছে।',icon:'/owner.webp',badge:'/owner.webp',data:{url:(payload.data&&payload.data.route)||'/orders.html'}});});}
  window.dispatchEvent(new CustomEvent('sgCustomerPushReady',{detail:{token:token}}));
  return token;
