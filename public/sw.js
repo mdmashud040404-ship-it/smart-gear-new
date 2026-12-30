@@ -16,7 +16,7 @@ try {
   }
 } catch (e) { console.warn("Firebase background messaging unavailable:", e); }
 
-const CACHE_NAME = "smart-gear-offline-v7";
+const CACHE_NAME = "smart-gear-offline-v8";
 const CORE = [
   "/", "/index.html", "/cart.html", "/orders.html", "/special-services.html",
   "/style.css", "/app.js", "/config.js", "/pwa.js", "/bd-locations.json",
