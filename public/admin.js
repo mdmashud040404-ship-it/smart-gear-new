@@ -28,21 +28,15 @@ async function loadProducts(){const r=await db.from('products').select('id,name,
 $('saveProduct').onclick=async()=>{const id=$('editProductId').value,name=$('pname').value.trim(),price=Number($('price').value),discount_percent=Number($('discountPercent').value||0),free_delivery=$('freeDelivery').checked,bogo_offer=$('bogoOffer').value,category=$('category').value,description=$('desc').value.trim(),quick_overview=$('quickOverview').value.trim(),product_compatible=$('productCompatible').value.trim();if(!name||!category||!Number.isFinite(price)||price<0||!Number.isInteger(discount_percent)||discount_percent<0||discount_percent>99){msg('productMsg','পণ্যের নাম, ক্যাটাগরি ও সঠিক দাম লিখুন।');return}const files=Array.from($('productImage').files||[]);if(files.length>6){msg('productMsg','একটি পণ্যে সর্বোচ্চ ৬টি ছবি দেওয়া যাবে।');return}for(const file of files){if(!file.type.startsWith('image/')||file.size>5*1024*1024){msg('productMsg','প্রতিটি ছবি ৫ MB-এর মধ্যে JPG, PNG বা WebP হতে হবে।');return}}let image_urls;if(files.length){image_urls=[];for(let i=0;i<files.length;i++){const file=files[i],ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=user.id+'/'+Date.now()+'-'+i+'.'+ext;const up=await db.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type});if(up.error){msg('productMsg','ছবি আপলোড হয়নি: '+up.error.message);return}image_urls.push(db.storage.from('product-images').getPublicUrl(path).data.publicUrl)}}const payload={name,price,discount_percent,free_delivery,bogo_offer,category,description,quick_overview,product_compatible,...(image_urls?{image_url:image_urls[0],image_urls}:{})};const r=id?await db.from('products').update(payload).eq('id',id):await db.from('products').insert({...payload,created_by:user.id});if(r.error){msg('productMsg','সংরক্ষণ হয়নি: '+r.error.message);return}msg('productMsg','পণ্য সংরক্ষণ হয়েছে।');resetProduct();loadProducts();loadOverview()};
 function resetProduct(){$('editProductId').value='';$('pname').value='';$('pserial').value='';$('price').value='';$('discountPercent').value='0';$('freeDelivery').checked=false;$('bogoOffer').value='none';$('desc').value='';$('quickOverview').value='';$('productCompatible').value='';$('productImage').value='';$('productImage')._sgPreviousFiles=[];if($('productImageSelection'))$('productImageSelection').textContent='এখনো কোনো ছবি নির্বাচন করা হয়নি।';$('productFormTitle').textContent='নতুন পণ্য যোগ';$('cancelEdit').classList.add('hidden')}
 $('cancelEdit').onclick=resetProduct;
-/* Allow product photos to be selected in several rounds on mobile, up to six total. */
+/* Keep the browser's native multi-select FileList intact for Android gallery/file pickers. */
 (function bindProductMultiImagePicker(){
- const picker=$('productImage');if(!picker||picker.dataset.multiAppendBound)return;
- picker.dataset.multiAppendBound='1';
+ const picker=$('productImage');if(!picker||picker.dataset.multiSelectBound)return;
+ picker.dataset.multiSelectBound='1';
  picker.addEventListener('change',()=>{
-  const chosen=Array.from(picker.files||[]);
-  const previous=picker._sgPreviousFiles||[];
-  const merged=previous.concat(chosen);
-  const unique=[];const seen=new Set();
-  for(const f of merged){const key=[f.name,f.size,f.lastModified].join(':');if(!seen.has(key)){seen.add(key);unique.push(f)}}
-  if(unique.length>6){msg('productMsg','একটি পণ্যে সর্বোচ্চ ৬টি ছবি দেওয়া যাবে।');}
-  const kept=unique.slice(0,6);
-  try{const transfer=new DataTransfer();kept.forEach(f=>transfer.items.add(f));picker.files=transfer.files;picker._sgPreviousFiles=kept;}
-  catch(e){picker._sgPreviousFiles=chosen.slice(0,6);}
-  const note=$('productImageSelection');if(note)note.textContent=picker.files.length+'টি ছবি নির্বাচন করা হয়েছে (সর্বোচ্চ ৬টি)। চাইলে আবার ছবি বেছে যোগ করতে পারবেন।';
+  const count=(picker.files||[]).length;
+  const note=$('productImageSelection');
+  if(note)note.textContent=count?count+'টি ছবি নির্বাচন করা হয়েছে (সর্বোচ্চ ৬টি)। একবারেই সব ছবি নির্বাচন করতে পারবেন।':'এখনো কোনো ছবি নির্বাচন করা হয়নি।';
+  if(count>6)msg('productMsg','একটি পণ্যে সর্বোচ্চ ৬টি ছবি নির্বাচন করুন।');
  });
 })();
 
