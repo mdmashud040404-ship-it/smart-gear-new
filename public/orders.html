@@ -23,7 +23,15 @@ async function loadGuestOrder(){
   const body=token?{action:'tracking_order',tracking_token:token}:{action:'guest_order_lookup',order_number,phone};
   const {data,error}=await db.functions.invoke('customer-access',{body});
   if(error||data?.error)throw new Error(data?.error||error?.message||'অর্ডার পাওয়া যায়নি।');
-  const o=data.order,items=(o.items||[]).map(x=>'<li>'+esc(x.name)+' × '+Number(x.quantity||1)+' — '+money(Number(x.unit_price||0)*Number(x.quantity||1))+'</li>').join('');
+  const o=data.order;
+  try{
+   let customerToken=window.SG_GET_CUSTOMER_PUSH_TOKEN?await window.SG_GET_CUSTOMER_PUSH_TOKEN():localStorage.getItem('sgCustomerFcmToken')||'';
+   if(customerToken&&'Notification'in window&&Notification.permission==='granted'){
+    const linked=await db.functions.invoke('admin-order-push',{body:{action:'register_customer_order_device',order_id:o.id,token:customerToken,phone:token?'':phone,tracking_token:token||''}});
+    if(linked.error||linked.data?.error)console.warn('SMART GEAR order push link failed:',linked.data?.error||linked.error?.message);
+   }
+  }catch(pushError){console.warn('SMART GEAR customer push registration:',pushError)}
+  const items=(o.items||[]).map(x=>'<li>'+esc(x.name)+' × '+Number(x.quantity||1)+' — '+money(Number(x.unit_price||0)*Number(x.quantity||1))+'</li>').join('');
   const editable=!!token&&canEditOrder(o),cancellable=!!token&&isPendingOrder(o);
   const notices=data.notifications||[],seenKey='sg_order_notice_seen_'+o.id;
   let seenIds=[];try{seenIds=JSON.parse(localStorage.getItem(seenKey)||'[]')}catch(_){}
@@ -55,4 +63,4 @@ document.getElementById('guestLookupBtn').addEventListener('click',loadGuestOrde
 if(trackingParams.get('tracking'))setTimeout(()=>document.getElementById('guestLookupBtn').click(),150);
 init().catch(error=>{const msg=document.getElementById('msg');if(msg)msg.textContent=!navigator.onLine?'আপনি এখন অফলাইনে আছেন। অর্ডারের তথ্য দেখতে ইন্টারনেট চালু করুন।':'অর্ডার লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';console.warn('SMART GEAR order loading:',error)});
 window.addEventListener('online',()=>{const msg=document.getElementById('msg');if(msg&&msg.textContent.includes('অফলাইনে'))init().catch(()=>{msg.textContent='অর্ডার লোড করা যায়নি। আবার চেষ্টা করুন।'})});
-</script><script src="/network-mode.js?v=1"></script></body></html>
+</script><script src="/network-mode.js?v=1"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script><script defer src="/pwa.js?v=customer-push-order-v2"></script></body></html>
