@@ -30,6 +30,20 @@ async function getMessaging(){
  var app=firebase.apps.length?firebase.app():firebase.initializeApp(firebaseConfig);
  messaging=firebase.messaging(app);return messaging;
 }
+async function ensureCustomerPushToken(){
+ if(!('Notification'in window)||Notification.permission!=='granted')return '';
+ var reg=await registerServiceWorker(),msg=await getMessaging();
+ var token=await msg.getToken({vapidKey:vapid,serviceWorkerRegistration:reg});
+ if(!token)throw new Error('Firebase device token পাওয়া যায়নি।');
+ try{localStorage.setItem('sgCustomerFcmToken',token)}catch(e){}
+ var response=await fetch(cfg.SUPABASE_URL+'/functions/v1/admin-order-push',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY,'Authorization':'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({action:'register_customer_device',token:token})});
+ var result=await response.json().catch(function(){return {}});
+ if(!response.ok||!result.registered)throw new Error(result.error||'নোটিফিকেশন ডিভাইস নিবন্ধন হয়নি।');
+ if(msg.onMessage&&!window.sgCustomerForegroundBound){window.sgCustomerForegroundBound=true;msg.onMessage(function(payload){var n=payload.notification||{};reg.showNotification(n.title||'SMART GEAR',{body:n.body||'নতুন আপডেট এসেছে।',icon:'/owner.webp',badge:'/owner.webp',data:{url:(payload.data&&payload.data.route)||'/orders.html'}});});}
+ return token;
+}
+window.SG_GET_CUSTOMER_PUSH_TOKEN=ensureCustomerPushToken;
+window.SG_PUSH_READY=Notification.permission==='granted'?ensureCustomerPushToken().catch(function(e){console.warn('Customer push auto registration:',e);return ''}):Promise.resolve('');
 pushBtn.addEventListener('click',async function(){
  pushBtn.disabled=true;var old=pushBtn.textContent;pushBtn.textContent='চালু হচ্ছে...';
  try{
@@ -38,13 +52,7 @@ pushBtn.addEventListener('click',async function(){
   if(permission==='denied')throw new Error('Chrome Settings → Site settings → Notifications → SMART GEAR → Allow করুন।');
   if(permission!=='granted')permission=await Notification.requestPermission();
   if(permission!=='granted')throw new Error('অনুমতি দেওয়া হয়নি। Chrome Site settings থেকে Allow করুন।');
-  var reg=await registerServiceWorker();var msg=await getMessaging();
-  var token=await msg.getToken({vapidKey:vapid,serviceWorkerRegistration:reg});
-  if(!token)throw new Error('Firebase device token পাওয়া যায়নি।');
-  var response=await fetch(cfg.SUPABASE_URL+'/functions/v1/admin-order-push',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.SUPABASE_ANON_KEY,'Authorization':'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({action:'register_customer_device',token:token})});
-  var result=await response.json().catch(function(){return {}});
-  if(!response.ok||!result.registered)throw new Error(result.error||'নিবন্ধন সম্পন্ন হয়নি।');
-  if(msg.onMessage){msg.onMessage(function(payload){var n=payload.notification||{};reg.showNotification(n.title||'SMART GEAR',{body:n.body||'নতুন আপডেট এসেছে।',icon:'/owner.webp',badge:'/owner.webp',data:{url:(payload.data&&payload.data.route)||'/'}});});}
+  await ensureCustomerPushToken();
   setStatus('নোটিফিকেশন সফলভাবে চালু হয়েছে।');
   pushBtn.textContent='✓ চালু হয়েছে';pushBtn.disabled=false;laterBtn.hidden=true;
   setTimeout(function(){bar.hidden=true;},1100);return;
