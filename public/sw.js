@@ -4,19 +4,19 @@ try {
     firebase.initializeApp({apiKey:"AIzaSyAGqDVu5LREODo6aVWSccwx7NlfRfqvrD8",authDomain:"smart-gear-admin.firebaseapp.com",projectId:"smart-gear-admin",storageBucket:"smart-gear-admin.firebasestorage.app",messagingSenderId:"836599899950",appId:"1:836599899950:web:f6642d618e34ce51f43cbf",measurementId:"G-1PSQG23919"});
     const messaging = firebase.messaging();
     messaging.onBackgroundMessage(payload => {
-      const n = payload.notification || {};
+      const n = payload.notification || payload.data || {};
       self.registration.showNotification(n.title || "SMART GEAR", {
         body: n.body || "নতুন আপডেট এসেছে।",
         icon: "/owner.webp",
         badge: "/owner.webp",
         data: { url: (payload.data && payload.data.route) || "/" },
-        tag: "smart-gear-customer-update"
+        tag: (payload.data && payload.data.order_id) ? "sg-order-" + payload.data.order_id : "smart-gear-customer-update"
       });
     });
   }
 } catch (e) { console.warn("Firebase background messaging unavailable:", e); }
 
-const CACHE_NAME = "smart-gear-offline-v6";
+const CACHE_NAME = "smart-gear-offline-v7";
 const CORE = [
   "/", "/index.html", "/cart.html", "/orders.html", "/special-services.html",
   "/style.css", "/app.js", "/config.js", "/pwa.js", "/bd-locations.json",
