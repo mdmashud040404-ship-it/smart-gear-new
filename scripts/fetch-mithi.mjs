@@ -4,6 +4,23 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'mithi');
+const publicRoot = join(root, '..');
+const supabaseSdk = join(publicRoot, 'supabase.js');
+// Serve the Supabase browser SDK from this site's own origin. This avoids
+// making every visitor depend on third-party CDNs that may be slow or blocked.
+if (!existsSync(supabaseSdk)) {
+  try {
+    const response = await fetch('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js', {
+      signal: AbortSignal.timeout(45000),
+    });
+    if (!response.ok) throw new Error('Supabase SDK HTTP ' + response.status);
+    mkdirSync(publicRoot, { recursive: true });
+    writeFileSync(supabaseSdk, Buffer.from(await response.arrayBuffer()));
+    console.log('[supabase] browser SDK bundled for same-origin loading');
+  } catch (error) {
+    console.warn('[supabase] could not bundle browser SDK; runtime CDN fallback remains enabled:', error.message);
+  }
+}
 const SPACE = 'https://huggingface.co/spaces/Oomni/mithi-tiny-demo/resolve/3638bcfb4a32ba0c0953e0fae7bfbfcb48b8c587/';
 const MODEL = 'https://huggingface.co/Oomni/mithi-tiny/resolve/b56ed156bbcbd059bc70985542c01c16ed1d06ef/';
 const files = [
