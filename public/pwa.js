@@ -46,6 +46,15 @@ async function ensureCustomerPushToken(){
  return token;
 }
 window.SG_GET_CUSTOMER_PUSH_TOKEN=ensureCustomerPushToken;
+window.SG_ENABLE_CUSTOMER_PUSH=async function(){
+ if(!('Notification'in window))throw new Error('এই ব্রাউজারে Push Notification সমর্থিত নয়।');
+ if(Notification.permission==='denied')throw new Error('Chrome Settings → Site settings → Notifications → SMART GEAR → Allow করুন।');
+ if(Notification.permission!=='granted'){
+  var permission=await Notification.requestPermission();
+  if(permission!=='granted')throw new Error('Notification অনুমতি দেওয়া হয়নি।');
+ }
+ return await ensureCustomerPushToken();
+};
 window.SG_PUSH_READY=('Notification'in window&&Notification.permission==='granted')?ensureCustomerPushToken().catch(function(e){console.warn('Customer push auto registration:',e);return ''}):Promise.resolve('');
 pushBtn.addEventListener('click',async function(){
  pushBtn.disabled=true;var old=pushBtn.textContent;pushBtn.textContent='চালু হচ্ছে...';
