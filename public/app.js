@@ -75,9 +75,12 @@ let publicOfferTimer=null;function publicOfferCountdown(value){const ms=new Date
  function sizePoster(card){
   const images=Array.from(card.querySelectorAll('img')).filter(img=>img.complete&&img.naturalWidth>0);
   if(!images.length)return;
-  const available=Math.max(180,Math.min(window.innerWidth-28,1200));
+  const available=Math.max(160,Math.min(window.innerWidth-40,1200));
+  const imageWidths=images.map(img=>Math.min(img.naturalWidth,available));
+  const contentWidth=Math.max(1,...imageWidths);
+  const borderWidth=6;
   card.style.setProperty('display','block','important');
-  card.style.setProperty('width','fit-content','important');
+  card.style.setProperty('width',(contentWidth+borderWidth)+'px','important');
   card.style.setProperty('max-width','calc(100vw - 28px)','important');
   card.style.setProperty('min-width','0','important');
   card.style.setProperty('box-sizing','border-box','important');
@@ -85,8 +88,8 @@ let publicOfferTimer=null;function publicOfferCountdown(value){const ms=new Date
   card.style.setProperty('margin','0 auto','important');
   card.style.setProperty('padding','0','important');
   const media=card.querySelector('.sg-offer-images');
-  if(media){media.style.setProperty('display','flex','important');media.style.setProperty('flex-direction','column','important');media.style.setProperty('align-items','center','important');media.style.setProperty('gap','12px','important');media.style.setProperty('width','fit-content','important');media.style.setProperty('max-width','100%','important');}
-  images.forEach(img=>{img.style.setProperty('display','block','important');img.style.setProperty('width','auto','important');img.style.setProperty('max-width',available+'px','important');img.style.setProperty('height','auto','important');img.style.setProperty('max-height','none','important');img.style.setProperty('object-fit','contain','important');img.style.setProperty('margin','0 auto','important')});
+  if(media){media.style.setProperty('display','flex','important');media.style.setProperty('flex-direction','column','important');media.style.setProperty('align-items','center','important');media.style.setProperty('gap','0','important');media.style.setProperty('width',contentWidth+'px','important');media.style.setProperty('max-width','100%','important');}
+  images.forEach(img=>{img.style.setProperty('display','block','important');img.style.setProperty('width','auto','important');img.style.setProperty('max-width',contentWidth+'px','important');img.style.setProperty('height','auto','important');img.style.setProperty('max-height','none','important');img.style.setProperty('object-fit','contain','important');img.style.setProperty('margin','0 auto','important')});
  }
  target.style.setProperty('display','grid','important');target.style.setProperty('grid-template-columns','minmax(0,1fr)','important');target.style.setProperty('width','100%','important');target.style.setProperty('justify-items','center','important');target.style.setProperty('align-items','start','important');
  cards.forEach(card=>{card.querySelectorAll('img').forEach(img=>{if(img.complete)sizePoster(card);else img.addEventListener('load',()=>sizePoster(card),{once:true})});});
