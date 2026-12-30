@@ -141,7 +141,7 @@
   var started=false;
   function loadApp(){
     if(started)return;started=true;
-    ["app.js?v=offer-natural-frame-v3","mithi-tts.js","voice-download.js","assistant.js?v=product-image-3"].forEach(function(src){
+    ["app.js?v=offer-natural-frame-v4","mithi-tts.js","voice-download.js","assistant.js?v=product-image-3"].forEach(function(src){
       var s=document.createElement("script");s.src="/"+src;s.async=false;
       if(src.indexOf("app.js")===0){s.onerror=function(){var g=document.getElementById("productGrid"),o=document.getElementById("offerGrid");if(g)g.textContent="পণ্যের স্ক্রিপ্ট লোড হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।";if(o)o.textContent="অফারের স্ক্রিপ্ট লোড হয়নি।";};}
       document.body.appendChild(s);
