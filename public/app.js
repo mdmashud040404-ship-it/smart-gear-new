@@ -83,7 +83,7 @@ let publicOfferTimer=null;function publicOfferCountdown(value){const ms=new Date
   card.style.setProperty('box-sizing','border-box','important');
   card.style.setProperty('justify-self','center','important');
   card.style.setProperty('margin','0 auto','important');
-  card.style.setProperty('padding','0 0 16px','important');
+  card.style.setProperty('padding','0','important');
   const media=card.querySelector('.sg-offer-images');
   if(media){media.style.setProperty('display','flex','important');media.style.setProperty('flex-direction','column','important');media.style.setProperty('align-items','center','important');media.style.setProperty('gap','12px','important');media.style.setProperty('width','fit-content','important');media.style.setProperty('max-width','100%','important');}
   images.forEach(img=>{img.style.setProperty('display','block','important');img.style.setProperty('width','auto','important');img.style.setProperty('max-width',available+'px','important');img.style.setProperty('height','auto','important');img.style.setProperty('max-height','none','important');img.style.setProperty('object-fit','contain','important');img.style.setProperty('margin','0 auto','important')});
