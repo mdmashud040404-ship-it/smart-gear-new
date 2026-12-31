@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
         settings.setDisplayZoomControls(false);
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
-        webView.setInitialScale(desktopMode ? 50 : 0);
+        webView.setInitialScale(0);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
@@ -132,7 +132,7 @@ public class MainActivity extends Activity {
                 else s.setUserAgentString(null);
                 s.setUseWideViewPort(true);
                 s.setLoadWithOverviewMode(true);
-                webView.setInitialScale(enabled ? 50 : 0);
+                webView.setInitialScale(0);
                 webView.reload();
             });
         }
@@ -159,7 +159,10 @@ public class MainActivity extends Activity {
             + "bar.addEventListener('click',function(e){const b=e.target.closest('button[data-mode]');if(!b)return;mode=b.dataset.mode;localStorage.setItem(key,mode);if(window.AndroidAdminMode){window.AndroidAdminMode.setDesktopMode(mode==='desktop');}else{apply();}});}"
             + "function apply(){document.body.classList.toggle('sg-apk-desktop',mode==='desktop');"
             + "bar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}"
-            + "apply();})();";
+            + "let vp=document.querySelector('meta[name=viewport]');if(!vp){vp=document.createElement('meta');vp.name='viewport';document.head.appendChild(vp);}"
+            + "if(!vp.dataset.sgOriginal)vp.dataset.sgOriginal=vp.getAttribute('content')||'width=device-width, initial-scale=1';"
+            + "function setViewport(){if(mode==='desktop'){vp.setAttribute('content','width=980, initial-scale=0.40, minimum-scale=0.25, maximum-scale=3, user-scalable=yes');}else{vp.setAttribute('content',vp.dataset.sgOriginal);}}"
+            + "const oldApply=apply;apply=function(){oldApply();setViewport();};apply();})();";
         webView.evaluateJavascript(script, null);
     }
 
