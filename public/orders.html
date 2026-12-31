@@ -104,6 +104,7 @@ async function loadGuestOrder(){
 document.getElementById('guestLookupBtn').addEventListener('click',loadGuestOrder);
 if(trackingParams.get('tracking'))setTimeout(()=>document.getElementById('guestLookupBtn').click(),150);
 loadCustomerMessages();
+setInterval(()=>{loadCustomerMessages();if(trackingParams.get('tracking')&&!document.getElementById('guestEditForm')?.hidden){}else if(trackingParams.get('tracking'))loadGuestOrder()},60000);
 init().catch(error=>{const msg=document.getElementById('msg');if(msg)msg.textContent=!navigator.onLine?'আপনি এখন অফলাইনে আছেন। অর্ডারের তথ্য দেখতে ইন্টারনেট চালু করুন।':'অর্ডার লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';console.warn('SMART GEAR order loading:',error)});
 window.addEventListener('online',()=>{const msg=document.getElementById('msg');if(msg&&msg.textContent.includes('অফলাইনে'))init().catch(()=>{msg.textContent='অর্ডার লোড করা যায়নি। আবার চেষ্টা করুন।'})});
 </script><script src="/network-mode.js?v=1"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script><script defer src="/pwa.js?v=customer-push-order-v3"></script></body></html>
