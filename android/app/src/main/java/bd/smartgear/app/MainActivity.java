@@ -128,7 +128,7 @@ public class MainActivity extends Activity {
             + "body.sg-apk-desktop .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}"
             + "body.sg-apk-desktop .admin-form{grid-template-columns:repeat(3,minmax(0,1fr))!important}"
             + "body.sg-apk-desktop .admin-panel{margin:14px 0!important}"
-            + "#sg-apk-mode-switch{position:fixed;top:10px;right:10px;z-index:10000;display:flex;gap:4px;padding:4px;border-radius:12px;background:#071b35;box-shadow:0 5px 18px #0003}"
+            + "#sg-apk-mode-switch{position:fixed;bottom:14px;right:14px;z-index:10000;display:flex;gap:4px;padding:4px;border-radius:12px;background:#071b35;box-shadow:0 5px 18px #0003}"
             + "#sg-apk-mode-switch button{border:0;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:800;color:#e7f3ff;background:transparent}"
             + "#sg-apk-mode-switch button.active{background:#0e8b72;color:#fff}';"
             + "document.head.appendChild(css);"
