@@ -55,6 +55,7 @@ public class MainActivity extends Activity {
                 super.onPageFinished(view, url);
                 if (url != null && url.startsWith("https://smartgears.vercel.app/")) {
                     registerSignedInAdminDevice();
+                    installAdminDisplayMode();
                 }
             }
 
@@ -109,6 +110,38 @@ public class MainActivity extends Activity {
         checkForAppUpdate();
     }
 
+
+
+    // APK-only display switch. This script is injected by the native WebView and
+    // is limited to the hosted Admin page; website source files remain untouched.
+    private void installAdminDisplayMode() {
+        if (webView == null) return;
+        String script = "(function(){"
+            + "if(!location.pathname.endsWith('/admin.html'))return;"
+            + "const key='sg_apk_admin_mode';"
+            + "let mode=localStorage.getItem(key)||'mobile';"
+            + "const css=document.createElement('style');css.id='sg-apk-mode-style';"
+            + "css.textContent='"
+            + "body.sg-apk-desktop .admin-wrap{max-width:none!important;margin:0!important;padding:20px 20px 20px 285px!important}"
+            + "body.sg-apk-desktop nav#nav.admin-nav{position:fixed!important;left:14px!important;top:86px!important;bottom:14px!important;width:245px!important;max-height:calc(100vh - 100px)!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;grid-template-columns:none!important;z-index:9998!important;padding:12px!important;background:#f4f7fc!important;border:1px solid #d9e5f3!important;border-radius:16px!important;box-shadow:0 10px 30px #173d5c22!important}"
+            + "body.sg-apk-desktop nav#nav.admin-nav button{width:100%!important;min-height:48px!important;flex:0 0 auto!important}"
+            + "body.sg-apk-desktop .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}"
+            + "body.sg-apk-desktop .admin-form{grid-template-columns:repeat(3,minmax(0,1fr))!important}"
+            + "body.sg-apk-desktop .admin-panel{margin:14px 0!important}"
+            + "#sg-apk-mode-switch{position:fixed;top:10px;right:10px;z-index:10000;display:flex;gap:4px;padding:4px;border-radius:12px;background:#071b35;box-shadow:0 5px 18px #0003}"
+            + "#sg-apk-mode-switch button{border:0;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:800;color:#e7f3ff;background:transparent}"
+            + "#sg-apk-mode-switch button.active{background:#0e8b72;color:#fff}';"
+            + "document.head.appendChild(css);"
+            + "let bar=document.getElementById('sg-apk-mode-switch');"
+            + "if(!bar){bar=document.createElement('div');bar.id='sg-apk-mode-switch';"
+            + "bar.innerHTML='<button type=\"button\" data-mode=\"mobile\">মোবাইল</button><button type=\"button\" data-mode=\"desktop\">ডেস্কটপ</button>';"
+            + "document.body.appendChild(bar);"
+            + "bar.addEventListener('click',function(e){const b=e.target.closest('button[data-mode]');if(!b)return;mode=b.dataset.mode;localStorage.setItem(key,mode);apply();});}"
+            + "function apply(){document.body.classList.toggle('sg-apk-desktop',mode==='desktop');"
+            + "bar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}"
+            + "apply();})();";
+        webView.evaluateJavascript(script, null);
+    }
 
     private void registerSignedInAdminDevice() {
         if (webView == null) return;
