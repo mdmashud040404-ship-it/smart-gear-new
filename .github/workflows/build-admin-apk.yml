@@ -40,3 +40,5 @@ jobs:
           retention-days: 14
 
 # Trigger APK build after confirming workflow configuration.
+
+# Rebuild APK with real desktop User-Agent mode.
