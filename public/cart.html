@@ -89,6 +89,7 @@ document.getElementById('placeOrder').addEventListener('click',async()=>{
   items:orderItems,coupon_code:appliedCoupon?.code||null,request_id:requestId
  }});
  if(error||!result||result.error){if(waWindow)waWindow.close();msg.textContent='অর্ডার হয়নি: '+(result?.error||error?.message||'আবার চেষ্টা করুন।');btn.disabled=false;return}
+ try{const key='sg_private_order_tracking_tokens_v1',old=JSON.parse(localStorage.getItem(key)||'[]'),token=result.tracking_token;if(token){const next=(Array.isArray(old)?old.filter(x=>x!==token):[]);next.push(token);localStorage.setItem(key,JSON.stringify(next.slice(-50)))}}catch(e){console.warn('SMART GEAR order tracking save failed:',e)}
  try{
   const pushToken=window.SG_GET_CUSTOMER_PUSH_TOKEN?await window.SG_GET_CUSTOMER_PUSH_TOKEN():localStorage.getItem('sgCustomerFcmToken')||'';
   if(pushToken&&'Notification'in window&&Notification.permission==='granted'){
