@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
         settings.setDisplayZoomControls(false);
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
+        webView.setInitialScale(desktopMode ? 50 : 0);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
@@ -131,6 +132,7 @@ public class MainActivity extends Activity {
                 else s.setUserAgentString(null);
                 s.setUseWideViewPort(true);
                 s.setLoadWithOverviewMode(true);
+                webView.setInitialScale(enabled ? 50 : 0);
                 webView.reload();
             });
         }
