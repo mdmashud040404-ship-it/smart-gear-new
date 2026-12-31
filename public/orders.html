@@ -41,8 +41,10 @@ async function linkCustomerPushToOrder(orderId,phone,trackingToken){
  }catch(error){console.warn('SMART GEAR FCM token:',error)}
  if(!token){try{token=localStorage.getItem('sgCustomerFcmToken')||''}catch(_){}}
  if(!token)return {ok:false,reason:'token'};
- const result=await db.functions.invoke('admin-order-push',{body:{action:'register_customer_order_device',order_id:orderId,token,phone:phone||'',tracking_token:trackingToken||''}});
+ const request=trackingToken?{action:'tracking_order',tracking_token:trackingToken,device_token:token}:{action:'guest_order_lookup',order_id:orderId,phone:phone||'',device_token:token};
+ const result=await db.functions.invoke('customer-access',{body:request});
  if(result.error||result.data?.error)throw new Error(result.data?.error||result.error?.message||'অর্ডারের সঙ্গে ডিভাইস যুক্ত করা যায়নি।');
+ if(result.data?.push_linked!==true)throw new Error('Push Token অর্ডারের সঙ্গে যুক্ত হয়নি। Tracking Link বা ফোন নম্বর যাচাই করে আবার চেষ্টা করুন।');
  return {ok:true};
 }
 async function loadGuestOrder(){
