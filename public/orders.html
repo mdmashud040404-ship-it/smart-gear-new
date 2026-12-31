@@ -21,11 +21,19 @@ async function loadCustomerMessages(){
  let seen=[];try{seen=JSON.parse(localStorage.getItem(seenKey)||'[]')}catch(_){}
  const {data,error}=await db.from('customer_notifications').select('id,title,body,url,created_at').eq('is_active',true).order('created_at',{ascending:false}).limit(100);
  if(error){host.textContent='মেসেজ লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';count.textContent='—';console.warn('SMART GEAR customer messages:',error);return}
- const rows=data||[],unread=rows.filter(x=>!seen.includes(x.id));
- try{localStorage.setItem('sg_customer_unread_public_count',String(unread.length));localStorage.setItem('sg_customer_unread_notifications',String(unread.length+Number(localStorage.getItem('sg_customer_unread_order_count')||0)));window.dispatchEvent(new Event('sgCustomerUnreadChanged'))}catch(_){}
- count.textContent=unread.length?unread.length+'টি নতুন':'সব দেখা হয়েছে';
- host.innerHTML=rows.length?rows.map(x=>'<article style="padding:10px 0;border-bottom:1px solid #e5eaf0"><strong>'+esc(x.title)+'</strong><p style="margin:5px 0;color:#526173">'+esc(x.body||'')+'</p><small style="color:#738096">'+new Date(x.created_at).toLocaleString('bn-BD')+'</small>'+(x.url&&x.url!=='/'?'<p style="margin:6px 0"><a href="'+esc(x.url)+'">বিস্তারিত দেখুন</a></p>':'')+'</article>').join(''):'এখনো কোনো নতুন মেসেজ নেই।';
- if(mark)mark.onclick=()=>{try{localStorage.setItem(seenKey,JSON.stringify(rows.map(x=>x.id)));localStorage.setItem('sg_customer_unread_public_count','0');if(window.sgCurrentOrderNoticeState){localStorage.setItem(window.sgCurrentOrderNoticeState.key,JSON.stringify(window.sgCurrentOrderNoticeState.ids));localStorage.setItem('sg_customer_unread_order_count','0')}localStorage.setItem('sg_customer_unread_notifications','0');window.dispatchEvent(new Event('sgCustomerUnreadChanged'))}catch(_){}count.textContent='সব দেখা হয়েছে';host.querySelectorAll('article').forEach(x=>x.style.opacity='.72');document.querySelectorAll('.order-card p').forEach(x=>x.style.opacity='.72');mark.textContent='সব মেসেজ দেখা হয়েছে'};
+ const rows=data||[];
+ const publicItems=rows.map(x=>({...x,scope:'public'}));
+ const orderItems=(window.sgCustomerOrderMessages||[]).map(n=>({id:n.id,scope:'order',title:'অর্ডার আপডেট — '+sgOrderCode(n.order_number),body:'সম্মানিত গ্রাহক, আপনার অর্ডারটি '+(labels[n.status]||n.status)+' হয়েছে।',url:'/orders.html',created_at:n.created_at}));
+ const orderSeenKey=window.sgCurrentOrderNoticeState?.key||'';
+ let orderSeen=[];try{if(orderSeenKey)orderSeen=JSON.parse(localStorage.getItem(orderSeenKey)||'[]')}catch(_){}
+ const unreadPublic=publicItems.filter(x=>!seen.includes(x.id));
+ const unreadOrder=orderItems.filter(x=>!orderSeen.includes(x.id));
+ const combined=[...publicItems,...orderItems].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+ try{localStorage.setItem('sg_customer_unread_public_count',String(unreadPublic.length));localStorage.setItem('sg_customer_unread_order_count',String(unreadOrder.length));localStorage.setItem('sg_customer_unread_notifications',String(unreadPublic.length+unreadOrder.length));window.dispatchEvent(new Event('sgCustomerUnreadChanged'))}catch(_){}
+ const totalUnread=unreadPublic.length+unreadOrder.length;
+ count.textContent=totalUnread?totalUnread+'টি নতুন':'সব দেখা হয়েছে';
+ host.innerHTML=combined.length?combined.map(x=>'<article style="padding:10px 0;border-bottom:1px solid #e5eaf0"><strong>'+esc(x.title)+'</strong><p style="margin:5px 0;color:#526173">'+esc(x.body||'')+'</p><small style="color:#738096">'+new Date(x.created_at).toLocaleString('bn-BD')+'</small>'+(x.url&&x.url!=='/'?'<p style="margin:6px 0"><a href="'+esc(x.url)+'">বিস্তারিত দেখুন</a></p>':'')+'</article>').join(''):'এখনো কোনো নতুন মেসেজ নেই।';
+ if(mark)mark.onclick=()=>{try{localStorage.setItem(seenKey,JSON.stringify(rows.map(x=>x.id)));if(orderSeenKey)localStorage.setItem(orderSeenKey,JSON.stringify(orderItems.map(x=>x.id)));localStorage.setItem('sg_customer_unread_public_count','0');localStorage.setItem('sg_customer_unread_order_count','0');localStorage.setItem('sg_customer_unread_notifications','0');window.dispatchEvent(new Event('sgCustomerUnreadChanged'))}catch(_){}count.textContent='সব মেসেজ দেখা হয়েছে';host.querySelectorAll('article').forEach(x=>x.style.opacity='.72');mark.textContent='সব মেসেজ দেখা হয়েছে'};
 }
 
 async function linkCustomerPushToOrder(orderId,phone,trackingToken){
@@ -63,6 +71,8 @@ async function loadGuestOrder(){
   let seenIds=[];try{seenIds=JSON.parse(localStorage.getItem(seenKey)||'[]')}catch(_){}
   const unread=notices.filter(n=>!seenIds.includes(n.id));
   window.sgCurrentOrderNoticeState={key:seenKey,ids:notices.map(n=>n.id)};
+  window.sgCustomerOrderMessages=notices;
+  await loadCustomerMessages();
   const orderNoticeHtml=notices.length?'<div style="margin:10px 0;padding:10px;border:1px solid #e5eaf0;border-radius:10px"><strong>এই অর্ডারের আপডেট</strong>'+notices.map(n=>'<p style="margin:7px 0">'+esc(labels[n.status]||n.status)+' · '+new Date(n.created_at).toLocaleString('bn-BD')+'</p>').join('')+'</div>':'';
   try{localStorage.setItem('sg_customer_unread_order_count',String(unread.length));var publicCount=Number(localStorage.getItem('sg_customer_unread_public_count')||0);localStorage.setItem('sg_customer_unread_notifications',String(publicCount+unread.length));window.dispatchEvent(new Event('sgCustomerUnreadChanged'))}catch(_){}
   let pushNotice='';
