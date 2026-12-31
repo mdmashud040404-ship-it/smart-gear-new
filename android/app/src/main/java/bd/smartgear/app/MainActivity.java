@@ -16,6 +16,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
 import android.webkit.URLUtil;
 import android.app.AlertDialog;
 import android.content.pm.PackageInfo;
@@ -38,12 +39,14 @@ public class MainActivity extends Activity {
         requestNotificationPermissionIfNeeded();
 
         WebSettings settings = webView.getSettings();
+        boolean desktopMode = getSharedPreferences("smart_gear_admin", MODE_PRIVATE).getBoolean("admin_desktop_mode", false);
+        if (desktopMode) settings.setUserAgentString("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
         settings.setJavaScriptEnabled(true);
         settings.setSupportZoom(true);
         settings.setBuiltInZoomControls(true);
         settings.setDisplayZoomControls(false);
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(true);
+        settings.setLoadWithOverviewMode(!desktopMode);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
@@ -54,6 +57,8 @@ public class MainActivity extends Activity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
+
+        webView.addJavascriptInterface(new AdminModeBridge(), "AndroidAdminMode");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {
@@ -117,6 +122,20 @@ public class MainActivity extends Activity {
 
 
 
+    private class AdminModeBridge {
+        @JavascriptInterface public void setDesktopMode(boolean enabled) {
+            getSharedPreferences("smart_gear_admin", MODE_PRIVATE).edit().putBoolean("admin_desktop_mode", enabled).apply();
+            runOnUiThread(() -> {
+                WebSettings s = webView.getSettings();
+                if (enabled) s.setUserAgentString("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
+                else s.setUserAgentString(null);
+                s.setUseWideViewPort(true);
+                s.setLoadWithOverviewMode(!enabled);
+                webView.reload();
+            });
+        }
+    }
+
     // APK-only display switch. This script is injected by the native WebView and
     // is limited to the hosted Admin page; website source files remain untouched.
     private void installAdminDisplayMode() {
@@ -141,7 +160,7 @@ public class MainActivity extends Activity {
             + "if(!bar){bar=document.createElement('div');bar.id='sg-apk-mode-switch';"
             + "bar.innerHTML='<button type=\"button\" data-mode=\"mobile\">মোবাইল</button><button type=\"button\" data-mode=\"desktop\">ডেস্কটপ</button>';"
             + "document.body.appendChild(bar);"
-            + "bar.addEventListener('click',function(e){const b=e.target.closest('button[data-mode]');if(!b)return;mode=b.dataset.mode;localStorage.setItem(key,mode);apply();});}"
+            + "bar.addEventListener('click',function(e){const b=e.target.closest('button[data-mode]');if(!b)return;mode=b.dataset.mode;localStorage.setItem(key,mode);if(window.AndroidAdminMode){window.AndroidAdminMode.setDesktopMode(mode==='desktop');}else{apply();}});}"
             + "function apply(){document.body.classList.toggle('sg-apk-desktop',mode==='desktop');"
             + "bar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}"
             + "apply();})();";
