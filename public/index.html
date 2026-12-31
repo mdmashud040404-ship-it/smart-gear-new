@@ -93,8 +93,37 @@
 .sg-header-message-dot{position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#e11d48;border:2px solid #fff;box-shadow:0 0 0 1px #e11d48}
 @media(max-width:480px){.sg-header-message{width:31px;min-width:31px;height:26px}.sg-header-message-icon{width:17px;height:17px}}
 </style>
-<script>
-(function(){function sync(){try{var n=Number(localStorage.getItem('sg_customer_unread_notifications')||0);var d=document.getElementById('sgHeaderMessageDot');if(d)d.hidden=!(n>0)}catch(e){}}sync();window.addEventListener('storage',sync);})();
+<script id="sg-message-dot-sync">
+(function(){
+ var seenKey='sg_public_notice_seen_ids';
+ function readSeen(){try{return JSON.parse(localStorage.getItem(seenKey)||'[]')}catch(e){return []}}
+ function paint(publicCount){
+  try{
+   var orderCount=Number(localStorage.getItem('sg_customer_unread_order_count')||0);
+   var total=Math.max(0,Number(publicCount)||0)+Math.max(0,orderCount);
+   localStorage.setItem('sg_customer_unread_public_count',String(Math.max(0,Number(publicCount)||0)));
+   localStorage.setItem('sg_customer_unread_notifications',String(total));
+   var dot=document.getElementById('sgHeaderMessageDot');if(dot)dot.hidden=total<=0;
+  }catch(e){}
+ }
+ function localPaint(){try{var n=Number(localStorage.getItem('sg_customer_unread_public_count')||0);var o=Number(localStorage.getItem('sg_customer_unread_order_count')||0);var d=document.getElementById('sgHeaderMessageDot');if(d)d.hidden=(n+o)<=0;localStorage.setItem('sg_customer_unread_notifications',String(n+o));}catch(e){}}
+ async function refresh(){
+  localPaint();
+  for(var i=0;i<40&&(!window.supabase||!window.SG_CONFIG);i++)await new Promise(function(r){setTimeout(r,250)});
+  if(!window.supabase||!window.SG_CONFIG||!window.SG_CONFIG.SUPABASE_URL)return;
+  try{
+   var client=window.supabase.createClient(window.SG_CONFIG.SUPABASE_URL,window.SG_CONFIG.SUPABASE_ANON_KEY);
+   var result=await client.from('customer_notifications').select('id').eq('is_active',true).order('created_at',{ascending:false}).limit(100);
+   if(result.error)throw result.error;
+   var seen=readSeen(),unread=(result.data||[]).filter(function(x){return !seen.includes(x.id)}).length;
+   paint(unread);
+  }catch(e){console.warn('SMART GEAR message count unavailable:',e)}
+ }
+ window.addEventListener('storage',localPaint);
+ window.addEventListener('sgCustomerUnreadChanged',localPaint);
+ window.addEventListener('focus',refresh);
+ refresh();setInterval(refresh,60000);
+})();
 </script>
 
 </head>
