@@ -170,9 +170,12 @@
   var started=false;
   function loadApp(){
     if(started)return;started=true;
-    ["app.js?v=home-loading-refresh-20270101","mithi-tts.js","voice-download.js","assistant.js?v=product-image-3"].forEach(function(src){
+    ["app.js?v=catalog-loader-recovery-20270101-1633","mithi-tts.js","voice-download.js","assistant.js?v=product-image-3"].forEach(function(src){
       var s=document.createElement("script");s.src="/"+src;s.async=false;
-      if(src.indexOf("app.js")===0){s.onerror=function(){var g=document.getElementById("productGrid"),o=document.getElementById("offerGrid");if(g)g.textContent="পণ্যের স্ক্রিপ্ট লোড হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।";if(o)o.textContent="অফারের স্ক্রিপ্ট লোড হয়নি।";};}
+      if(src.indexOf("app.js")===0){
+        s.onerror=function(){var g=document.getElementById("productGrid"),o=document.getElementById("offerGrid");if(g)g.textContent="পণ্যের স্ক্রিপ্ট লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার রিফ্রেশ করুন।";if(o)o.textContent="অফার লোড করা যায়নি।";};
+        s.onload=function(){window.setTimeout(function(){if(!window.__SG_APP_JS_READY__){var g=document.getElementById("productGrid"),o=document.getElementById("offerGrid");if(g&&g.textContent.includes("পণ্য লোড হচ্ছে"))g.textContent="পণ্য লোডের স্ক্রিপ্ট চালু হয়নি। পেজটি একবার রিফ্রেশ করুন।";if(o&&o.textContent.includes("অফার লোড হচ্ছে"))o.textContent="অফার লোডের স্ক্রিপ্ট চালু হয়নি।";}},18000);};
+      }
       document.body.appendChild(s);
     });
   }
