@@ -134,8 +134,25 @@ async function loadCustomerMessages(){
 }
 
 async function linkCustomerPushToOrder(orderId,phone,trackingToken){
- const nativePush=!!(window.SGAndroidPush&&typeof window.SGAndroidPush.getToken==='function');
- if(!db||(!nativePush&&(!('Notification'in window)||Notification.permission!=='granted')))return {ok:false,reason:'permission'};
+ const nativePush=!!(window.SGAndroidPush&&typeof window.SGAndroidPush.getTokenAsync==='function');
+ if(!db)return {ok:false,reason:'permission'};
+ if(nativePush){
+  try{
+   let granted=window.SGAndroidPush.hasNotificationPermission();
+   if(!granted){
+    granted=await new Promise(resolve=>{
+     let settled=false;
+     const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);resolve(!!value)};
+     window.__sgResolveNotificationPermission=finish;
+     const timer=setTimeout(()=>finish(window.SGAndroidPush.hasNotificationPermission()),45000);
+     window.SGAndroidPush.requestNotificationPermission();
+    });
+   }
+   if(!granted)return {ok:false,reason:'permission'};
+  }catch(error){console.warn('SMART GEAR native notification permission:',error);return {ok:false,reason:'permission'};}
+ }else if(!('Notification'in window)||Notification.permission!=='granted'){
+  return {ok:false,reason:'permission'};
+ }
  let token='';
  for(let i=0;i<32;i++){
   if(typeof window.SG_GET_CUSTOMER_PUSH_TOKEN==='function'||localStorage.getItem('sgCustomerFcmToken'))break;
