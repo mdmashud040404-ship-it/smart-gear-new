@@ -1,4 +1,4 @@
-name: Build SMART GEAR Admin APK (Free)
+name: Build SMART GEAR Admin and Customer APKs (Free)
 
 on:
   workflow_dispatch:
@@ -37,9 +37,17 @@ jobs:
         run: |
           unzip -l android/app/build/outputs/apk/debug/app-debug.apk | grep -q 'sg_admin_premium_icon'
           unzip -l android/app/build/outputs/apk/debug/app-debug.apk | grep -q 'res/mipmap/ic_launcher'
-      - name: Upload APK
+      - name: Build customer APK
+        run: gradle --no-daemon -p android :customer:assembleDebug
+      - name: Upload Admin APK
         uses: actions/upload-artifact@v4
         with:
           name: SMART-GEAR-ADMIN-debug-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+      - name: Upload Customer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMART-GEAR-CUSTOMER-debug-APK
+          path: android/customer/build/outputs/apk/debug/customer-debug.apk
           retention-days: 30
