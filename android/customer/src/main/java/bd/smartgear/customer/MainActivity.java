@@ -166,6 +166,7 @@ public class MainActivity extends Activity {
                 root.addView(view, new FrameLayout.LayoutParams(-1, -1));
                 webView.setVisibility(View.GONE);
                 getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+                setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR);
             }
             @Override public void onHideCustomView() { hideFullscreen(); }
             @Override public void onPermissionRequest(PermissionRequest request) { runOnUiThread(() -> handleWebPermissionRequest(request)); }
