@@ -84,6 +84,8 @@ async function searchOrderByIdAndPhone(ev){
   const {data,error}=await db.functions.invoke('customer-access',{body:{action:'guest_order_lookup',order_number:Number(orderNumber),phone}});
   if(error||data?.error)throw new Error(data?.error||error?.message||'অর্ডার পাওয়া যায়নি');
   const o=data.order;await prepareOrderItemImages(o.items||[]);
+  window.sgCustomerOrderMessages=(data.notifications||[]).map(n=>({...n,order_id:o.id}));
+  await loadCustomerMessages();
   let pushNotice='';
   try{
    const linked=await linkCustomerPushToOrder(o.id,phone,'');
