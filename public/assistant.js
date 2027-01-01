@@ -29,7 +29,32 @@
  let activeSpeechButton=null;
  function stopSpeechPlayback(){try{window.speechSynthesis?.cancel();}catch(_){}try{window.SGMithi?.stop();}catch(_){}}
  function resetSpeechButton(){if(activeSpeechButton){activeSpeechButton.textContent='🔊';activeSpeechButton.title='শুনতে চাপ দিন';activeSpeechButton.dataset.playing='false';activeSpeechButton=null;}}
- function renderAnswerText(el,text){el.textContent='';String(text).split(/(https?:\/\/[^\s<>"']+)/g).forEach(part=>{if(/^https?:\/\//i.test(part)){try{const u=new URL(part);if(u.protocol==='https:'||u.protocol==='http:'){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=part;a.className='sg-ai-product-link';a.style.cssText='display:inline-block;max-width:100%;overflow-wrap:anywhere;color:#087fce;text-decoration:underline;font-weight:700;margin:3px 0';el.appendChild(a);return;}}catch(_){}}el.appendChild(document.createTextNode(part));});}
+ function renderAnswerText(el,text){
+  el.textContent='';
+  const source=String(text);
+  const pattern=/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>"']+)/g;
+  let last=0,match;
+  while((match=pattern.exec(source))!==null){
+    if(match.index>last)el.appendChild(document.createTextNode(source.slice(last,match.index)));
+    const label=match[1]||match[3];
+    let href=match[2]||match[3];
+    let trailing='';
+    if(!match[2]){while(/[),.!?।]$/.test(href)){trailing=href.slice(-1)+trailing;href=href.slice(0,-1);}}
+    try{
+      const u=new URL(href);
+      if(u.protocol==='https:'||u.protocol==='http:'){
+        const link=document.createElement('a');
+        link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';
+        link.textContent=label;link.className='sg-ai-product-link';
+        link.style.cssText='display:inline-block;max-width:100%;overflow-wrap:anywhere;color:#087fce;text-decoration:underline;font-weight:700;margin:3px 0';
+        el.appendChild(link);
+      }else el.appendChild(document.createTextNode(match[0]));
+    }catch(_){el.appendChild(document.createTextNode(match[0]));}
+    if(trailing)el.appendChild(document.createTextNode(trailing));
+    last=match.index+match[0].length;
+  }
+  if(last<source.length)el.appendChild(document.createTextNode(source.slice(last)));
+}
  function add(text,who){const el=document.createElement('div');el.className='sg-ai-msg '+who;renderAnswerText(el,text);messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
  open.addEventListener('click',()=>{panel.hidden=false;input.focus()});close.addEventListener('click',()=>panel.hidden=true);
  form.addEventListener('submit',async e=>{
