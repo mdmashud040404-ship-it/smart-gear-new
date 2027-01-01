@@ -84,7 +84,12 @@ async function searchOrderByIdAndPhone(ev){
   const {data,error}=await db.functions.invoke('customer-access',{body:{action:'guest_order_lookup',order_number:Number(orderNumber),phone}});
   if(error||data?.error)throw new Error(data?.error||error?.message||'অর্ডার পাওয়া যায়নি');
   const o=data.order;await prepareOrderItemImages(o.items||[]);
-  out.innerHTML='<article class="sg-order-card order-card lookup-result"><div class="order-head"><strong>'+esc(sgOrderCode(o.order_number))+'</strong><span class="status">'+esc(labels[o.status]||o.status)+'</span></div><p>'+esc(o.customer_name)+' · '+esc(o.phone)+'</p><p>তারিখ: '+new Date(o.created_at).toLocaleString('bn-BD')+'</p>'+renderOrderItems(o.items||[])+'<p><strong>মোট: '+money(o.total)+'</strong></p><p>ঠিকানা: '+esc(o.address)+'</p></article>';
+  let pushNotice='';
+  try{
+   const linked=await linkCustomerPushToOrder(o.id,phone,'');
+   pushNotice=linked.ok?'এই অর্ডারের আপডেট নোটিফিকেশন এই অ্যাপে যুক্ত হয়েছে।':linked.reason==='permission'?'নোটিফিকেশন অনুমতি না থাকায় আপডেট যুক্ত হয়নি।':'Push Token পাওয়া যায়নি; অ্যাপটি রিফ্রেশ করে আবার চেষ্টা করুন।';
+  }catch(pushError){console.warn('SMART GEAR order push registration failed:',pushError);pushNotice='নোটিফিকেশন যুক্ত হয়নি: '+pushError.message;}
+  out.innerHTML='<article class="sg-order-card order-card lookup-result"><div class="order-head"><strong>'+esc(sgOrderCode(o.order_number))+'</strong><span class="status">'+esc(labels[o.status]||o.status)+'</span></div><p>'+esc(o.customer_name)+' · '+esc(o.phone)+'</p><p>তারিখ: '+new Date(o.created_at).toLocaleString('bn-BD')+'</p>'+renderOrderItems(o.items||[])+'<p><strong>মোট: '+money(o.total)+'</strong></p><p>ঠিকানা: '+esc(o.address)+'</p>'+(pushNotice?'<p class="edit-note">'+esc(pushNotice)+'</p>':'')+'</article>';
  }catch(e){out.innerHTML='<p class="lookup-error">'+esc(e.message||'অর্ডার খুঁজে পাওয়া যায়নি। Order ID ও মোবাইল নম্বর মিলিয়ে আবার চেষ্টা করুন।')+'</p>'}
  finally{button.disabled=false;button.textContent='অর্ডার খুঁজুন'}
 }
