@@ -3,6 +3,7 @@ package bd.smartgear.customer;
 import android.app.Activity;
 import android.Manifest;
 import android.content.pm.PackageManager;
+import android.webkit.PermissionRequest;
 import android.os.Build;
 import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
@@ -39,6 +40,7 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private View fullscreenView;
     private WebChromeClient.CustomViewCallback fullscreenCallback;
+    private PermissionRequest pendingWebPermissionRequest;
     private FrameLayout root;
     private ProgressBar progress;
 
@@ -166,6 +168,7 @@ public class MainActivity extends Activity {
                 getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
             }
             @Override public void onHideCustomView() { hideFullscreen(); }
+            @Override public void onPermissionRequest(PermissionRequest request) { runOnUiThread(() -> handleWebPermissionRequest(request)); }
         });
 
         webView.setDownloadListener((url, userAgent, disposition, mimeType, length) -> {
@@ -227,7 +230,21 @@ public class MainActivity extends Activity {
             boolean granted = Build.VERSION.SDK_INT < 33
                 || (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)
                 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+
             resolveNotificationPermission(granted);
+        } else if (requestCode == 4104 && pendingWebPermissionRequest != null) {
+            boolean allGranted = grantResults.length > 0;
+            for (int result : grantResults) allGranted &= result == PackageManager.PERMISSION_GRANTED;
+            PermissionRequest request = pendingWebPermissionRequest;
+            pendingWebPermissionRequest = null;
+            if (allGranted) {
+                java.util.ArrayList<String> allowed = new java.util.ArrayList<>();
+                for (String resource : request.getResources()) {
+                    if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource) && checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) allowed.add(resource);
+                    if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource) && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) allowed.add(resource);
+                }
+                if (allowed.isEmpty()) request.deny(); else request.grant(allowed.toArray(new String[0]));
+            } else request.deny();
         }
     }
 
@@ -250,12 +267,36 @@ public class MainActivity extends Activity {
         return true;
     }
 
+
+    private void handleWebPermissionRequest(PermissionRequest request) {
+        Uri origin = request.getOrigin();
+        String host = origin == null ? "" : String.valueOf(origin.getHost()).toLowerCase();
+        boolean trusted = host.equals("smart-gear-new.vercel.app") || host.equals("172.19.17.28");
+        if (!trusted) { request.deny(); return; }
+        java.util.ArrayList<String> resources = new java.util.ArrayList<>();
+        java.util.ArrayList<String> needed = new java.util.ArrayList<>();
+        for (String resource : request.getResources()) {
+            if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resource)) { resources.add(resource); needed.add(Manifest.permission.CAMERA); }
+            else if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) { resources.add(resource); needed.add(Manifest.permission.RECORD_AUDIO); }
+        }
+        if (resources.isEmpty()) { request.deny(); return; }
+        boolean granted = true;
+        for (String permission : needed) if (checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) granted = false;
+        if (granted) request.grant(resources.toArray(new String[0]));
+        else {
+            if (pendingWebPermissionRequest != null) pendingWebPermissionRequest.deny();
+            pendingWebPermissionRequest = request;
+            requestPermissions(needed.toArray(new String[0]), 4104);
+        }
+    }
+
     private void hideFullscreen() {
         if (fullscreenView == null) return;
         root.removeView(fullscreenView);
         fullscreenView = null;
         webView.setVisibility(View.VISIBLE);
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         if (fullscreenCallback != null) { fullscreenCallback.onCustomViewHidden(); fullscreenCallback = null; }
     }
 
@@ -275,6 +316,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         if (fileCallback != null) fileCallback.onReceiveValue(null);
+        if (pendingWebPermissionRequest != null) { pendingWebPermissionRequest.deny(); pendingWebPermissionRequest = null; }
         if (webView != null) { webView.stopLoading(); webView.destroy(); }
         super.onDestroy();
     }
