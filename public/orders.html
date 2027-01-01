@@ -199,7 +199,7 @@ async function loadGuestOrder(){
   let seenIds=[];try{seenIds=JSON.parse(localStorage.getItem(seenKey)||'[]')}catch(_){}
   const unread=notices.filter(n=>!seenIds.includes(n.id));
   window.sgCurrentOrderNoticeState={key:seenKey,ids:notices.map(n=>n.id)};
-  window.sgCustomerOrderMessages=notices;
+  window.sgCustomerOrderMessages=notices.map(n=>({...n,order_id:o.id,tracking_token:token||''}));
   await loadCustomerMessages();
   const orderNoticeHtml=notices.length?'<div style="margin:10px 0;padding:10px;border:1px solid #e5eaf0;border-radius:10px"><strong>এই অর্ডারের আপডেট</strong>'+notices.map(n=>'<p style="margin:7px 0">'+esc(labels[n.status]||n.status)+' · '+new Date(n.created_at).toLocaleString('bn-BD')+'</p>').join('')+'</div>':'';
   try{localStorage.setItem('sg_customer_unread_order_count',String(unread.length));var publicCount=Number(localStorage.getItem('sg_customer_unread_public_count')||0);localStorage.setItem('sg_customer_unread_notifications',String(publicCount+unread.length));window.dispatchEvent(new Event('sgCustomerUnreadChanged'))}catch(_){}
