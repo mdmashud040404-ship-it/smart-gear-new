@@ -1,6 +1,9 @@
 package bd.smartgear.customer;
 
 import android.app.Activity;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -29,6 +32,7 @@ import android.util.TypedValue;
 public class MainActivity extends Activity {
     private static final String HOME = "https://smart-gear-new.vercel.app/";
     private static final int FILE_CHOOSER = 4102;
+    private static final int POST_NOTIFICATIONS_REQUEST = 4103;
     private WebView webView;
     private ValueCallback<Uri[]> fileCallback;
     private View fullscreenView;
@@ -67,6 +71,7 @@ public class MainActivity extends Activity {
         refreshParams.setMargins(0, dp(9), dp(9), 0);
         root.addView(refresh, refreshParams);
         setContentView(root);
+        requestNotificationPermissionIfNeeded();
 
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
@@ -163,6 +168,13 @@ public class MainActivity extends Activity {
         });
 
         if (state == null) webView.loadUrl(HOME); else webView.restoreState(state);
+    }
+
+    private void requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, POST_NOTIFICATIONS_REQUEST);
+        }
     }
 
     // Keep every normal web page inside this app; only device actions use Android handlers.
