@@ -39,29 +39,11 @@ window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(argu
 .sg-order-card .edit-order,.sg-order-card .cancel-order{padding:7px 10px!important;font-size:12px!important;margin:5px 5px 0 0!important}
 @media(max-width:480px){.orders-wrap{margin:12px auto!important}.sg-order-card{padding:10px!important}.sg-order-card .sg-order-product{grid-template-columns:64px minmax(0,1fr)}.sg-order-card .sg-order-product img,.sg-order-card .sg-order-product-placeholder{width:64px;height:64px}}
 </style><style>
-.sg-order-image-button{display:block!important;width:68px!important;height:68px!important;min-width:68px!important;padding:0!important;margin:0!important;border:1px solid #e5e7eb!important;border-radius:9px!important;background:#f4f6f8!important;overflow:hidden!important;cursor:zoom-in!important;box-shadow:none!important;transform:none!important}
+.sg-order-image-button{display:block!important;text-decoration:none!important;width:68px!important;height:68px!important;min-width:68px!important;padding:0!important;margin:0!important;border:1px solid #e5e7eb!important;border-radius:9px!important;background:#f4f6f8!important;overflow:hidden!important;cursor:zoom-in!important;box-shadow:none!important;transform:none!important}
 .sg-order-image-button img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:8px!important;background:#f4f6f8!important}
 .sg-order-image-button:hover{transform:none!important;background:#eef2f6!important}
-#sgOrderImageViewer{width:min(92vw,520px);max-width:520px;border:0;border-radius:16px;padding:14px;background:#fff;color:#172033;box-shadow:0 18px 55px #0005}
-#sgOrderImageViewer::backdrop{background:rgba(10,18,30,.72)}
-#sgOrderImageViewer img{display:block;width:100%;max-height:65vh;object-fit:contain;background:#f5f7f9;border-radius:11px}
-#sgOrderImageViewer h3{font-size:16px;margin:0 0 10px}
-#sgOrderImageViewer button{display:block;margin:12px 0 0 auto;padding:8px 16px}
-@media(max-width:480px){.sg-order-image-button{width:64px!important;height:64px!important;min-width:64px!important}}
-</style></head>
-<body><header class="top"><a class="brand" href="/">SMART GEAR</a><a href="/">হোম</a><a href="cart.html">কার্ট</a></header><main class="orders-wrap"><h1>আমার অর্ডার ও ট্র্যাকিং</h1><section class="order-card"><h2>Order ID ও মোবাইল নম্বর দিয়ে খুঁজুন</h2><form id="orderLookupForm" class="order-lookup"><label>Order ID<input id="lookupOrderId" type="text" placeholder="যেমন SG-00000026" autocomplete="off" required></label><label>অর্ডারের মোবাইল নম্বর<input id="lookupPhone" type="tel" inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" autocomplete="tel" required></label><button id="lookupOrderButton" type="submit">অর্ডার খুঁজুন</button></form><div id="orderLookupResult" aria-live="polite"></div></section><section class="order-card"><h2>আপনার অর্ডারগুলো</h2><div id="guestOrderResult" aria-live="polite"></div></section><p id="msg" class="notice">অর্ডার লোড হচ্ছে...</p><div id="orders"></div></main><dialog id="sgOrderImageViewer" aria-label="অর্ডারের পণ্যের ছবি"><h3 id="sgOrderImageTitle">অর্ডারের পণ্য</h3><img id="sgOrderImageFull" alt="অর্ডার করা পণ্য"><button type="button" id="sgOrderImageClose">বন্ধ করুন</button></dialog>
-<script>
-document.addEventListener('click',e=>{
- const trigger=e.target.closest('.sg-order-image-button');
- if(trigger){
-  const viewer=document.getElementById('sgOrderImageViewer');
-  document.getElementById('sgOrderImageFull').src=trigger.dataset.orderImage||'';
-  document.getElementById('sgOrderImageTitle').textContent=trigger.dataset.orderName||'অর্ডারের পণ্য';
-  if(viewer&&!viewer.open)viewer.showModal();
- }
- if(e.target.closest('#sgOrderImageClose'))document.getElementById('sgOrderImageViewer')?.close();
-});
-</script>
+</head>
+<body><header class="top"><a class="brand" href="/">SMART GEAR</a><a href="/">হোম</a><a href="cart.html">কার্ট</a></header><main class="orders-wrap"><h1>আমার অর্ডার ও ট্র্যাকিং</h1><section class="order-card"><h2>Order ID ও মোবাইল নম্বর দিয়ে খুঁজুন</h2><form id="orderLookupForm" class="order-lookup"><label>Order ID<input id="lookupOrderId" type="text" placeholder="যেমন SG-00000026" autocomplete="off" required></label><label>অর্ডারের মোবাইল নম্বর<input id="lookupPhone" type="tel" inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" autocomplete="tel" required></label><button id="lookupOrderButton" type="submit">অর্ডার খুঁজুন</button></form><div id="orderLookupResult" aria-live="polite"></div></section><section class="order-card"><h2>আপনার অর্ডারগুলো</h2><div id="guestOrderResult" aria-live="polite"></div></section><p id="msg" class="notice">অর্ডার লোড হচ্ছে...</p><div id="orders"></div></main>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const cfg=window.SG_CONFIG||{},db=window.supabase&&cfg.SUPABASE_URL?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;const orderProductImages={};
 async function prepareOrderItemImages(items){
@@ -74,7 +56,7 @@ function renderOrderItems(items){
  return '<div class="sg-order-products">'+(items||[]).map(i=>{
   const p=orderProductImages[String(i.product_id||i.productId||i.product?.id||'')]||{};
   const pics=Array.isArray(i.image_urls)&&i.image_urls.length?i.image_urls:(i.image_url||i.image?[i.image_url||i.image]:(Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls:(p.image_url?[p.image_url]:[])));
-  const img=pics[0]?'<button type="button" class="sg-order-image-button" data-order-image="'+esc(pics[0])+'" data-order-name="'+esc(i.name||i.product_name||'অর্ডারের পণ্য')+'" aria-label="পণ্যের ছবি বড় করে দেখুন"><img src="'+esc(pics[0])+'" alt="'+esc(i.name||'অর্ডারের পণ্য')+'" loading="lazy"></button>':'<div class="sg-order-product-placeholder">📦</div>';
+  const pid=i.product_id||i.productId||i.product?.id||'';const img=pics[0]?'<a class="sg-order-image-button" href="/?product='+encodeURIComponent(pid)+'" aria-label="পণ্যের বিস্তারিত দেখুন"><img src="'+esc(pics[0])+'" alt="'+esc(i.name||'অর্ডারের পণ্য')+'" loading="lazy"></a>':'<div class="sg-order-product-placeholder">📦</div>';
   const variant=i.connector_type||i.variant||i.color||i.option||'';
   return '<div class="sg-order-product">'+img+'<div><p class="sg-order-product-name">'+esc(i.name||i.product_name||'পণ্য')+'</p>'+(variant?'<span class="sg-order-variant">'+esc(variant)+'</span>':'')+'<div class="sg-order-product-meta"><span>'+money(i.unit_price)+' · Qty: '+Number(i.quantity||1)+'</span><strong>'+money(Number(i.unit_price||0)*Number(i.quantity||1))+'</strong></div></div></div>';
  }).join('')+'</div>';
