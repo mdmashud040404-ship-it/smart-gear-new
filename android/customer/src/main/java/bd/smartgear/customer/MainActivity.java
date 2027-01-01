@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.rgb(5, 20, 40));
         root = new FrameLayout(this);
         webView = new WebView(this);
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         webView.addJavascriptInterface(new CustomerPushBridge(), "SGAndroidPush");
         root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
 
@@ -184,6 +185,21 @@ public class MainActivity extends Activity {
     }
 
     private final class CustomerPushBridge {
+        @JavascriptInterface public boolean hasNotificationPermission() {
+            return Build.VERSION.SDK_INT < 33
+                || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        }
+        @JavascriptInterface public void requestNotificationPermission() {
+            runOnUiThread(() -> {
+                if (hasNotificationPermission()) {
+                    resolveNotificationPermission(true);
+                } else if (Build.VERSION.SDK_INT >= 33) {
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, POST_NOTIFICATIONS_REQUEST);
+                } else {
+                    resolveNotificationPermission(true);
+                }
+            });
+        }
         @JavascriptInterface public void getTokenAsync() {
             FirebaseMessaging.getInstance().getToken().addOnSuccessListener(token -> {
                 getSharedPreferences("smart_gear_customer", MODE_PRIVATE).edit().putString("fcm_token", token).apply();
@@ -196,6 +212,22 @@ public class MainActivity extends Activity {
             }).addOnFailureListener(error -> runOnUiThread(() -> {
                 if (webView != null) webView.evaluateJavascript("if(window.__sgResolvePushToken){window.__sgResolvePushToken('');window.__sgResolvePushToken=null;}", null);
             }));
+        }
+    }
+
+    private void resolveNotificationPermission(boolean granted) {
+        if (webView != null) {
+            webView.evaluateJavascript("if(window.__sgResolveNotificationPermission){window.__sgResolveNotificationPermission(" + granted + ");window.__sgResolveNotificationPermission=null;}", null);
+        }
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == POST_NOTIFICATIONS_REQUEST) {
+            boolean granted = Build.VERSION.SDK_INT < 33
+                || (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+            resolveNotificationPermission(granted);
         }
     }
 
