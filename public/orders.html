@@ -22,6 +22,22 @@ window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(argu
 .sg-order-total strong{font-size:21px}
 .sg-order-details{display:grid;gap:5px;font-size:13px;color:var(--muted)}
 @media(max-width:480px){.orders-wrap{margin:16px auto}.sg-order-card{padding:12px}.sg-order-product{grid-template-columns:82px minmax(0,1fr);gap:10px}.sg-order-product img,.sg-order-product-placeholder{width:82px;height:82px}.sg-order-total strong{font-size:19px}}
+</style><style>
+/* Compact light order cards: prevent dark fallback background */
+.sg-order-card,.order-card.sg-order-card{background:#fff!important;color:#172033!important;border:1px solid #e5eaf0!important;border-radius:13px!important;padding:11px!important;margin:10px 0!important;box-shadow:0 5px 16px rgba(21,36,59,.07)!important;min-height:0!important}
+.sg-order-card p,.sg-order-card strong,.sg-order-card .sg-order-product-name{color:#172033}
+.sg-order-card .sg-order-products{gap:8px;margin:8px 0}
+.sg-order-card .sg-order-product{grid-template-columns:68px minmax(0,1fr);gap:10px}
+.sg-order-card .sg-order-product img,.sg-order-card .sg-order-product-placeholder{width:68px;height:68px;border-radius:9px}
+.sg-order-card .sg-order-product-name{font-size:14px;line-height:1.3;margin:0 0 3px}
+.sg-order-card .sg-order-variant{font-size:11px;padding:3px 6px;margin:1px 0 3px}
+.sg-order-card .sg-order-product-meta{font-size:12px;gap:5px}
+.sg-order-card .sg-order-total{padding:7px 0;font-size:13px}
+.sg-order-card .sg-order-total strong{font-size:17px}
+.sg-order-card .order-head{font-size:13px}
+.sg-order-card .order-id,.sg-order-card .sg-order-details{font-size:12px}
+.sg-order-card .edit-order,.sg-order-card .cancel-order{padding:7px 10px!important;font-size:12px!important;margin:5px 5px 0 0!important}
+@media(max-width:480px){.orders-wrap{margin:12px auto!important}.sg-order-card{padding:10px!important}.sg-order-card .sg-order-product{grid-template-columns:64px minmax(0,1fr)}.sg-order-card .sg-order-product img,.sg-order-card .sg-order-product-placeholder{width:64px;height:64px}}
 </style></head>
 <body><header class="top"><a class="brand" href="/">SMART GEAR</a><a href="/">হোম</a><a href="cart.html">কার্ট</a></header><main class="orders-wrap"><h1>আমার অর্ডার ও ট্র্যাকিং</h1><section class="order-card"><h2>Order ID ও মোবাইল নম্বর দিয়ে খুঁজুন</h2><form id="orderLookupForm" class="order-lookup"><label>Order ID<input id="lookupOrderId" type="text" placeholder="যেমন SG-00000026" autocomplete="off" required></label><label>অর্ডারের মোবাইল নম্বর<input id="lookupPhone" type="tel" inputmode="numeric" maxlength="11" pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" autocomplete="tel" required></label><button id="lookupOrderButton" type="submit">অর্ডার খুঁজুন</button></form><div id="orderLookupResult" aria-live="polite"></div></section><section class="order-card"><h2>আপনার অর্ডারগুলো</h2><div id="guestOrderResult" aria-live="polite"></div></section><p id="msg" class="notice">অর্ডার লোড হচ্ছে...</p><div id="orders"></div></main>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
