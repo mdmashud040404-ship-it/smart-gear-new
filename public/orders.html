@@ -73,6 +73,7 @@ function saveTrackingToken(token){if(!token||typeof token!=='string'||token.leng
 async function searchOrderByIdAndPhone(ev){
  ev.preventDefault();
  const form=ev.currentTarget,button=document.getElementById('lookupOrderButton'),out=document.getElementById('orderLookupResult');
+ if(!db){out.innerHTML='<p class="lookup-error">সার্ভারের সঙ্গে সংযোগ হচ্ছে না। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।</p>';return}
  const rawId=document.getElementById('lookupOrderId').value.trim().toUpperCase();
  const orderNumber=rawId.replace(/^SG[-\\s]*/,'').replace(/[^0-9]/g,'');
  const phone=document.getElementById('lookupPhone').value.replace(/[^0-9]/g,'');
@@ -80,7 +81,7 @@ async function searchOrderByIdAndPhone(ev){
  if(!/^01[3-9]\\d{8}$/.test(phone)){out.innerHTML='<p class="lookup-error">সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন।</p>';return}
  button.disabled=true;button.textContent='খোঁজা হচ্ছে...';out.textContent='অর্ডার খোঁজা হচ্ছে...';
  try{
-  const {data,error}=await db.functions.invoke('customer-access',{body:{action:'tracking_lookup',order_number:Number(orderNumber),phone}});
+  const {data,error}=await db.functions.invoke('customer-access',{body:{action:'guest_order_lookup',order_number:Number(orderNumber),phone}});
   if(error||data?.error)throw new Error(data?.error||error?.message||'অর্ডার পাওয়া যায়নি');
   const o=data.order;await prepareOrderItemImages(o.items||[]);
   out.innerHTML='<article class="sg-order-card order-card lookup-result"><div class="order-head"><strong>'+esc(sgOrderCode(o.order_number))+'</strong><span class="status">'+esc(labels[o.status]||o.status)+'</span></div><p>'+esc(o.customer_name)+' · '+esc(o.phone)+'</p><p>তারিখ: '+new Date(o.created_at).toLocaleString('bn-BD')+'</p>'+renderOrderItems(o.items||[])+'<p><strong>মোট: '+money(o.total)+'</strong></p><p>ঠিকানা: '+esc(o.address)+'</p></article>';
