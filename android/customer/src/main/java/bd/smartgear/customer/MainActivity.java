@@ -27,7 +27,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://smartgears.vercel.app/";
+    private static final String HOME = "https://smart-gear-new.vercel.app/";
     private static final int FILE_CHOOSER = 4102;
     private WebView webView;
     private ValueCallback<Uri[]> fileCallback;
@@ -52,18 +52,19 @@ public class MainActivity extends Activity {
         TextView refresh = new TextView(this);
         refresh.setText("↻");
         refresh.setTextColor(Color.WHITE);
-        refresh.setTextSize(TypedValue.COMPLEX_UNIT_SP, 23);
+        refresh.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
         refresh.setGravity(Gravity.CENTER);
         refresh.setContentDescription("রিফ্রেশ");
         GradientDrawable bg = new GradientDrawable();
         bg.setShape(GradientDrawable.OVAL);
-        bg.setColor(Color.rgb(7, 27, 53));
-        bg.setStroke(dp(1), Color.rgb(40, 160, 210));
+        bg.setColor(Color.rgb(8, 39, 62));
+        bg.setStroke(dp(1), Color.rgb(48, 205, 190));
         refresh.setBackground(bg);
-        refresh.setElevation(dp(6));
+        refresh.setElevation(dp(4));
+        refresh.setAlpha(0.94f);
         refresh.setOnClickListener(v -> webView.reload());
-        FrameLayout.LayoutParams refreshParams = new FrameLayout.LayoutParams(dp(42), dp(42), Gravity.TOP | Gravity.END);
-        refreshParams.setMargins(0, dp(12), dp(12), 0);
+        FrameLayout.LayoutParams refreshParams = new FrameLayout.LayoutParams(dp(32), dp(32), Gravity.TOP | Gravity.END);
+        refreshParams.setMargins(0, dp(9), dp(9), 0);
         root.addView(refresh, refreshParams);
         setContentView(root);
 
@@ -81,7 +82,7 @@ public class MainActivity extends Activity {
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(true);
-        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
