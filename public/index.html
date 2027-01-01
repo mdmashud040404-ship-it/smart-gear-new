@@ -161,6 +161,20 @@
 <footer>© SMART GEAR · আপনার বিশ্বস্ত অনলাইন স্টোর</footer>
 <script src="/config.js"></script>
 <script>
+/* Surface storefront startup errors instead of leaving loading labels forever. */
+(function(){
+ function show(message){
+  var text=String(message||"অজানা JavaScript ত্রুটি").slice(0,220);
+  ["productGrid","offerGrid"].forEach(function(id){
+   var el=document.getElementById(id);
+   if(el&&(/লোড হচ্ছে/.test(el.textContent)||id==="productGrid"||id==="offerGrid")){
+    el.innerHTML='<p role="alert" style="padding:12px;color:#9b1c1c;background:#fff1f2;border-radius:10px">হোমপেজ চালু করতে সমস্যা হয়েছে: '+text.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})+'</p>';
+   }
+  });
+ }
+ window.addEventListener("error",function(e){if(e&&e.message)show(e.message);});
+ window.addEventListener("unhandledrejection",function(e){var r=e&&e.reason;show(r&&(r.message||r)||"Promise error");});
+})();
 /* Load Supabase from a primary and fallback CDN; never block the storefront forever. */
 (function(){
   var sources=[
