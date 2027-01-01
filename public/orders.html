@@ -134,7 +134,8 @@ async function loadCustomerMessages(){
 }
 
 async function linkCustomerPushToOrder(orderId,phone,trackingToken){
- if(!db||!('Notification'in window)||Notification.permission!=='granted')return {ok:false,reason:'permission'};
+ const nativePush=!!(window.SGAndroidPush&&typeof window.SGAndroidPush.getToken==='function');
+ if(!db||(!nativePush&&(!('Notification'in window)||Notification.permission!=='granted')))return {ok:false,reason:'permission'};
  let token='';
  for(let i=0;i<32;i++){
   if(typeof window.SG_GET_CUSTOMER_PUSH_TOKEN==='function'||localStorage.getItem('sgCustomerFcmToken'))break;
