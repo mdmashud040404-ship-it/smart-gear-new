@@ -24,6 +24,13 @@ import org.json.JSONObject;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import android.widget.Toast;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import android.view.Gravity;
+import android.view.View;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.util.TypedValue;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 public class MainActivity extends Activity {
@@ -35,7 +42,28 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         webView = new WebView(this);
-        setContentView(webView);
+        FrameLayout root = new FrameLayout(this);
+        root.addView(webView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        TextView refreshButton = new TextView(this);
+        refreshButton.setText("↻");
+        refreshButton.setTextColor(Color.WHITE);
+        refreshButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 23);
+        refreshButton.setGravity(Gravity.CENTER);
+        refreshButton.setContentDescription("রিফ্রেশ");
+        GradientDrawable refreshBackground = new GradientDrawable();
+        refreshBackground.setShape(GradientDrawable.OVAL);
+        refreshBackground.setColor(Color.rgb(7, 27, 53));
+        refreshBackground.setStroke(dp(1), Color.rgb(40, 160, 210));
+        refreshButton.setBackground(refreshBackground);
+        refreshButton.setElevation(dp(6));
+        refreshButton.setOnClickListener(v -> {
+            if (webView != null) webView.reload();
+        });
+        FrameLayout.LayoutParams refreshParams = new FrameLayout.LayoutParams(dp(42), dp(42), Gravity.TOP | Gravity.END);
+        refreshParams.setMargins(0, dp(12), dp(12), 0);
+        root.addView(refreshButton, refreshParams);
+        setContentView(root);
         requestNotificationPermissionIfNeeded();
 
         WebSettings settings = webView.getSettings();
@@ -95,7 +123,11 @@ public class MainActivity extends Activity {
                 Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
                 pick.addCategory(Intent.CATEGORY_OPENABLE);
                 pick.setType("*/*");
-                try { startActivityForResult(Intent.createChooser(pick, "ফাইল নির্বাচন করুন"), FILE_CHOOSER); }
+                // Respect HTML input[multiple] so several gallery images can be selected at once.
+                if (params.getMode() == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE) {
+                    pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                }
+                try { startActivityForResult(Intent.createChooser(pick, "ছবি/ফাইল নির্বাচন করুন"), FILE_CHOOSER); }
                 catch (ActivityNotFoundException e) { fileCallback = null; return false; }
                 return true;
             }
@@ -296,6 +328,10 @@ public class MainActivity extends Activity {
             fileCallback.onReceiveValue(result);
             fileCallback = null;
         }
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }
 
     @Override protected void onSaveInstanceState(Bundle outState) {
