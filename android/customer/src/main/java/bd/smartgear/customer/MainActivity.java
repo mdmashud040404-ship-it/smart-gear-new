@@ -100,7 +100,10 @@ public class MainActivity extends Activity {
             @Override public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 if ("smart-gear-new.vercel.app".equalsIgnoreCase(Uri.parse(url).getHost())) {
-                    view.evaluateJavascript("window.SG_GET_CUSTOMER_PUSH_TOKEN = async function(){ return window.SGAndroidPush.getToken() || ''; };", null);
+                    view.evaluateJavascript(
+                        "window.SG_GET_CUSTOMER_PUSH_TOKEN = function(){ return new Promise(function(resolve){ window.__sgResolvePushToken = resolve; window.SGAndroidPush.getTokenAsync(); }); };",
+                        null
+                    );
                 }
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -181,7 +184,19 @@ public class MainActivity extends Activity {
     }
 
     private final class CustomerPushBridge {
-        @JavascriptInterface public String getToken() { return getSharedPreferences("smart_gear_customer", MODE_PRIVATE).getString("fcm_token", ""); }
+        @JavascriptInterface public void getTokenAsync() {
+            FirebaseMessaging.getInstance().getToken().addOnSuccessListener(token -> {
+                getSharedPreferences("smart_gear_customer", MODE_PRIVATE).edit().putString("fcm_token", token).apply();
+                runOnUiThread(() -> {
+                    if (webView != null) {
+                        String js = "if(window.__sgResolvePushToken){window.__sgResolvePushToken(" + org.json.JSONObject.quote(token) + ");window.__sgResolvePushToken=null;}";
+                        webView.evaluateJavascript(js, null);
+                    }
+                });
+            }).addOnFailureListener(error -> runOnUiThread(() -> {
+                if (webView != null) webView.evaluateJavascript("if(window.__sgResolvePushToken){window.__sgResolvePushToken('');window.__sgResolvePushToken=null;}", null);
+            }));
+        }
     }
 
     private void requestNotificationPermissionIfNeeded() {
