@@ -29,7 +29,7 @@
  let activeSpeechButton=null;
  function stopSpeechPlayback(){try{window.speechSynthesis?.cancel();}catch(_){}try{window.SGMithi?.stop();}catch(_){}}
  function resetSpeechButton(){if(activeSpeechButton){activeSpeechButton.textContent='🔊';activeSpeechButton.title='শুনতে চাপ দিন';activeSpeechButton.dataset.playing='false';activeSpeechButton=null;}}
- function add(text,who){const el=document.createElement('div');el.className='sg-ai-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+ function renderAnswerText(el,text){el.textContent='';String(text).split(/(https?:\\/\\/[^\\s<>\"']+)/g).forEach(part=>{if(/^https?:\\/\\//i.test(part)){try{const u=new URL(part);if(u.protocol==='https:'||u.protocol==='http:'){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=part;a.className='sg-ai-product-link';a.style.cssText='display:inline-block;max-width:100%;overflow-wrap:anywhere;color:#087fce;text-decoration:underline;font-weight:700;margin:3px 0';el.appendChild(a);return;}}catch(_){}}el.appendChild(document.createTextNode(part));});}\n function add(text,who){const el=document.createElement('div');el.className='sg-ai-msg '+who;renderAnswerText(el,text);messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
  open.addEventListener('click',()=>{panel.hidden=false;input.focus()});close.addEventListener('click',()=>panel.hidden=true);
  form.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -51,7 +51,7 @@
    if(!answer)throw new Error('AI থেকে উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।');
    lastAnswer=answer.trim();
    selectedImage=null;imagePicker.value='';imageStatus.textContent='';
-   bot.textContent=lastAnswer;
+   renderAnswerText(bot,lastAnswer);
    addSpeakControl(bot,lastAnswer);
    const productWords=/\b(review|রিভিউ|পর্যালোচনা|ভিডিও|video|youtube|ইউটিউব)\b/i.test(message);
    if(productWords){
