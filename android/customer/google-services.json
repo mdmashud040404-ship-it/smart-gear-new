@@ -1,0 +1,8 @@
+{
+  "project_info": {"project_number":"836599899950","project_id":"smart-gear-admin","storage_bucket":"smart-gear-admin.firebasestorage.app"},
+  "client": [
+    {"client_info":{"mobilesdk_app_id":"1:836599899950:android:8e59b50e9ed721bbf43cbf","android_client_info":{"package_name":"com.smartgear.admin"}},"api_key":[{"current_key":"AIzaSyBXFaUce7Gwp9uOOt3AHgmDpdkrKm9Pkmk"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}},
+    {"client_info":{"mobilesdk_app_id":"1:836599899950:android:8638ab0f6eb3cc2df43cbf","android_client_info":{"package_name":"com.smartgear.customer"}},"api_key":[{"current_key":"AIzaSyBXFaUce7Gwp9uOOt3AHgmDpdkrKm9Pkmk"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}
+  ],
+  "configuration_version":"1"
+}
