@@ -21,6 +21,8 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.JavascriptInterface;
+import com.google.firebase.messaging.FirebaseMessaging;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ProgressBar;
@@ -46,6 +48,7 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.rgb(5, 20, 40));
         root = new FrameLayout(this);
         webView = new WebView(this);
+        webView.addJavascriptInterface(new CustomerPushBridge(), "SGAndroidPush");
         root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
 
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -72,6 +75,7 @@ public class MainActivity extends Activity {
         root.addView(refresh, refreshParams);
         setContentView(root);
         requestNotificationPermissionIfNeeded();
+        FirebaseMessaging.getInstance().getToken().addOnSuccessListener(token -> getSharedPreferences("smart_gear_customer", MODE_PRIVATE).edit().putString("fcm_token", token).apply());
 
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
@@ -93,6 +97,12 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
 
         webView.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if ("smart-gear-new.vercel.app".equalsIgnoreCase(Uri.parse(url).getHost())) {
+                    view.evaluateJavascript("window.SG_GET_CUSTOMER_PUSH_TOKEN = async function(){ return window.SGAndroidPush.getToken() || ''; };", null);
+                }
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return handleUrl(request.getUrl());
             }
@@ -168,6 +178,10 @@ public class MainActivity extends Activity {
         });
 
         if (state == null) webView.loadUrl(HOME); else webView.restoreState(state);
+    }
+
+    private final class CustomerPushBridge {
+        @JavascriptInterface public String getToken() { return getSharedPreferences("smart_gear_customer", MODE_PRIVATE).getString("fcm_token", ""); }
     }
 
     private void requestNotificationPermissionIfNeeded() {
